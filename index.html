@@ -8,7 +8,7 @@
 :root{
  --guild:#10121b;--side:#171a27;--main:#1d2030;--panel:#141724;
  --hover:#2b3044;--selected:#303750;--blue:#7185ff;--blue2:#5c6ee8;
- --text:#e9ebf7;--muted:#9ba4bd;--green:#42d69a;--red:#e65367;--input:#272c40;
+ --text:#e9ebf7;--muted:#9ba4bd;--green:#42d69a;--red:#e65367;--amber:#ffb85c;--input:#272c40;
  --line:rgba(174,187,255,.12);--glow:rgba(105,127,255,.22)
 }
 *{box-sizing:border-box;font-family:"gg sans","Noto Sans","Segoe UI",Arial,sans-serif}
@@ -45,77 +45,113 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .guild.add{background:#1c2d31;color:#50d5a0;font-size:24px}
 .guild-sep{width:32px;height:2px;background:#35363c;margin:3px;flex:none}
 
-#sidebar{width:250px;flex:none;background:rgba(23,26,39,.97);border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:190px}
+#sidebar{width:265px;flex:none;background:rgba(23,26,39,.97);border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:195px}
 .side-head{height:58px;border-bottom:1px solid var(--line);background:rgba(20,23,36,.48);display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:white;font-weight:700;gap:6px}
 .side-head-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-size:14px}
 .side-head-actions{display:flex;align-items:center;gap:2px}
 #nav{padding:12px 10px;overflow:auto;flex:1}
-.section-label{color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin:18px 7px 6px;display:flex;justify-content:space-between;align-items:center}
+.section-label{color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin:16px 7px 6px;display:flex;justify-content:space-between;align-items:center;gap:6px}
 .section-label:first-child{margin-top:4px}
-.nav-btn{width:100%;border:0;background:transparent;color:var(--muted);text-align:left;padding:9px 10px;border-radius:8px;margin:1px 0;display:flex;align-items:center;gap:8px;transition:background .15s,color .15s}
+.cat-toggle{border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:5px;padding:0;flex:1;text-align:left}
+.cat-toggle:hover{color:#fff}
+.folder-block{margin:6px 0;padding:6px;border-radius:10px;background:rgba(12,15,25,.52);border:1px solid rgba(174,187,255,.08)}
+.folder-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;font-weight:700;color:#b8c1de;padding:2px 4px}
+.nav-btn{width:100%;border:0;background:transparent;color:var(--muted);text-align:left;padding:8px 10px;border-radius:8px;margin:1px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:background .15s,color .15s;font-size:13px}
 .nav-btn:hover{background:#ffffff0c;color:var(--text)}
 .nav-btn.active{background:linear-gradient(90deg,rgba(113,133,255,.22),rgba(113,133,255,.07));color:white}
+.ping-badge{background:var(--red);color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px}
+.ai-pill{background:rgba(66,214,154,.18);color:#75e8b9;border:1px solid rgba(66,214,154,.35);font-size:9px;font-weight:800;padding:1px 6px;border-radius:999px}
 
 .userbar{height:68px;background:#111522;border-top:1px solid var(--line);display:flex;align-items:center;padding:10px;gap:9px}
-.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#9a8cff,#526df0);color:white;font-weight:700;flex:none;box-shadow:0 4px 14px rgba(91,111,239,.2);overflow:hidden;font-size:13px}
-.user-info{overflow:hidden;flex:1}
-.user-name{font-size:13px;color:white;font-weight:700;overflow:hidden;text-overflow:ellipsis}
-.user-status{font-size:11px;color:var(--green)}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#9a8cff,#526df0);color:white;font-weight:700;flex:none;box-shadow:0 4px 14px rgba(91,111,239,.2);overflow:hidden;font-size:13px;cursor:pointer}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.user-info{overflow:hidden;flex:1;min-width:0}
+.user-name{font-size:13px;color:white;font-weight:700;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.user-status{font-size:11px;color:var(--green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .icon-btn{border:0;background:transparent;color:var(--muted);padding:6px 8px;border-radius:7px;transition:background .15s,color .15s}
 .icon-btn:hover{background:var(--hover);color:white}
 
 #main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
 .view{height:100%;display:none;flex-direction:column;min-width:0}
 .view.active{display:flex}
-.topbar{height:58px;flex:none;border-bottom:1px solid var(--line);background:rgba(20,23,36,.48);display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:12px;color:white;font-weight:700}
+.topbar{min-height:58px;flex:none;border-bottom:1px solid var(--line);background:rgba(20,23,36,.48);display:flex;align-items:center;justify-content:space-between;padding:8px 18px;gap:10px;flex-wrap:wrap;color:white;font-weight:700}
 .topbar-left{display:flex;align-items:center;gap:8px;min-width:0}
-.topbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.topbar-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.topbar select.mini-select{width:auto;padding:5px 9px;font-size:12px;border-radius:7px}
 
-#active-call-banner{display:none;align-items:center;justify-content:space-between;gap:10px;padding:9px 20px;background:rgba(66,214,154,.12);border-bottom:1px solid rgba(66,214,154,.28);color:#b7f5dc;font-size:13px}
+#recap-banner,#active-call-banner{display:none;align-items:center;justify-content:space-between;gap:10px;padding:9px 20px;font-size:13px;flex-wrap:wrap}
+#recap-banner{background:rgba(113,133,255,.14);border-bottom:1px solid rgba(113,133,255,.28);color:#dce2ff}
+#recap-banner.show{display:flex}
+#active-call-banner{background:rgba(66,214,154,.12);border-bottom:1px solid rgba(66,214,154,.28);color:#b7f5dc}
 #active-call-banner.show{display:flex}
 
-/* Video Call Stage */
-#video-stage{display:none;flex-direction:column;gap:12px;padding:14px 24px;background:rgba(12,15,26,.92);border-bottom:1px solid var(--line);flex:none}
+#video-stage{display:none;flex-direction:column;gap:10px;padding:14px 22px;background:rgba(12,15,26,.94);border-bottom:1px solid var(--line);flex:none}
 #video-stage.open{display:flex}
-.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;max-height:310px;overflow:auto}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;max-height:280px;overflow:auto}
 .video-tile{position:relative;background:#0b0e18;border:1px solid rgba(174,187,255,.16);border-radius:12px;overflow:hidden;aspect-ratio:16/10;display:grid;place-items:center}
 .video-tile video{width:100%;height:100%;object-fit:cover;display:block}
 .video-label{position:absolute;left:8px;bottom:8px;background:rgba(10,13,24,.78);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
 .call-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.transcript-box{background:rgba(16,20,34,.92);border:1px solid rgba(174,187,255,.16);border-radius:10px;padding:8px 12px;max-height:110px;overflow:auto;font-size:12px}
+.transcript-line{margin:3px 0;color:#d6dcf2}
+.transcript-line strong{color:#9eb0ff}
 
-#chatlog{flex:1;overflow:auto;padding:22px 26px;display:flex;flex-direction:column;gap:14px}
-.message{display:flex;gap:12px;position:relative;padding:6px 8px;border-radius:10px}
-.message:hover{background:rgba(255,255,255,.03)}
-.message .avatar{width:40px;height:40px}
-.message-body{min-width:0;flex:1;overflow-wrap:anywhere}
-.message-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
-.message-meta strong{color:#fff;font-size:14px}
+#chatlog{flex:1;overflow:auto;padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+
+/* Message Bunch Container & Stacked Bunched Items */
+.msg-bunch{display:flex;gap:12px;padding:6px 10px;border-radius:12px;border-left:3px solid transparent;transition:background .15s}
+.msg-bunch:hover{background:rgba(255,255,255,.02)}
+.msg-bunch.pinged{background:rgba(255,184,92,.08);border-left-color:var(--amber)}
+.msg-bunch.branched{margin-left:22px;border-left-color:rgba(113,133,255,.55);background:rgba(113,133,255,.04)}
+.msg-bunch.ai-msg{border-left-color:var(--green);background:rgba(66,214,154,.035)}
+.msg-bunch .avatar{width:40px;height:40px;margin-top:2px}
+.bunch-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.bunch-items{display:flex;flex-direction:column;gap:0}
+
+.message{position:relative;padding:2px 8px;margin:0 -8px;border-radius:6px;overflow-wrap:anywhere}
+.message:hover{background:rgba(255,255,255,.04)}
+.message.pinged-item{background:rgba(255,184,92,.12)}
+.message-header{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:2px;padding-right:175px}
+.message-header strong{color:#fff;font-size:14px;cursor:pointer}
+.message-header strong:hover{text-decoration:underline}
 .role-tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(113,133,255,.18);border:1px solid rgba(113,133,255,.35);color:#dce2ff;letter-spacing:.3px}
+.ttl-pill{font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(255,184,92,.16);border:1px solid rgba(255,184,92,.35);color:#ffd296;vertical-align:middle}
 .time{color:var(--muted);font-size:11px}
-.message-text{line-height:1.55;white-space:pre-wrap;color:#dce1f2}
-.msg-actions{opacity:0;display:inline-flex;align-items:center;gap:4px;margin-left:auto;transition:opacity .15s}
+.bunched-time{display:inline-block;color:var(--muted);font-size:10px;opacity:0;margin-right:6px;transition:opacity .15s;vertical-align:middle}
+.message:hover .bunched-time{opacity:1}
+
+.reply-quote{font-size:12px;color:#b5bfd9;background:rgba(113,133,255,.1);border-left:3px solid var(--blue);padding:3px 9px;border-radius:6px;margin:2px 0 3px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.message-text{line-height:1.45;white-space:pre-wrap;color:#dce1f2}
+.ping-token{background:rgba(255,184,92,.22);color:#ffe0b2;padding:1px 5px;border-radius:5px;font-weight:700}
+.translated-box{margin-top:4px;padding:6px 10px;border-radius:8px;background:rgba(66,214,154,.09);border:1px solid rgba(66,214,154,.25);color:#c8f7e4;font-size:12px;line-height:1.4}
+
+.msg-actions{opacity:0;position:absolute;top:0;right:6px;background:rgba(20,24,38,.95);border:1px solid rgba(174,187,255,.16);padding:2px 4px;display:inline-flex;align-items:center;gap:3px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:opacity .15s;flex-wrap:wrap;z-index:2}
 .message:hover .msg-actions,.msg-actions:focus-within{opacity:1}
-.msg-mini-btn{border:0;background:rgba(255,255,255,.07);color:#cfd6ec;border-radius:6px;padding:3px 7px;font-size:11px}
+.msg-mini-btn{border:0;background:rgba(255,255,255,.07);color:#cfd6ec;border-radius:6px;padding:3px 6px;font-size:11px}
 .msg-mini-btn:hover{background:rgba(113,133,255,.28);color:#fff}
-.msg-del-btn{border:0;background:rgba(230,83,103,.16);color:#ff8a99;border-radius:6px;padding:3px 8px;font-size:11px}
+.msg-del-btn{border:0;background:rgba(230,83,103,.16);color:#ff8a99;border-radius:6px;padding:3px 7px;font-size:11px}
 .msg-del-btn:hover{background:rgba(230,83,103,.34);color:#fff}
 
-.reactions-bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.reactions-bar{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
 .reaction-pill{border:1px solid rgba(174,187,255,.22);background:rgba(113,133,255,.12);color:#e9ebf7;border-radius:999px;padding:2px 8px;font-size:12px;display:inline-flex;align-items:center;gap:4px}
 .reaction-pill.mine{border-color:var(--blue);background:rgba(113,133,255,.28)}
 
-.attachment-img,.gif-img{display:block;max-width:min(390px,100%);max-height:300px;border-radius:11px;margin-top:8px;border:1px solid rgba(174,187,255,.15);cursor:pointer}
-.attachment-file{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:10px 14px;border-radius:10px;background:rgba(14,17,29,.75);border:1px solid rgba(174,187,255,.15);color:#e9ebf7;text-decoration:none;font-size:13px}
+.attachment-img,.gif-img{display:block;max-width:min(390px,100%);max-height:300px;border-radius:11px;margin-top:4px;border:1px solid rgba(174,187,255,.15);cursor:pointer}
+.attachment-file{display:inline-flex;align-items:center;gap:10px;margin-top:4px;padding:9px 13px;border-radius:10px;background:rgba(14,17,29,.75);border:1px solid rgba(174,187,255,.15);color:#e9ebf7;text-decoration:none;font-size:13px}
 .attachment-file:hover{border-color:var(--blue);background:rgba(28,33,54,.9)}
 
-.link-embed{margin-top:8px;max-width:440px;background:rgba(15,18,31,.82);border:1px solid rgba(174,187,255,.15);border-left:4px solid var(--blue);border-radius:9px;padding:11px 13px;display:flex;flex-direction:column;gap:4px}
+.link-embed{margin-top:4px;max-width:440px;background:rgba(15,18,31,.82);border:1px solid rgba(174,187,255,.15);border-left:4px solid var(--blue);border-radius:9px;padding:10px 13px;display:flex;flex-direction:column;gap:4px}
 .embed-site{font-size:11px;color:#9ba4bd;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
 .embed-title{font-size:13px;font-weight:700;color:#8fb2ff;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .embed-title:hover{text-decoration:underline}
 .embed-url{font-size:11px;color:#8c96b3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .embed-thumb{margin-top:6px;max-width:100%;max-height:200px;border-radius:8px;object-fit:cover;cursor:pointer}
 
-.composer{padding:0 24px 22px;position:relative}
+.composer{padding:0 22px 20px;position:relative}
+.context-bar{display:none;align-items:center;justify-content:space-between;gap:10px;background:rgba(24,29,48,.95);border:1px solid rgba(113,133,255,.28);border-radius:10px;padding:7px 12px;margin-bottom:8px;font-size:12px;color:#dce2ff}
+.context-bar.show{display:flex}
+.compose-options{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;color:var(--muted)}
+.compose-options select,.compose-options input{width:auto;padding:4px 8px;font-size:12px;border-radius:7px}
 .compose-box{background:#171b2b;border:1px solid var(--line);border-radius:13px;padding:10px 14px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 26px #05071324}
 .compose-box input:not([type="file"]){background:transparent;border:0;padding:4px 0;flex:1;box-shadow:none}
 .attachment-preview{display:none;align-items:center;gap:10px;background:rgba(16,19,32,.85);border:1px solid rgba(174,187,255,.16);border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:12px}
@@ -124,13 +160,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .attachment-preview-info{flex:1;min-width:0}
 .attachment-preview-name{color:#fff;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.picker-popover{display:none;position:absolute;left:24px;bottom:84px;width:min(380px,calc(100% - 48px));background:#161a2a;border:1px solid rgba(174,187,255,.22);border-radius:14px;padding:14px;box-shadow:0 18px 48px rgba(0,0,0,.55);z-index:25}
+.picker-popover{display:none;position:absolute;left:22px;bottom:125px;width:min(380px,calc(100% - 44px));background:#161a2a;border:1px solid rgba(174,187,255,.22);border-radius:14px;padding:14px;box-shadow:0 18px 48px rgba(0,0,0,.55);z-index:25}
 .picker-popover.open{display:block}
 .gif-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0;max-height:220px;overflow:auto}
 .gif-tile{border:1px solid rgba(174,187,255,.12);border-radius:8px;overflow:hidden;background:#0f121e;padding:0;height:96px}
 .gif-tile:hover{border-color:var(--blue)}
 .gif-tile img{width:100%;height:100%;object-fit:cover;display:block}
-
 .emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:8px;max-height:190px;overflow:auto}
 .emoji-btn{border:0;background:transparent;border-radius:7px;padding:6px 0;font-size:20px;line-height:1;transition:background .12s,transform .12s}
 .emoji-btn:hover{background:rgba(113,133,255,.2);transform:scale(1.12)}
@@ -138,27 +173,38 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .content{padding:26px;overflow:auto;flex:1}
 .content h2{color:white;font-size:24px;letter-spacing:-.5px}
 .muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:18px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:18px}
 .card{background:linear-gradient(145deg,rgba(37,42,62,.95),rgba(28,32,49,.96));border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px rgba(5,7,18,.12)}
 .card h3{font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:var(--muted);border-bottom:1px solid #ffffff0d;padding-bottom:9px;margin-bottom:14px}
 .inline-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.inline-form input,.inline-form select{flex:1;min-width:140px}
+.inline-form input,.inline-form select{flex:1;min-width:130px}
 .rowitem{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(14,17,29,.58);border:1px solid rgba(174,187,255,.08);padding:10px 12px;border-radius:9px;margin:7px 0;flex-wrap:wrap}
 .empty{color:var(--muted);font-size:13px;padding:8px 0}
+.bullet-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;color:#dce1f2;font-size:13px;line-height:1.5}
+.timeline-item{padding:8px 10px;border-left:2px solid var(--blue);background:rgba(14,17,29,.45);border-radius:0 8px 8px 0;margin:6px 0;font-size:12px}
+
+#thread-drawer{width:330px;flex:none;background:rgba(20,23,36,.98);border-left:1px solid var(--line);display:none;flex-direction:column}
+#thread-drawer.open{display:flex}
+.thread-head{height:58px;border-bottom:1px solid var(--line);padding:0 14px;display:flex;align-items:center;justify-content:space-between;font-weight:700;color:#fff}
+.thread-parent{padding:12px 14px;background:rgba(14,17,29,.65);border-bottom:1px solid var(--line);font-size:12px}
+.thread-msgs{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.thread-msg{background:rgba(28,33,52,.7);border:1px solid rgba(174,187,255,.1);border-radius:9px;padding:8px 10px;font-size:12px}
+.thread-form{padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:6px}
 
 #members{width:265px;flex:none;background:rgba(23,26,39,.97);border-left:1px solid var(--line);padding:16px 12px;overflow:auto;display:none}
 #members.show{display:block}
 .member{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:8px;background:rgba(14,17,29,.42);border:1px solid rgba(174,187,255,.06);margin-bottom:8px}
 .member-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--text);font-weight:600}
 .member-identity{display:flex;align-items:center;gap:8px;min-width:0}
-.member-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.member-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.member-name:hover{text-decoration:underline}
 .member-bio{font-size:11px;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
 .member-roles{display:flex;flex-wrap:wrap;gap:4px}
 .role-chip{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.15);cursor:pointer}
 
 .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(5,7,15,.72);backdrop-filter:blur(6px);z-index:35;place-items:center;padding:18px}
 .modal-backdrop.open{display:grid}
-.modal-box{width:min(520px,100%);max-height:86vh;overflow:auto;background:#191d2e;border:1px solid rgba(174,187,255,.2);border-radius:16px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.modal-box{width:min(540px,100%);max-height:86vh;overflow:auto;background:#191d2e;border:1px solid rgba(174,187,255,.2);border-radius:16px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.6)}
 .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .check-row{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0;color:#dce1f2}
 .check-row input[type="checkbox"]{width:auto;margin:0}
@@ -171,7 +217,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .notif-popup{pointer-events:auto;background:linear-gradient(145deg,rgba(32,37,58,.97),rgba(20,24,40,.98));border:1px solid rgba(174,187,255,.22);border-left:4px solid var(--blue);border-radius:12px;padding:13px 14px;box-shadow:0 16px 40px rgba(0,0,0,.48);backdrop-filter:blur(14px);display:flex;gap:11px;align-items:flex-start;cursor:pointer;animation:popIn .18s ease-out}
 .notif-popup.friend-req{border-left-color:var(--green)}
 .notif-popup.call-req{border-left-color:#ff9f43}
-.notif-badge{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(113,133,255,.18);color:#c2ccff;font-weight:700;flex:none;font-size:13px}
+.notif-popup.ping-req{border-left-color:var(--amber)}
+.notif-badge{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(113,133,255,.18);color:#c2ccff;font-weight:700;flex:none;font-size:13px;overflow:hidden}
+.notif-badge img{width:100%;height:100%;object-fit:cover;display:block}
 .notif-popup.friend-req .notif-badge{background:rgba(66,214,154,.16);color:#75e8b9}
 .notif-popup.call-req .notif-badge{background:rgba(255,159,67,.18);color:#ffc482}
 .notif-body{flex:1;min-width:0}
@@ -184,17 +232,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#171b2b;border:1px solid var(--line);color:white;padding:10px 16px;border-radius:10px;display:none;z-index:50;box-shadow:0 6px 24px #0009}
 
-.welcome-hero{min-height:220px;position:relative;overflow:hidden;display:flex;align-items:center;margin:0 0 24px;padding:30px 34px;border:1px solid rgba(174,187,255,.18);border-radius:18px;background:linear-gradient(90deg,rgba(13,16,31,.97) 0%,rgba(17,20,39,.88) 50%,rgba(17,20,39,.2) 100%),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85") center 48%/cover}
-.hero-copy{position:relative;z-index:1;max-width:500px}
+.welcome-hero{min-height:210px;position:relative;overflow:hidden;display:flex;align-items:center;margin:0 0 22px;padding:28px 32px;border:1px solid rgba(174,187,255,.18);border-radius:18px;background:linear-gradient(90deg,rgba(13,16,31,.97) 0%,rgba(17,20,39,.88) 50%,rgba(17,20,39,.2) 100%),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85") center 48%/cover}
+.hero-copy{position:relative;z-index:1;max-width:540px}
 .eyebrow{display:block;color:#aebaff;font-size:10px;font-weight:800;letter-spacing:2px;margin-bottom:10px}
-.welcome-hero h2{font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-1.2px;margin:0 0 10px;color:#fff}
+.welcome-hero h2{font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-1.2px;margin:0 0 10px;color:#fff}
 .welcome-hero h2 em{font-style:normal;color:#9eafff}
-.welcome-hero p{max-width:410px;color:#c0c7df;font-size:13px;line-height:1.65;margin-bottom:16px}
-.dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:16px}
+.welcome-hero p{max-width:460px;color:#c0c7df;font-size:13px;line-height:1.65;margin-bottom:16px}
+.dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:16px;flex-wrap:wrap}
 .online-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(66,214,154,.2);border-radius:30px;color:#8de6c2;background:rgba(66,214,154,.07);font-size:11px;white-space:nowrap}
 .online-pill i{width:7px;height:7px;background:#42d69a;border-radius:50%;box-shadow:0 0 10px #42d69a}
 
-@media(max-width:760px){#members{display:none!important}.grid{grid-template-columns:1fr}#sidebar{width:205px}#guilds{width:58px}.guild{width:42px;height:42px}.content{padding:16px}}
+@media(max-width:860px){#members,#thread-drawer{display:none!important}.grid{grid-template-columns:1fr}#sidebar{width:205px}#guilds{width:58px}.guild{width:42px;height:42px}.content{padding:16px}}
 @media(max-width:540px){#sidebar{width:165px;min-width:150px}.side-head{padding:0 9px}#guilds{width:52px}.content{padding:12px}.auth-card{padding:26px 20px}}
 </style>
 </head>
@@ -226,9 +274,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
  </div>
  <div id="nav"></div>
  <div class="userbar">
-  <div class="avatar" id="my-avatar">?</div>
-  <div class="user-info"><div class="user-name" id="my-name">Loading</div><div class="user-status">Online</div></div>
-  <button class="icon-btn" id="settings-btn" title="Edit Bio & Settings">⚙</button>
+  <div class="avatar" id="my-avatar" title="View Profile">?</div>
+  <div class="user-info">
+   <div class="user-name" id="my-name" title="View Profile">Loading</div>
+   <div class="user-status" id="my-status-line">Online</div>
+  </div>
+  <button class="icon-btn" id="open-tutorial-btn" title="Onboarding Tutorial">🎓</button>
+  <button class="icon-btn" id="settings-btn" title="Profile Settings">⚙</button>
   <button class="icon-btn" id="logout-btn" title="Log out">⇥</button>
  </div>
 </div>
@@ -236,8 +288,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 <div id="main">
  <section class="view active" id="view-home">
   <div class="topbar">
-   <div class="topbar-left">Friends</div>
+   <div class="topbar-left">Friends &amp; Hub</div>
    <div class="topbar-actions">
+    <button class="btn small success" id="open-ai-home" type="button">🤖 AI Chatbot</button>
+    <button class="btn small secondary" id="open-tutorial-top" type="button">🎓 Tutorial</button>
     <button class="btn small secondary" id="open-report-home" type="button">🚩 Report Player</button>
    </div>
   </div>
@@ -246,14 +300,20 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
     <div class="hero-copy">
      <span class="eyebrow">YOUR COMMUNITY, CONNECTED</span>
      <h2>Make space for<br><em>good conversations.</em></h2>
-     <p>Catch up with friends, hop on video calls, customize your bio, share emojis, GIFs, and embeds, and report rule-breakers directly.</p>
-     <button class="btn" id="hero-create-server">＋ Create a Server</button>
+     <p>Chat with friends, talk to the anything-capable AI Chatbot, send files &amp; temporary/scheduled messages, organize folders, and stay in sync.</p>
+     <div class="inline-form">
+      <button class="btn" id="hero-create-server">＋ Create a Server</button>
+      <button class="btn success" id="hero-open-ai" type="button">🤖 Chat with AI</button>
+      <button class="btn secondary" id="hero-open-tutorial" type="button">🎓 Start Tutorial</button>
+     </div>
     </div>
    </section>
+
    <div class="dashboard-heading">
-    <div><h2>Friends Dashboard</h2><p class="muted">Manage friend requests, friends, and direct messages.</p></div>
+    <div><h2>Friends Dashboard</h2><p class="muted">Manage friend requests, friends, scheduled messages, and updates.</p></div>
     <span class="online-pill"><i></i> Connected</span>
    </div>
+
    <div class="grid">
     <div>
      <div class="card">
@@ -263,23 +323,45 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
      </div>
      <div class="card"><h3>Pending Requests</h3><div id="requests" class="empty">No pending requests.</div></div>
      <div class="card"><h3>All Friends</h3><div id="friends" class="empty">No friends yet.</div></div>
+     <div class="card">
+      <h3>Scheduled Messages Queue</h3>
+      <div id="scheduled-list" class="empty">No scheduled messages queued.</div>
+     </div>
     </div>
+
     <div>
      <div class="card">
       <span class="eyebrow">PROFILE &amp; SAFETY</span>
-      <h3>Edit Bio &amp; Report</h3>
+      <h3>Profile &amp; Report</h3>
       <div class="profile-preview-row">
        <div class="avatar" id="home-profile-avatar">?</div>
        <div>
         <strong id="home-profile-name" style="color:#fff;display:block">User</strong>
-        <span class="muted">Active WORMHOLE Profile</span>
+        <span class="muted" id="home-profile-status">Active WORMHOLE Profile</span>
        </div>
       </div>
       <div id="home-profile-bio" class="profile-bio-box muted">No bio set yet.</div>
       <div class="inline-form" style="margin-top:14px">
-       <button class="btn small" id="home-edit-profile" type="button">Edit Bio</button>
+       <button class="btn small secondary" id="home-view-profile" type="button">👤 View Profile</button>
+       <button class="btn small" id="home-edit-profile" type="button">Profile Settings</button>
        <button class="btn small danger" id="home-report-btn" type="button">🚩 Report Player</button>
       </div>
+     </div>
+
+     <div class="card">
+      <h3>📌 Platform Updates Bullet Board</h3>
+      <ul class="bullet-list" id="updates-bullet-board">
+       <li><strong>Message Bunching:</strong> Consecutive recent messages from the same sender group cleanly into one bunch.</li>
+       <li><strong>Anything AI Chatbot:</strong> Open <code>🤖 WORMHOLE AI</code> for coding, writing, math, brainstorming, translation, and API-powered replies.</li>
+       <li><strong>Resilient File Uploads:</strong> Uses Echelon Storage with automatic database fallback if Storage rules block uploads.</li>
+       <li><strong>Temporary &amp; Scheduled Messages:</strong> Auto-delete messages after a timer or schedule them for later.</li>
+       <li><strong>Categories, Folders &amp; Threads:</strong> Organize channels, reply inline, branch conversations, and open side threads.</li>
+      </ul>
+     </div>
+
+     <div class="card">
+      <h3>🕒 My Presence Timeline</h3>
+      <div id="my-timeline-box" class="empty">Enable Presence Timeline in Profile Settings to record activity.</div>
      </div>
     </div>
    </div>
@@ -290,9 +372,29 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
   <div class="topbar">
    <div class="topbar-left"><span style="color:var(--muted)">#</span><span id="chat-title">general</span></div>
    <div class="topbar-actions">
+    <button class="btn small secondary" id="ai-config-btn" type="button" style="display:none">⚙ AI Settings</button>
+    <button class="btn small secondary" id="recap-btn" type="button">📋 Recap</button>
+    <select id="translate-lang" class="mini-select" title="Live translation target language">
+     <option value="off">🌐 Translate: Off</option>
+     <option value="en">English</option>
+     <option value="es">Spanish</option>
+     <option value="fr">French</option>
+     <option value="de">German</option>
+     <option value="ja">Japanese</option>
+     <option value="ko">Korean</option>
+     <option value="pt">Portuguese</option>
+    </select>
     <button class="btn small success" id="start-video-btn" type="button">📹 Video Call</button>
     <button class="btn small secondary" id="open-report-chat" type="button">🚩 Report</button>
     <button class="btn small secondary" id="open-roles-btn" style="display:none">🛡 Roles</button>
+   </div>
+  </div>
+
+  <div id="recap-banner">
+   <span id="recap-banner-text">You missed messages while away.</span>
+   <div class="inline-form">
+    <button class="btn small" id="view-recap-btn" type="button">View Recap</button>
+    <button class="btn small secondary" id="dismiss-recap-btn" type="button">Dismiss</button>
    </div>
   </div>
 
@@ -307,12 +409,23 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
     <button class="btn small secondary" id="toggle-mic-btn" type="button">🎤 Mute</button>
     <button class="btn small secondary" id="toggle-cam-btn" type="button">📷 Camera Off</button>
     <button class="btn small secondary" id="share-screen-btn" type="button">🖥 Share Screen</button>
+    <button class="btn small" id="toggle-transcript-btn" type="button">📝 Live Transcript</button>
     <button class="btn small danger" id="leave-call-btn" type="button">📞 Hang Up</button>
+   </div>
+   <div id="transcript-box" class="transcript-box" style="display:none">
+    <div class="muted">Voice transcript stream (uses browser speech recognition when active):</div>
+    <div id="transcript-lines"></div>
    </div>
   </div>
 
   <div id="chatlog"></div>
+
   <div class="composer">
+   <div id="reply-bar" class="context-bar">
+    <span id="reply-bar-text">Replying to message...</span>
+    <button class="btn small secondary" id="cancel-reply-btn" type="button">Cancel</button>
+   </div>
+
    <div id="emoji-picker" class="picker-popover">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
      <strong style="font-size:13px;color:#fff">Emojis</strong>
@@ -342,12 +455,28 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
     <button class="btn small secondary" id="clear-attachment" type="button">Remove</button>
    </div>
 
+   <div class="compose-options">
+    <label>⏳ Auto-Delete:
+     <select id="ttl-select">
+      <option value="0">Never</option>
+      <option value="30">30 sec</option>
+      <option value="300">5 min</option>
+      <option value="3600">1 hour</option>
+      <option value="86400">24 hours</option>
+     </select>
+    </label>
+    <label>🗓 Schedule:
+     <input id="schedule-input" type="datetime-local" title="Optional future send time">
+    </label>
+    <button class="btn small secondary" id="ping-everyone-btn" type="button">@everyone</button>
+   </div>
+
    <div class="compose-box">
     <input id="file-input" type="file" hidden>
     <button class="icon-btn" id="attach-btn" type="button" title="Attach file or image">📎</button>
     <button class="icon-btn" id="emoji-btn" type="button" title="Insert emoji">😀</button>
     <button class="icon-btn" id="gif-btn" type="button" title="Send GIF">GIF</button>
-    <input id="message-input" placeholder="Message..." maxlength="2000">
+    <input id="message-input" placeholder="Message... (@username to ping)" maxlength="2000">
     <button class="btn" id="send-message">Send</button>
    </div>
   </div>
@@ -359,24 +488,45 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
  </section>
 
  <section class="view" id="view-settings">
-  <div class="topbar"><div class="topbar-left">Edit Bio &amp; Settings</div></div>
+  <div class="topbar"><div class="topbar-left">Profile Settings</div></div>
   <div class="content">
-   <h2>Edit Bio</h2>
-   <div class="card" style="max-width:560px">
+   <h2>Profile Settings</h2>
+   <div class="card" style="max-width:580px">
+    <h3>Profile Picture &amp; Bio</h3>
     <div class="profile-preview-row">
      <div class="avatar" id="settings-avatar-preview">?</div>
      <div>
       <div style="color:#fff;font-weight:700" id="settings-display-name">User</div>
-      <div class="muted">Customize your bio shown on your profile and server member list</div>
+      <div class="muted">Upload a profile picture (up to 5 MB) and set your bio</div>
      </div>
+    </div>
+    <label class="field-label" for="avatar-input">Profile Picture</label>
+    <div class="inline-form">
+     <input id="avatar-input" type="file" accept="image/*" style="padding:8px">
+     <button class="btn small secondary" id="remove-avatar-btn" type="button">Reset Initials</button>
     </div>
     <label class="field-label" for="settings-bio">Bio</label>
     <textarea id="settings-bio" maxlength="240" placeholder="Tell people a bit about yourself..."></textarea>
-    <button class="btn" id="save-profile" style="margin-top:12px">Save Bio</button>
+    <label class="check-row" style="margin-top:12px">
+     <input type="checkbox" id="settings-timeline-enabled"> Enable Presence Timeline (log activity instead of only Online/Offline)
+    </label>
+    <button class="btn" id="save-profile" style="margin-top:12px">Save Profile</button>
+   </div>
+
+   <h2>AI Chatbot Configuration</h2>
+   <div class="card" style="max-width:580px">
+    <p class="muted">Connect an OpenAI-compatible API endpoint/key for full LLM replies, or use the built-in smart assistant (math, code generation, text transforms, summaries, brainstorming) with zero setup.</p>
+    <label class="field-label" for="ai-endpoint">API Chat Endpoint (OpenAI-compatible)</label>
+    <input id="ai-endpoint" placeholder="https://api.openai.com/v1/chat/completions">
+    <label class="field-label" for="ai-model">Model Name</label>
+    <input id="ai-model" placeholder="gpt-4o-mini">
+    <label class="field-label" for="ai-api-key">API Key (stored locally in your browser)</label>
+    <input id="ai-api-key" type="password" placeholder="sk-...">
+    <button class="btn" id="save-ai-config" style="margin-top:12px">Save AI Settings</button>
    </div>
 
    <h2>Account &amp; Security</h2>
-   <div class="card" style="max-width:560px">
+   <div class="card" style="max-width:580px">
     <label class="field-label">Username</label><input id="settings-username" maxlength="24">
     <button class="btn" id="save-username" style="margin-top:12px">Save Username</button>
     <label class="field-label" style="margin-top:22px">New Password</label><input id="settings-password" type="password" placeholder="At least 6 characters">
@@ -385,6 +535,19 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
   </div>
  </section>
 </div>
+
+<aside id="thread-drawer">
+ <div class="thread-head">
+  <span id="thread-title">🧵 Thread</span>
+  <button class="icon-btn" id="close-thread-btn" type="button">✕</button>
+ </div>
+ <div class="thread-parent" id="thread-parent-box"></div>
+ <div class="thread-msgs" id="thread-msgs"></div>
+ <form class="thread-form" id="thread-form">
+  <input id="thread-input" placeholder="Reply in thread..." maxlength="1500">
+  <button class="btn small" type="submit">Send</button>
+ </form>
+</aside>
 
 <aside id="members"><div class="section-label" id="member-count">MEMBERS — 0</div><div id="member-list"></div></aside>
 
@@ -401,11 +564,74 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
    <button class="btn small" id="create-role-btn" type="button">Add Role</button>
   </div>
   <div style="margin-top:10px">
-   <label class="check-row"><input type="checkbox" id="perm-manage-channels"> Manage Channels</label>
+   <label class="check-row"><input type="checkbox" id="perm-manage-channels"> Manage Channels &amp; Folders</label>
    <label class="check-row"><input type="checkbox" id="perm-delete-messages"> Delete Any Message</label>
    <label class="check-row"><input type="checkbox" id="perm-manage-roles"> Manage Roles</label>
   </div>
   <div id="role-list-box" style="margin-top:14px"></div>
+ </div>
+</div>
+
+<!-- View Profile Modal -->
+<div id="profile-modal-backdrop" class="modal-backdrop">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h3 style="margin:0;border:0;padding:0;font-size:15px;color:#fff;text-transform:none">👤 User Profile</h3>
+   <button class="icon-btn" id="close-profile-modal-btn" type="button">✕</button>
+  </div>
+  <div class="profile-preview-row">
+   <div class="avatar" id="view-prof-avatar">?</div>
+   <div>
+    <strong id="view-prof-name" style="color:#fff;font-size:16px;display:block">Username</strong>
+    <span class="muted" id="view-prof-meta">Member</span>
+   </div>
+  </div>
+  <div class="field-label">Bio</div>
+  <div id="view-prof-bio" class="profile-bio-box">No bio set.</div>
+  <div class="field-label">Presence Timeline</div>
+  <div id="view-prof-timeline"></div>
+ </div>
+</div>
+
+<!-- Tutorial Modal -->
+<div id="tutorial-backdrop" class="modal-backdrop">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h3 style="margin:0;border:0;padding:0;font-size:15px;color:#fff;text-transform:none">🎓 WORMHOLE Onboarding Tutorial</h3>
+   <button class="icon-btn" id="close-tutorial-btn" type="button">✕</button>
+  </div>
+  <div id="tutorial-step-content" style="line-height:1.6;font-size:13px"></div>
+  <div class="inline-form" style="margin-top:18px;justify-content:space-between">
+   <button class="btn small secondary" id="tut-prev-btn" type="button">← Previous</button>
+   <span class="muted" id="tut-step-indicator">Step 1 / 5</span>
+   <button class="btn small" id="tut-next-btn" type="button">Next →</button>
+  </div>
+ </div>
+</div>
+
+<!-- Recap Modal -->
+<div id="recap-backdrop" class="modal-backdrop">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h3 style="margin:0;border:0;padding:0;font-size:15px;color:#fff;text-transform:none">📋 Conversation Recap</h3>
+   <button class="icon-btn" id="close-recap-btn" type="button">✕</button>
+  </div>
+  <div id="recap-modal-body" style="font-size:13px;line-height:1.55"></div>
+ </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div id="confirm-del-backdrop" class="modal-backdrop">
+ <div class="modal-box" style="width:min(400px,100%)">
+  <div class="modal-head">
+   <h3 style="margin:0;border:0;padding:0;font-size:15px;color:#fff;text-transform:none">🗑 Delete Message?</h3>
+   <button class="icon-btn" id="cancel-del-x" type="button">✕</button>
+  </div>
+  <p class="muted" id="confirm-del-preview">Are you sure you want to permanently delete this message?</p>
+  <div class="inline-form" style="margin-top:16px;justify-content:flex-end">
+   <button class="btn small secondary" id="cancel-del-btn" type="button">Cancel</button>
+   <button class="btn small danger" id="confirm-del-btn" type="button">Delete Message</button>
+  </div>
  </div>
 </div>
 
@@ -449,10 +675,16 @@ const db = getDatabase(app);
 const storage = getStorage(app);
 
 const REPORT_EMAIL = "xdevastation25@gmail.com";
+const AI_BOT_UID = "wormhole_ai_bot";
+const AI_BOT_NAME = "WORMHOLE AI";
+const AI_PREFS_KEY = "wormhole_ai_prefs_v1";
+const BUNCH_WINDOW_MS = 3 * 60 * 1000;
 const RTC_CONFIG = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] };
 const $ = id => document.getElementById(id);
 const SESSION_KEY = "wormhole_session_v1";
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
+const MAX_INLINE_FILE_BYTES = 1.5 * 1024 * 1024;
+const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
 const GIF_PRESETS = [
  { name: "Space Warp", url: "https://media.giphy.com/media/3o7abB06u9bNzA8lu8/giphy.gif" },
  { name: "Neon Wave", url: "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" },
@@ -463,34 +695,74 @@ const EMOJIS = [
  "😀","😂","🤣","😍","🥰","😎","🤩","🥳","😭","😡","🤔","🫡","👍","👎","👏","🙌",
  "🔥","❤️","💔","💯","✨","🎉","🚀","🎮","👾","💀","🤡","👀","🫶","🤝","✅","❌"
 ];
+const TUTORIAL_STEPS = [
+ { title: "1. Friends, AI Chatbot & Away Recap", body: "Chat with friends or open <strong>🤖 WORMHOLE AI</strong> for coding, writing, math, ideas, and API-powered answers. Use <strong>📋 Recap</strong> to catch up on missed messages." },
+ { title: "2. File Uploads, Temporary & Scheduled Messages", body: "Attach files/images (with automatic Storage + inline fallback), choose an <strong>⏳ Auto-Delete</strong> timer, or schedule messages with <strong>🗓 Schedule</strong>." },
+ { title: "3. Categories, Archive Folders & Threads", body: "Group channels into collapsible <strong>Categories</strong> or <strong>Archive Folders</strong>, reply inline, branch conversations, or open the side <strong>🧵 Thread</strong> drawer." },
+ { title: "4. Pings, Live Translation & Voice Transcripts", body: "Mention <code>@username</code>, <code>@here</code>, or <code>@everyone</code>, switch the top <strong>Translate</strong> selector for live translation, and enable <strong>📝 Live Transcript</strong> during calls." },
+ { title: "5. Profile, PFP, Bio & Presence Timeline", body: "Click any username or avatar to <strong>View Profile</strong>, or open <strong>Profile Settings</strong> to update your PFP, bio, AI settings, and <strong>Presence Timeline</strong>." }
+];
 
 let me = null, mode = "login", activeRef = null, activeKind = null, activeServer = null, pendingFile = null, previewUrl = null;
-let stopMessages = null, stopFriends = null, stopRequests = null, stopServers = null, stopMembers = null, stopUsers = null;
-let knownFriends = {}, knownServers = {}, knownUsers = {}, seenRequestUids = new Set(), initialFriendSync = true;
+let pendingAvatarFile = null, pendingAvatarDataUrl = null, clearAvatarFlag = false;
+let stopMessages = null, stopFriends = null, stopRequests = null, stopServers = null, stopMembers = null, stopUsers = null, stopScheduled = null, stopThread = null;
+let knownFriends = {}, knownServers = {}, knownUsers = {}, knownScheduled = {};
+let seenRequestUids = new Set(), initialFriendSync = true;
+let replyTarget = null, activeThreadMsgId = null, pendingDeleteMsg = null, tutStep = 0;
+let collapsedCats = new Set(), collapsedFolders = new Set();
+let unreadByPath = new Map(), pingCountByPath = new Map(), lastSeenByPath = new Map();
 const channelWatchers = new Map();
 const callRoomWatchers = new Map();
 
-// Video Call State
 let activeCallRoom = null, activeCallLabel = "", localStream = null, screenStream = null;
-let micMuted = false, camOff = false, isSharingScreen = false;
-let stopCallParticipants = null, stopCallSignals = null;
+let micMuted = false, camOff = false, isSharingScreen = false, transcriptEnabled = false, speechRec = null;
+let stopCallParticipants = null, stopCallSignals = null, stopCallTranscripts = null;
 const peerConnections = new Map();
 const seenSignalKeys = new Set();
+const seenTranscriptKeys = new Set();
+
+function loadAiPrefs() {
+ try { return JSON.parse(localStorage.getItem(AI_PREFS_KEY) || "{}"); } catch (_) { return {}; }
+}
+function saveAiPrefs(prefs) {
+ localStorage.setItem(AI_PREFS_KEY, JSON.stringify(prefs || {}));
+}
+function syncAiConfigInputs() {
+ const p = loadAiPrefs();
+ $("ai-endpoint").value = p.endpoint || "";
+ $("ai-model").value = p.model || "gpt-4o-mini";
+ $("ai-api-key").value = p.apiKey || "";
+}
+$("save-ai-config").onclick = () => {
+ saveAiPrefs({
+  endpoint: $("ai-endpoint").value.trim(),
+  model: $("ai-model").value.trim() || "gpt-4o-mini",
+  apiKey: $("ai-api-key").value.trim()
+ });
+ toast("AI Chatbot settings saved!");
+};
+$("ai-config-btn").onclick = () => {
+ showView("settings");
+ $("side-title").textContent = "Profile Settings";
+ updateServerControls();
+ refreshUserUI();
+ $("ai-endpoint").focus();
+};
 
 function toast(msg) {
  $("toast").textContent = msg;
  $("toast").style.display = "block";
  clearTimeout(toast._t);
- toast._t = setTimeout(() => { $("toast").style.display = "none"; }, 3200);
+ toast._t = setTimeout(() => { $("toast").style.display = "none"; }, 3400);
 }
-function fbError(err, fallback = "Wormhole operation failed.") {
- console.error("[WORMHOLE Firebase Error]", err);
+function fbError(err, fallback = "WORMHOLE operation failed.") {
+ console.error("[WORMHOLE STORAGE Error]", err);
  const code = err?.code || "";
  if (code === "PERMISSION_DENIED" || code === "storage/unauthorized") {
-  return "Permission denied by Wormhole Rules. Check your Realtime Database and Storage rules.";
+  return "Permission denied by WORMHOLE Rules. Update Realtime Database & Storage rules in ECHELON Console.";
  }
  if (code === "storage/bucket-not-found" || code === "storage/no-default-bucket") {
-  return "Wormhole Storage bucket not found. Enable Storage in Wormhole Console for Support.";
+  return "ECHELON Storage bucket unavailable; using inline fallback where possible.";
  }
  return err?.message || fallback;
 }
@@ -498,7 +770,7 @@ function showPopup({ kind = "msg", badge = "💬", title = "", meta = "", text =
  if (!me) return;
  const stack = $("popup-stack");
  const el = document.createElement("div");
- el.className = "notif-popup" + (kind === "friend" ? " friend-req" : (kind === "call" ? " call-req" : ""));
+ el.className = "notif-popup" + (kind === "friend" ? " friend-req" : (kind === "call" ? " call-req" : (kind === "ping" ? " ping-req" : "")));
 
  const b = document.createElement("div");
  b.className = "notif-badge";
@@ -539,21 +811,135 @@ function showPopup({ kind = "msg", badge = "💬", title = "", meta = "", text =
  setTimeout(() => { if (el.isConnected) el.remove(); }, 6000);
 }
 
+function formatSmartTimestamp(ts) {
+ if (!ts) return "";
+ const d = new Date(ts);
+ const now = new Date();
+ const timeStr = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+ const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+ const startOfMsgDay = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+ const dayDiff = Math.round((startOfToday - startOfMsgDay) / 86400000);
+ if (dayDiff === 0) return timeStr;
+ if (dayDiff === 1) return `Yesterday | ${timeStr}`;
+ return `${d.toLocaleDateString([], { month: "short", day: "numeric", year: d.getFullYear() !== now.getFullYear() ? "numeric" : undefined })} · ${timeStr}`;
+}
+
 function initials(name) { return (name || "?").slice(0, 2).toUpperCase(); }
-function renderAvatarEl(el, username) {
+function renderAvatarEl(el, username, avatarUrl = "") {
+ el.innerHTML = "";
+ if (username === AI_BOT_NAME || username === AI_BOT_UID) {
+  el.textContent = "🤖";
+  return;
+ }
+ if (avatarUrl && (/^https?:\/\//i.test(avatarUrl) || avatarUrl.startsWith("data:image/"))) {
+  const img = document.createElement("img");
+  img.src = avatarUrl;
+  img.alt = username || "Avatar";
+  img.onerror = () => { el.textContent = initials(username); };
+  el.append(img);
+  return;
+ }
  el.textContent = initials(username);
 }
+function getEffectiveMyAvatarUrl() {
+ if (clearAvatarFlag) return "";
+ if (pendingAvatarDataUrl) return pendingAvatarDataUrl;
+ return knownUsers[me?.uid]?.avatarUrl ?? me?.avatarUrl ?? "";
+}
+
+async function logPresenceEvent(eventText) {
+ if (!me) return;
+ const enabled = Boolean(knownUsers[me.uid]?.timelineEnabled ?? me.timelineEnabled);
+ if (!enabled) return;
+ try { await dbPush(`users/${me.uid}/timeline`, { text: eventText, createdAt: Date.now() }); } catch (_) {}
+}
+function renderTimelineList(container, timelineObj, enabled) {
+ container.innerHTML = "";
+ if (!enabled) { container.className = "empty"; container.textContent = "Presence timeline is disabled for this profile."; return; }
+ const items = Object.values(timelineObj || {}).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 12);
+ if (!items.length) { container.className = "empty"; container.textContent = "No activity recorded yet."; return; }
+ container.className = "";
+ items.forEach(ev => {
+  const row = document.createElement("div"); row.className = "timeline-item";
+  const top = document.createElement("div"); top.style.color = "#fff"; top.style.fontWeight = "600"; top.textContent = ev.text || "Activity";
+  const ts = document.createElement("div"); ts.className = "muted"; ts.textContent = formatSmartTimestamp(ev.createdAt);
+  row.append(top, ts); container.append(row);
+ });
+}
+
 function refreshUserUI() {
  if (!me) return;
- const bio = knownUsers[me.uid]?.bio ?? me.bio ?? "";
+ const uData = knownUsers[me.uid] || {};
+ const bio = uData.bio ?? me.bio ?? "";
+ const avUrl = getEffectiveMyAvatarUrl();
+ const tlEnabled = Boolean(uData.timelineEnabled ?? me.timelineEnabled);
+
  $("my-name").textContent = me.username;
- renderAvatarEl($("my-avatar"), me.username);
+ renderAvatarEl($("my-avatar"), me.username, avUrl);
+ $("my-status-line").textContent = tlEnabled ? "Online · Timeline On" : "Online";
+
  $("home-profile-name").textContent = me.username;
- renderAvatarEl($("home-profile-avatar"), me.username);
+ renderAvatarEl($("home-profile-avatar"), me.username, avUrl);
+ $("home-profile-status").textContent = tlEnabled ? "Presence Timeline Active" : "Active WORMHOLE Profile";
  $("home-profile-bio").textContent = bio || "No bio set yet.";
+
  $("settings-display-name").textContent = me.username;
- renderAvatarEl($("settings-avatar-preview"), me.username);
+ renderAvatarEl($("settings-avatar-preview"), me.username, avUrl);
+ $("settings-timeline-enabled").checked = tlEnabled;
+
+ renderTimelineList($("my-timeline-box"), uData.timeline, tlEnabled);
 }
+
+function openProfileModal(uidOrUsername) {
+ if (uidOrUsername === AI_BOT_UID || uidOrUsername === AI_BOT_NAME) {
+  $("view-prof-name").textContent = AI_BOT_NAME;
+  $("view-prof-meta").textContent = "Anything-Capable WORMHOLE Assistant";
+  $("view-prof-bio").textContent = "I can answer questions, write & debug code, solve math, format JSON, brainstorm ideas, translate text, and connect to OpenAI-compatible APIs.";
+  renderAvatarEl($("view-prof-avatar"), AI_BOT_NAME, "");
+  $("view-prof-timeline").innerHTML = '<div class="empty">Always online & ready to help with anything.</div>';
+  $("profile-modal-backdrop").classList.add("open");
+  return;
+ }
+ let u = knownUsers[uidOrUsername];
+ if (!u && uidOrUsername) {
+  u = Object.values(knownUsers).find(x => x?.username?.toLowerCase() === String(uidOrUsername).toLowerCase());
+ }
+ const name = u?.username || uidOrUsername || "User";
+ const bio = u?.bio || "No bio set.";
+ const avUrl = u?.avatarUrl || "";
+ const tlEnabled = Boolean(u?.timelineEnabled);
+
+ $("view-prof-name").textContent = name;
+ $("view-prof-meta").textContent = tlEnabled ? "Presence Timeline Enabled" : "WORMHOLE Member";
+ $("view-prof-bio").textContent = bio;
+ renderAvatarEl($("view-prof-avatar"), name, avUrl);
+ renderTimelineList($("view-prof-timeline"), u?.timeline, tlEnabled);
+ $("profile-modal-backdrop").classList.add("open");
+}
+$("close-profile-modal-btn").onclick = () => $("profile-modal-backdrop").classList.remove("open");
+$("profile-modal-backdrop").onclick = e => { if (e.target === $("profile-modal-backdrop")) $("profile-modal-backdrop").classList.remove("open"); };
+$("my-avatar").onclick = () => me && openProfileModal(me.uid);
+$("my-name").onclick = () => me && openProfileModal(me.uid);
+$("home-view-profile").onclick = () => me && openProfileModal(me.uid);
+
+function renderTutorialStep() {
+ const step = TUTORIAL_STEPS[tutStep] || TUTORIAL_STEPS[0];
+ $("tutorial-step-content").innerHTML = `<h4 style="color:#fff;margin-bottom:8px">${step.title}</h4><p style="color:#dce1f2">${step.body}</p>`;
+ $("tut-step-indicator").textContent = `Step ${tutStep + 1} / ${TUTORIAL_STEPS.length}`;
+ $("tut-prev-btn").disabled = tutStep === 0;
+ $("tut-next-btn").textContent = tutStep === TUTORIAL_STEPS.length - 1 ? "Finish ✓" : "Next →";
+}
+function openTutorial() { tutStep = 0; renderTutorialStep(); $("tutorial-backdrop").classList.add("open"); }
+$("open-tutorial-btn").onclick = openTutorial;
+$("open-tutorial-top").onclick = openTutorial;
+$("hero-open-tutorial").onclick = openTutorial;
+$("close-tutorial-btn").onclick = () => $("tutorial-backdrop").classList.remove("open");
+$("tutorial-backdrop").onclick = e => { if (e.target === $("tutorial-backdrop")) $("tutorial-backdrop").classList.remove("open"); };
+$("tut-prev-btn").onclick = () => { if (tutStep > 0) { tutStep--; renderTutorialStep(); } };
+$("tut-next-btn").onclick = () => {
+ if (tutStep < TUTORIAL_STEPS.length - 1) { tutStep++; renderTutorialStep(); }
+ else $("tutorial-backdrop").classList.remove("open");
+};
 
 function formatBytes(bytes) {
  if (!bytes && bytes !== 0) return "";
@@ -568,6 +954,14 @@ function extractUrls(text = "") {
  const matches = text.match(/https?:\/\/[^\s<>"']+/gi) || [];
  return [...new Set(matches.slice(0, 2))];
 }
+function readFileAsDataUrl(file) {
+ return new Promise((resolve, reject) => {
+  const reader = new FileReader();
+  reader.onload = () => resolve(reader.result);
+  reader.onerror = () => reject(reader.error || new Error("Could not read file."));
+  reader.readAsDataURL(file);
+ });
+}
 async function hashPassword(password, salt) {
  const data = new TextEncoder().encode(salt + ":" + password);
  const buf = await crypto.subtle.digest("SHA-256", data);
@@ -578,36 +972,17 @@ function randomId(prefix = "u") {
  crypto.getRandomValues(bytes);
  return prefix + "_" + [...bytes].map(b => b.toString(16).padStart(2, "0")).join("");
 }
-function chatPathToCallRoom(path) {
- return encodeURIComponent(path.replace(/\//g, "__"));
-}
+function chatPathToCallRoom(path) { return encodeURIComponent(path.replace(/\//g, "__")); }
 
-async function dbGet(path) {
- const snap = await get(dbRef(db, path));
- return snap.exists() ? snap.val() : null;
-}
-async function dbSet(path, val) {
- await set(dbRef(db, path), val);
-}
-async function dbUpdate(updates) {
- await update(dbRef(db), updates);
-}
-async function dbPush(path, val) {
- const node = push(dbRef(db, path));
- await set(node, val);
- return node.key;
-}
+async function dbGet(path) { const snap = await get(dbRef(db, path)); return snap.exists() ? snap.val() : null; }
+async function dbSet(path, val) { await set(dbRef(db, path), val); }
+async function dbUpdate(updates) { await update(dbRef(db), updates); }
+async function dbPush(path, val) { const node = push(dbRef(db, path)); await set(node, val); return node.key; }
 function dbListen(path, cb) {
- return onValue(
-  dbRef(db, path),
-  snap => cb(snap.val() || {}),
-  err => toast(fbError(err, "Failed to sync live updates from Wormhole."))
- );
+ return onValue(dbRef(db, path), snap => cb(snap.val() || {}), err => toast(fbError(err, "Failed to sync live updates from WORMHOLE.")));
 }
 
-function getServerData(serverId) {
- return knownServers[serverId] || null;
-}
+function getServerData(serverId) { return knownServers[serverId] || null; }
 function getMemberRoleIds(serverId, uid) {
  const s = getServerData(serverId);
  const raw = s?.members?.[uid]?.roles;
@@ -626,9 +1001,10 @@ function hasServerPerm(serverId, uid, perm) {
 function updateServerControls() {
  const canDeleteSrv = Boolean(activeServer && getServerData(activeServer.id)?.ownerId === me?.uid);
  $("delete-server-btn").style.display = canDeleteSrv ? "inline-flex" : "none";
-
  const canManageRoles = Boolean(activeKind === "server" && activeServer && hasServerPerm(activeServer.id, me?.uid, "manageRoles"));
  $("open-roles-btn").style.display = canManageRoles ? "inline-flex" : "none";
+ const isAiChat = activeKind === "ai";
+ $("ai-config-btn").style.display = isAiChat ? "inline-flex" : "none";
 }
 
 function clearWatchers() {
@@ -638,6 +1014,40 @@ function clearWatchers() {
  callRoomWatchers.clear();
 }
 
+function isPingForMe(text = "", senderUid = "") {
+ if (!me || !text || senderUid === me.uid) return false;
+ return new RegExp(`@(?:${me.username}|here|everyone)\\b`, "i").test(text);
+}
+function renderFormattedText(container, text = "") {
+ const parts = text.split(/(@[a-zA-Z0-9_]+|@here|@everyone)/g);
+ parts.forEach(part => {
+  if (!part) return;
+  if (/^@(?:here|everyone|[a-zA-Z0-9_]+)$/i.test(part)) {
+   const span = document.createElement("span");
+   span.className = "ping-token";
+   span.textContent = part;
+   container.append(span);
+  } else {
+   container.append(document.createTextNode(part));
+  }
+ });
+}
+
+const translationCache = new Map();
+async function translateText(text, targetLang) {
+ if (!text || targetLang === "off") return null;
+ const key = `${targetLang}::${text}`;
+ if (translationCache.has(key)) return translationCache.get(key);
+ try {
+  const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=auto|${encodeURIComponent(targetLang)}`);
+  const data = await res.json();
+  const out = data?.responseData?.translatedText || null;
+  if (out) translationCache.set(key, out);
+  return out;
+ } catch (_) { return null; }
+}
+$("translate-lang").onchange = () => { if (activeRef) dbGet(activeRef).then(d => renderMessages(d || {})); };
+
 function syncMessageWatchers() {
  if (!me) return;
  const desired = new Map();
@@ -646,13 +1056,7 @@ function syncMessageWatchers() {
   if (!friend || !friend.username) return;
   const convId = [me.uid, uid].sort().join("_");
   const path = `conversations/${convId}/messages`;
-  desired.set(path, {
-   kind: "dm",
-   path,
-   title: friend.username,
-   server: null,
-   meta: `Direct Message · ${friend.username}`
-  });
+  desired.set(path, { kind: "dm", path, title: friend.username, server: null, meta: `Direct Message · ${friend.username}` });
  });
 
  Object.entries(knownServers).forEach(([srvId, s]) => {
@@ -662,144 +1066,272 @@ function syncMessageWatchers() {
   Object.entries(s.channels).forEach(([chId, ch]) => {
    if (!ch || !ch.name) return;
    const path = `servers/${srvId}/messages/${chId}`;
-   desired.set(path, {
-    kind: "server",
-    path,
-    title: ch.name,
-    server: { id: srvId, name: s.name, ownerId: s.ownerId },
-    meta: `${s.name} · #${ch.name}`
-   });
+   desired.set(path, { kind: "server", path, title: ch.name, server: { id: srvId, name: s.name, ownerId: s.ownerId }, meta: `${s.name} · #${ch.name}` });
   });
  });
 
- for (const [path, w] of channelWatchers.entries()) {
-  if (!desired.has(path)) {
-   w.stop();
-   channelWatchers.delete(path);
-  }
- }
- for (const [path, w] of callRoomWatchers.entries()) {
-  if (!desired.has(path)) {
-   w.stop();
-   callRoomWatchers.delete(path);
-  }
- }
+ for (const [path, w] of channelWatchers.entries()) { if (!desired.has(path)) { w.stop(); channelWatchers.delete(path); } }
+ for (const [path, w] of callRoomWatchers.entries()) { if (!desired.has(path)) { w.stop(); callRoomWatchers.delete(path); } }
 
  desired.forEach((cfg, path) => {
   if (channelWatchers.has(path)) {
    channelWatchers.get(path).cfg = cfg;
   } else {
    const state = { cfg, seenIds: new Set(), initialized: false, stop: null };
-   state.stop = onValue(
-    dbRef(db, path),
-    snap => {
-     const val = snap.val() || {};
-     const ids = Object.keys(val);
-     if (!state.initialized) {
-      ids.forEach(id => state.seenIds.add(id));
-      state.initialized = true;
-      return;
+   state.stop = onValue(dbRef(db, path), snap => {
+    const val = snap.val() || {};
+    const now = Date.now();
+    const activeMsgs = [];
+    Object.keys(val).forEach(id => {
+     const m = val[id];
+     if (!m) return;
+     if (m.expiresAt && m.expiresAt <= now) { remove(dbRef(db, `${path}/${id}`)).catch(() => {}); return; }
+     activeMsgs.push([id, m]);
+    });
+
+    if (!state.initialized) { activeMsgs.forEach(([id]) => state.seenIds.add(id)); state.initialized = true; return; }
+
+    let addedWhileAway = 0;
+    activeMsgs.forEach(([id, m]) => {
+     if (state.seenIds.has(id)) return;
+     state.seenIds.add(id);
+     if (!m.uid || m.uid === me.uid) return;
+     const currentlyViewing = $("view-chat").classList.contains("active") && activeRef === path && !document.hidden;
+     const pinged = isPingForMe(m.text || "", m.uid);
+     if (!currentlyViewing) {
+      addedWhileAway++;
+      unreadByPath.set(path, (unreadByPath.get(path) || 0) + 1);
+      if (pinged) pingCountByPath.set(path, (pingCountByPath.get(path) || 0) + 1);
+      if (activeKind === "server" && activeServer) renderServerNav(activeServer.id, getServerData(activeServer.id));
+      else if (activeKind === "home") renderHomeNav();
+
+      const preview = m.text || (m.gif ? "Sent a GIF" : (m.attachment ? `Sent a file: ${m.attachment.name || "attachment"}` : "New message"));
+      showPopup({
+       kind: pinged ? "ping" : "msg", badge: pinged ? "@" : initials(m.username),
+       title: pinged ? `Ping from ${m.username}` : (m.username || "New Message"), meta: state.cfg.meta, text: preview,
+       onClick: () => {
+        if (state.cfg.kind === "server" && state.cfg.server) enterServer(state.cfg.server.id, state.cfg.server, path);
+        else openChat("dm", state.cfg.path, state.cfg.title, null);
+       }
+      });
      }
-     ids.forEach(id => {
-      if (state.seenIds.has(id)) return;
-      state.seenIds.add(id);
-      const m = val[id];
-      if (!m || !m.uid || m.uid === me.uid) return;
-      const currentlyViewing = $("view-chat").classList.contains("active") && activeRef === path && !document.hidden;
-      if (!currentlyViewing) {
-       const preview = m.text || (m.gif ? "Sent a GIF" : (m.attachment ? `Sent a file: ${m.attachment.name || "attachment"}` : "New message"));
-       showPopup({
-        kind: "msg",
-        badge: initials(m.username),
-        title: m.username || "New Message",
-        meta: state.cfg.meta,
-        text: preview,
-        onClick: () => {
-         if (state.cfg.kind === "server" && state.cfg.server) {
-          enterServer(state.cfg.server.id, state.cfg.server, path);
-         } else {
-          openChat("dm", state.cfg.path, state.cfg.title, null);
-         }
-        }
-       });
-      }
-     });
-    },
-    () => {}
-   );
+    });
+    if (addedWhileAway > 0 && activeRef === path) {
+     $("recap-banner-text").textContent = `📋 ${addedWhileAway} new message(s) arrived while you were away.`;
+     $("recap-banner").classList.add("show");
+    }
+   }, () => {});
    channelWatchers.set(path, state);
   }
 
   if (!callRoomWatchers.has(path)) {
    const roomId = chatPathToCallRoom(path);
    const cState = { cfg, seenCallers: new Set(), initialized: false, stop: null };
-   cState.stop = onValue(
-    dbRef(db, `calls/${roomId}/participants`),
-    snap => {
-     const parts = snap.val() || {};
-     const uids = Object.keys(parts);
-     if (!cState.initialized) {
-      uids.forEach(u => cState.seenCallers.add(u));
-      cState.initialized = true;
-      return;
-     }
-     uids.forEach(u => {
-      if (cState.seenCallers.has(u)) return;
-      cState.seenCallers.add(u);
-      if (u === me.uid || activeCallRoom === roomId) return;
-      const callerName = parts[u]?.username || "Someone";
-      showPopup({
-       kind: "call",
-       badge: "📹",
-       title: "Incoming Video Call",
-       meta: state.cfg.meta,
-       text: `${callerName} started a video call. Click to join!`,
-       onClick: () => {
-        if (state.cfg.kind === "server" && state.cfg.server) {
-         enterServer(state.cfg.server.id, state.cfg.server, path);
-        } else {
-         openChat("dm", state.cfg.path, state.cfg.title, null);
-        }
-        setTimeout(() => startOrJoinVideoCall(), 150);
-       }
-      });
+   cState.stop = onValue(dbRef(db, `calls/${roomId}/participants`), snap => {
+    const parts = snap.val() || {};
+    const uids = Object.keys(parts);
+    if (!cState.initialized) { uids.forEach(u => cState.seenCallers.add(u)); cState.initialized = true; return; }
+    uids.forEach(u => {
+     if (cState.seenCallers.has(u)) return;
+     cState.seenCallers.add(u);
+     if (u === me.uid || activeCallRoom === roomId) return;
+     const callerName = parts[u]?.username || "Someone";
+     showPopup({
+      kind: "call", badge: "📹", title: "Incoming Call", meta: state.cfg.meta, text: `${callerName} started a call. Click to join!`,
+      onClick: () => {
+       if (state.cfg.kind === "server" && state.cfg.server) enterServer(state.cfg.server.id, state.cfg.server, path);
+       else openChat("dm", state.cfg.path, state.cfg.title, null);
+       setTimeout(() => startOrJoinVideoCall(), 150);
+      }
      });
-    },
-    () => {}
-   );
+    });
+   }, () => {});
    callRoomWatchers.set(path, cState);
   }
  });
 }
 
-// WebRTC Video Call Engine
+function safeEvalMath(expr) {
+ const cleaned = expr.replace(/[^0-9+\-*/().%\s^]/g, "").replace(/\^/g, "**").trim();
+ if (!cleaned) return null;
+ const fn = new Function(`"use strict"; return (${cleaned});`);
+ const val = fn();
+ return typeof val === "number" && Number.isFinite(val) ? val : null;
+}
+
+async function generateAiReply(promptText, historyMsgs = []) {
+ const prefs = loadAiPrefs();
+ const trimmed = (promptText || "").trim();
+
+ if (prefs.endpoint && prefs.apiKey) {
+  try {
+   const messagesPayload = [
+    { role: "system", content: "You are WORMHOLE AI, a versatile, helpful assistant that can answer questions, write code, solve math, plan projects, write copy, explain concepts, and help with any task." }
+   ];
+   historyMsgs.slice(-8).forEach(m => {
+    if (!m?.text) return;
+    messagesPayload.push({ role: m.uid === AI_BOT_UID ? "assistant" : "user", content: m.text });
+   });
+   messagesPayload.push({ role: "user", content: trimmed });
+
+   const resp = await fetch(prefs.endpoint, {
+    method: "POST",
+    headers: {
+     "Content-Type": "application/json",
+     "Authorization": `Bearer ${prefs.apiKey}`
+    },
+    body: JSON.stringify({
+     model: prefs.model || "gpt-4o-mini",
+     messages: messagesPayload,
+     temperature: 0.7
+    })
+   });
+   const data = await resp.json();
+   const apiReply = data?.choices?.[0]?.message?.content?.trim();
+   if (apiReply) return apiReply;
+   if (data?.error?.message) return `API error: ${data.error.message}\n\nFallback response: ${localSmartAssistantReply(trimmed)}`;
+  } catch (err) {
+   return `Could not reach configured AI endpoint (${err?.message || "network error"}).\n\nBuilt-in assistant reply:\n${localSmartAssistantReply(trimmed)}`;
+  }
+ }
+ return localSmartAssistantReply(trimmed);
+}
+
+function localSmartAssistantReply(prompt) {
+ const lower = prompt.toLowerCase();
+
+ if (/^\/?calc\s+/i.test(prompt) || /^[0-9+\-*/().%\s^]{3,}$/.test(prompt)) {
+  const expr = prompt.replace(/^\/?calc\s+/i, "");
+  const ans = safeEvalMath(expr);
+  if (ans !== null) return `🧮 Result: ${expr} = ${ans}`;
+ }
+ if (/^\/?json\s+/i.test(prompt)) {
+  const raw = prompt.replace(/^\/?json\s+/i, "");
+  try {
+   return JSON.stringify(JSON.parse(raw), null, 2);
+  } catch (e) {
+   return `Invalid JSON: ${e.message}`;
+  }
+ }
+ if (/^\/?reverse\s+/i.test(prompt)) {
+  return prompt.replace(/^\/?reverse\s+/i, "").split("").reverse().join("");
+ }
+ if (/^\/?upper\s+/i.test(prompt)) {
+  return prompt.replace(/^\/?upper\s+/i, "").toUpperCase();
+ }
+ if (/^\/?code\s+/i.test(prompt) || lower.includes("write code") || lower.includes("function ") || lower.includes("script")) {
+  const topic = prompt.replace(/^\/?code\s+/i, "");
+  return `Starter helper for "${topic}":\n\nfunction runTask(input) {\n  if (!input) return { ok: false, error: "Missing input" };\n  return { ok: true, result: input };\n}\n\nTip: Connect an OpenAI-compatible API endpoint & key in Settings -> AI Chatbot Configuration for full cloud LLM answers.`;
+ }
+ if (lower.startsWith("plan ") || lower.includes("checklist") || lower.includes("steps to")) {
+  return `Action Plan for "${prompt}":\n1. Define the exact goal and success criteria.\n2. Break the work into small, testable milestones.\n3. Build a working draft first, then iterate and polish.\n4. Review edge cases and verify everything works end-to-end.`;
+ }
+ return `WORMHOLE AI here! I can help with:\n• Math & Calculations: type /calc (25 * 4) / 2\n• JSON Formatting: type /json {"a":1,"b":2}\n• Text Tools: type /upper text or /reverse text\n• Writing, Code, Ideas & Q&A: ask me anything, or connect your API key & endpoint under Settings -> AI Chatbot Configuration for full cloud model responses.\n\nRegarding "${prompt.slice(0, 120)}": tell me the specific goal, format, or constraint you want and I'll tailor it right away!`;
+}
+
+async function openAiChatbot() {
+ if (!me) return;
+ const aiPath = `ai_chats/${me.uid}/messages`;
+ openChat("ai", aiPath, AI_BOT_NAME, null);
+ try {
+  const existing = await dbGet(aiPath);
+  if (!existing || !Object.keys(existing).length) {
+   await dbPush(aiPath, {
+    uid: AI_BOT_UID,
+    username: AI_BOT_NAME,
+    text: "Hey! I'm WORMHOLE AI — your anything-capable assistant. Ask me questions, write code, calculate math (/calc ...), format JSON (/json ...), brainstorm ideas, or configure an OpenAI-compatible API key in Settings!",
+    createdAt: Date.now()
+   });
+  }
+ } catch (e) {
+  toast(fbError(e, "AI chat could not access Realtime Database. Update your Echelon Realtime Database rules."));
+ }
+}
+$("open-ai-home").onclick = openAiChatbot;
+$("hero-open-ai").onclick = openAiChatbot;
+
+async function showRecapForActiveChat() {
+ if (!activeRef) return;
+ const since = lastSeenByPath.get(activeRef) || (Date.now() - 3600000);
+ const all = (await dbGet(activeRef)) || {};
+ const missed = Object.values(all).filter(m => m && (m.createdAt || 0) >= since).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+ const body = $("recap-modal-body");
+ body.innerHTML = "";
+ if (!missed.length) {
+  body.innerHTML = '<div class="empty">No recent messages to recap in this conversation.</div>';
+ } else {
+  const summary = document.createElement("p");
+  summary.innerHTML = `<strong>${missed.length}</strong> message(s) since your last visit to <strong>${$("chat-title").textContent}</strong>:`;
+  body.append(summary);
+  const ul = document.createElement("ul"); ul.className = "bullet-list";
+  missed.slice(-15).forEach(m => {
+   const li = document.createElement("li");
+   const snippet = m.text || (m.gif ? "[GIF]" : (m.attachment ? `[File: ${m.attachment.name}]` : "[Message]"));
+   li.textContent = `${m.username || "User"} (${formatSmartTimestamp(m.createdAt)}): ${snippet}`;
+   ul.append(li);
+  });
+  body.append(ul);
+ }
+ $("recap-backdrop").classList.add("open");
+}
+$("recap-btn").onclick = showRecapForActiveChat;
+$("view-recap-btn").onclick = showRecapForActiveChat;
+$("dismiss-recap-btn").onclick = () => $("recap-banner").classList.remove("show");
+$("close-recap-btn").onclick = () => $("recap-backdrop").classList.remove("open");
+$("recap-backdrop").onclick = e => { if (e.target === $("recap-backdrop")) $("recap-backdrop").classList.remove("open"); };
+
+function renderScheduledList() {
+ const box = $("scheduled-list"); box.innerHTML = "";
+ const mine = Object.entries(knownScheduled || {}).filter(([, item]) => item && item.uid === me?.uid).sort((a, b) => (a[1].sendAt || 0) - (b[1].sendAt || 0));
+ if (!mine.length) { box.className = "empty"; box.textContent = "No scheduled messages queued."; return; }
+ box.className = "";
+ mine.forEach(([id, item]) => {
+  const row = document.createElement("div"); row.className = "rowitem";
+  const info = document.createElement("div");
+  const title = document.createElement("strong"); title.style.color = "#fff"; title.textContent = item.text || "[Attachment]";
+  const sub = document.createElement("div"); sub.className = "muted"; sub.textContent = `Sends at ${formatSmartTimestamp(item.sendAt)} · ${item.targetLabel || "Chat"}`;
+  info.append(title, sub);
+  const cancelBtn = document.createElement("button"); cancelBtn.type = "button"; cancelBtn.className = "btn small danger"; cancelBtn.textContent = "Cancel";
+  cancelBtn.onclick = () => remove(dbRef(db, `scheduledMessages/${id}`)).catch(() => {});
+  row.append(info, cancelBtn); box.append(row);
+ });
+}
+setInterval(async () => {
+ if (!me || !knownScheduled) return;
+ const now = Date.now();
+ for (const [id, item] of Object.entries(knownScheduled)) {
+  if (!item || item.uid !== me.uid) continue;
+  if ((item.sendAt || 0) <= now && item.targetPath) {
+   try {
+    await dbPush(item.targetPath, {
+     uid: me.uid, username: me.username, text: item.text || "", gif: item.gif || null,
+     attachment: item.attachment || null, replyTo: item.replyTo || null,
+     expiresAt: item.ttlSec ? now + item.ttlSec * 1000 : null, ttlSec: item.ttlSec || 0,
+     scheduledSent: true, createdAt: now
+    });
+    await remove(dbRef(db, `scheduledMessages/${id}`));
+    toast("Scheduled message delivered!");
+   } catch (_) {}
+  }
+ }
+}, 5000);
+
 function renderVideoTile(uid, label, stream, muted = false) {
  const grid = $("video-grid");
  let card = document.getElementById("vtile-" + uid);
  if (!card) {
-  card = document.createElement("div");
-  card.className = "video-tile";
-  card.id = "vtile-" + uid;
-  const vid = document.createElement("video");
-  vid.autoplay = true;
-  vid.playsInline = true;
-  vid.muted = muted;
-  const tag = document.createElement("div");
-  tag.className = "video-label";
-  card.append(vid, tag);
-  grid.append(card);
+  card = document.createElement("div"); card.className = "video-tile"; card.id = "vtile-" + uid;
+  const vid = document.createElement("video"); vid.autoplay = true; vid.playsInline = true; vid.muted = muted;
+  const tag = document.createElement("div"); tag.className = "video-label";
+  card.append(vid, tag); grid.append(card);
  }
  const vid = card.querySelector("video");
  if (vid.srcObject !== stream) vid.srcObject = stream;
  card.querySelector(".video-label").textContent = label;
 }
-function removeVideoTile(uid) {
- document.getElementById("vtile-" + uid)?.remove();
-}
+function removeVideoTile(uid) { document.getElementById("vtile-" + uid)?.remove(); }
 function getActiveVideoTrack() {
- if (isSharingScreen && screenStream) {
-  return screenStream.getVideoTracks()[0] || null;
- }
+ if (isSharingScreen && screenStream) return screenStream.getVideoTracks()[0] || null;
  return localStream?.getVideoTracks()[0] || null;
 }
 
@@ -824,29 +1356,31 @@ async function createPeerConnection(peerUid, peerUsername, isInitiator, roomId) 
  pc.onicecandidate = async ev => {
   if (!ev.candidate || !me || !activeCallRoom) return;
   await dbPush(`calls/${roomId}/signals/${peerUid}`, {
-   from: me.uid,
-   fromName: me.username,
-   type: "candidate",
-   candidate: ev.candidate.toJSON(),
-   createdAt: Date.now()
+   from: me.uid, fromName: me.username, type: "candidate", candidate: ev.candidate.toJSON(), createdAt: Date.now()
   }).catch(() => {});
  };
 
+ pc.onnegotiationneeded = async () => {
+  if (!isInitiator || !activeCallRoom) return;
+  try {
+   if (pc.signalingState !== "stable") return;
+   const offer = await pc.createOffer();
+   await pc.setLocalDescription(offer);
+   await dbPush(`calls/${roomId}/signals/${peerUid}`, {
+    from: me.uid, fromName: me.username, type: "offer", sdp: pc.localDescription.toJSON(), createdAt: Date.now()
+   });
+  } catch (_) {}
+ };
+
  pc.onconnectionstatechange = () => {
-  if (pc.connectionState === "failed" || pc.connectionState === "closed" || pc.connectionState === "disconnected") {
-   removeVideoTile(peerUid);
-  }
+  if (pc.connectionState === "failed" || pc.connectionState === "closed") removeVideoTile(peerUid);
  };
 
  if (isInitiator) {
   const offer = await pc.createOffer();
   await pc.setLocalDescription(offer);
   await dbPush(`calls/${roomId}/signals/${peerUid}`, {
-   from: me.uid,
-   fromName: me.username,
-   type: "offer",
-   sdp: pc.localDescription.toJSON(),
-   createdAt: Date.now()
+   from: me.uid, fromName: me.username, type: "offer", sdp: pc.localDescription.toJSON(), createdAt: Date.now()
   });
  }
  return pc;
@@ -856,87 +1390,75 @@ async function handleSignalPacket(sig, roomId) {
  if (!sig || !sig.from || sig.from === me.uid) return;
  const pc = await createPeerConnection(sig.from, sig.fromName, false, roomId);
  if (sig.type === "offer" && sig.sdp) {
-  await pc.setRemoteDescription(new RTCSessionDescription(sig.sdp));
+  if (pc.signalingState !== "stable") {
+   await Promise.all([pc.setLocalDescription({ type: "rollback" }).catch(() => {}), pc.setRemoteDescription(new RTCSessionDescription(sig.sdp))]);
+  } else {
+   await pc.setRemoteDescription(new RTCSessionDescription(sig.sdp));
+  }
   const answer = await pc.createAnswer();
   await pc.setLocalDescription(answer);
   await dbPush(`calls/${roomId}/signals/${sig.from}`, {
-   from: me.uid,
-   fromName: me.username,
-   type: "answer",
-   sdp: pc.localDescription.toJSON(),
-   createdAt: Date.now()
+   from: me.uid, fromName: me.username, type: "answer", sdp: pc.localDescription.toJSON(), createdAt: Date.now()
   });
  } else if (sig.type === "answer" && sig.sdp) {
-  if (pc.signalingState === "have-local-offer") {
-   await pc.setRemoteDescription(new RTCSessionDescription(sig.sdp));
-  }
+  if (pc.signalingState === "have-local-offer") await pc.setRemoteDescription(new RTCSessionDescription(sig.sdp));
  } else if (sig.type === "candidate" && sig.candidate) {
   try { await pc.addIceCandidate(new RTCIceCandidate(sig.candidate)); } catch (_) {}
  }
 }
 
+function startSpeechTranscripts(roomId) {
+ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+ if (!SR) { toast("Live speech recognition is not supported in this browser."); return; }
+ try {
+  speechRec = new SR(); speechRec.continuous = true; speechRec.interimResults = false;
+  speechRec.onresult = async ev => {
+   const phrase = ev.results[ev.results.length - 1]?.[0]?.transcript?.trim();
+   if (phrase && me && activeCallRoom) {
+    await dbPush(`calls/${roomId}/transcripts`, { uid: me.uid, username: me.username, text: phrase, createdAt: Date.now() }).catch(() => {});
+   }
+  };
+  speechRec.onerror = () => {};
+  speechRec.onend = () => { if (transcriptEnabled && activeCallRoom) { try { speechRec.start(); } catch (_) {} } };
+  speechRec.start();
+ } catch (_) {}
+}
+function stopSpeechTranscripts() { if (speechRec) { try { speechRec.stop(); } catch (_) {} speechRec = null; } }
+
 async function startOrJoinVideoCall() {
  if (!activeRef || !me) { toast("Open a DM or channel first."); return; }
  const roomId = chatPathToCallRoom(activeRef);
- if (activeCallRoom === roomId) {
-  $("video-stage").classList.add("open");
-  return;
- }
+ if (activeCallRoom === roomId) { $("video-stage").classList.add("open"); return; }
  if (activeCallRoom) await leaveVideoCall();
+ if (!navigator.mediaDevices?.getUserMedia) { toast("Camera/microphone access requires HTTPS or localhost."); return; }
 
- if (!navigator.mediaDevices?.getUserMedia) {
-  toast("Camera/microphone access requires HTTPS or localhost.");
-  return;
+ try { localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true }); }
+ catch (_) {
+  try { localStream = await navigator.mediaDevices.getUserMedia({ video: false, audio: true }); camOff = true; toast("Joined voice call (no camera found)."); }
+  catch (err) { toast("Could not access microphone/camera: " + (err?.message || "Permission denied")); return; }
  }
 
- try {
-  localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
- } catch (_) {
-  try {
-   localStream = await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
-   camOff = true;
-   toast("Joined with microphone only (no camera found).");
-  } catch (err) {
-   toast("Could not access camera/microphone: " + (err?.message || "Permission denied"));
-   return;
-  }
- }
-
- activeCallRoom = roomId;
- activeCallLabel = $("chat-title").textContent || "Call";
- micMuted = false;
- camOff = !localStream.getVideoTracks().length;
- isSharingScreen = false;
+ activeCallRoom = roomId; activeCallLabel = $("chat-title").textContent || "Call";
+ micMuted = false; camOff = !localStream.getVideoTracks().length; isSharingScreen = false;
  $("toggle-mic-btn").textContent = "🎤 Mute";
  $("toggle-cam-btn").textContent = camOff ? "📷 Camera Off" : "📷 Camera On";
  $("share-screen-btn").textContent = "🖥 Share Screen";
- $("video-grid").innerHTML = "";
- $("video-stage").classList.add("open");
- $("active-call-banner").classList.remove("show");
+ $("video-grid").innerHTML = ""; $("transcript-lines").innerHTML = "";
+ $("video-stage").classList.add("open"); $("active-call-banner").classList.remove("show");
 
  renderVideoTile(me.uid, `${me.username} (You)`, localStream, true);
-
- await dbSet(`calls/${roomId}/participants/${me.uid}`, {
-  username: me.username,
-  joinedAt: Date.now()
- });
+ logPresenceEvent(`Joined call in ${activeCallLabel}`);
+ await dbSet(`calls/${roomId}/participants/${me.uid}`, { username: me.username, joinedAt: Date.now() });
 
  if (stopCallParticipants) stopCallParticipants();
  stopCallParticipants = dbListen(`calls/${roomId}/participants`, async parts => {
   const activeUids = new Set(Object.keys(parts || {}));
   for (const [peerUid, pc] of peerConnections.entries()) {
-   if (!activeUids.has(peerUid)) {
-    pc.close();
-    peerConnections.delete(peerUid);
-    removeVideoTile(peerUid);
-   }
+   if (!activeUids.has(peerUid)) { pc.close(); peerConnections.delete(peerUid); removeVideoTile(peerUid); }
   }
   for (const [peerUid, pData] of Object.entries(parts || {})) {
    if (peerUid === me.uid) continue;
-   const shouldInitiate = me.uid < peerUid;
-   if (shouldInitiate && !peerConnections.has(peerUid)) {
-    await createPeerConnection(peerUid, pData?.username || "Peer", true, roomId);
-   }
+   if (me.uid < peerUid && !peerConnections.has(peerUid)) await createPeerConnection(peerUid, pData?.username || "Peer", true, roomId);
   }
  });
 
@@ -945,31 +1467,35 @@ async function startOrJoinVideoCall() {
  stopCallSignals = dbListen(`calls/${roomId}/signals/${me.uid}`, async sigs => {
   for (const [key, sig] of Object.entries(sigs || {})) {
    if (seenSignalKeys.has(key)) continue;
-   seenSignalKeys.add(key);
-   await handleSignalPacket(sig, roomId);
+   seenSignalKeys.add(key); await handleSignalPacket(sig, roomId);
   }
+ });
+
+ seenTranscriptKeys.clear();
+ if (stopCallTranscripts) stopCallTranscripts();
+ stopCallTranscripts = dbListen(`calls/${roomId}/transcripts`, tData => {
+  Object.entries(tData || {}).forEach(([k, item]) => {
+   if (seenTranscriptKeys.has(k) || !item?.text) return;
+   seenTranscriptKeys.add(k);
+   const line = document.createElement("div"); line.className = "transcript-line";
+   line.innerHTML = `<strong>${item.username || "Speaker"}:</strong> `;
+   line.append(document.createTextNode(item.text));
+   $("transcript-lines").append(line); $("transcript-box").scrollTop = $("transcript-box").scrollHeight;
+  });
  });
 }
 
 async function leaveVideoCall() {
- const roomId = activeCallRoom;
- activeCallRoom = null;
- activeCallLabel = "";
- isSharingScreen = false;
- $("video-stage").classList.remove("open");
- $("video-grid").innerHTML = "";
+ const roomId = activeCallRoom; activeCallRoom = null; activeCallLabel = ""; isSharingScreen = false; transcriptEnabled = false;
+ stopSpeechTranscripts();
+ $("transcript-box").style.display = "none"; $("toggle-transcript-btn").textContent = "📝 Live Transcript";
+ $("video-stage").classList.remove("open"); $("video-grid").innerHTML = "";
  if (stopCallParticipants) { stopCallParticipants(); stopCallParticipants = null; }
  if (stopCallSignals) { stopCallSignals(); stopCallSignals = null; }
- peerConnections.forEach(pc => pc.close());
- peerConnections.clear();
- if (screenStream) {
-  screenStream.getTracks().forEach(t => t.stop());
-  screenStream = null;
- }
- if (localStream) {
-  localStream.getTracks().forEach(t => t.stop());
-  localStream = null;
- }
+ if (stopCallTranscripts) { stopCallTranscripts(); stopCallTranscripts = null; }
+ peerConnections.forEach(pc => pc.close()); peerConnections.clear();
+ if (screenStream) { screenStream.getTracks().forEach(t => t.stop()); screenStream = null; }
+ if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
  if (roomId && me) {
   await remove(dbRef(db, `calls/${roomId}/participants/${me.uid}`)).catch(() => {});
   await remove(dbRef(db, `calls/${roomId}/signals/${me.uid}`)).catch(() => {});
@@ -980,16 +1506,20 @@ $("start-video-btn").onclick = startOrJoinVideoCall;
 $("banner-join-call-btn").onclick = startOrJoinVideoCall;
 $("leave-call-btn").onclick = leaveVideoCall;
 $("toggle-mic-btn").onclick = () => {
- if (!localStream) return;
- micMuted = !micMuted;
+ if (!localStream) return; micMuted = !micMuted;
  localStream.getAudioTracks().forEach(t => { t.enabled = !micMuted; });
  $("toggle-mic-btn").textContent = micMuted ? "🔇 Unmute" : "🎤 Mute";
 };
 $("toggle-cam-btn").onclick = () => {
- if (!localStream) return;
- camOff = !camOff;
+ if (!localStream) return; camOff = !camOff;
  localStream.getVideoTracks().forEach(t => { t.enabled = !camOff; });
  $("toggle-cam-btn").textContent = camOff ? "📷 Camera On" : "📷 Camera Off";
+};
+$("toggle-transcript-btn").onclick = () => {
+ if (!activeCallRoom) return; transcriptEnabled = !transcriptEnabled;
+ $("transcript-box").style.display = transcriptEnabled ? "block" : "none";
+ $("toggle-transcript-btn").textContent = transcriptEnabled ? "📝 Stop Transcript" : "📝 Live Transcript";
+ if (transcriptEnabled) startSpeechTranscripts(activeCallRoom); else stopSpeechTranscripts();
 };
 $("share-screen-btn").onclick = async () => {
  if (!isSharingScreen) {
@@ -997,61 +1527,38 @@ $("share-screen-btn").onclick = async () => {
   try {
    screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
    const screenTrack = screenStream.getVideoTracks()[0];
-   peerConnections.forEach(pc => {
-    const sender = pc.getSenders().find(s => s.track && s.track.kind === "video");
-    if (sender && screenTrack) sender.replaceTrack(screenTrack);
-   });
+   peerConnections.forEach(pc => { const sender = pc.getSenders().find(s => s.track && s.track.kind === "video"); if (sender && screenTrack) sender.replaceTrack(screenTrack); });
    renderVideoTile(me.uid, `${me.username} (Screen)`, screenStream, true);
-   isSharingScreen = true;
-   $("share-screen-btn").textContent = "🛑 Stop Share";
-   screenTrack.onended = () => {
-    if (isSharingScreen) $("share-screen-btn").click();
-   };
-  } catch (e) {
-   toast("Screen share canceled or blocked.");
-  }
+   isSharingScreen = true; $("share-screen-btn").textContent = "🛑 Stop Share";
+   screenTrack.onended = () => { if (isSharingScreen) $("share-screen-btn").click(); };
+  } catch (_) { toast("Screen share canceled or blocked."); }
  } else {
-  if (screenStream) {
-   screenStream.getTracks().forEach(t => t.stop());
-   screenStream = null;
-  }
+  if (screenStream) { screenStream.getTracks().forEach(t => t.stop()); screenStream = null; }
   const camTrack = localStream?.getVideoTracks()[0] || null;
-  peerConnections.forEach(pc => {
-   const sender = pc.getSenders().find(s => s.track && s.track.kind === "video");
-   if (sender && camTrack) sender.replaceTrack(camTrack);
-  });
+  peerConnections.forEach(pc => { const sender = pc.getSenders().find(s => s.track && s.track.kind === "video"); if (sender && camTrack) sender.replaceTrack(camTrack); });
   if (localStream) renderVideoTile(me.uid, `${me.username} (You)`, localStream, true);
-  isSharingScreen = false;
-  $("share-screen-btn").textContent = "🖥 Share Screen";
+  isSharingScreen = false; $("share-screen-btn").textContent = "🖥 Share Screen";
  }
 };
 
 async function refreshCallBannerForCurrentChat() {
  const banner = $("active-call-banner");
- if (!activeRef || activeCallRoom === chatPathToCallRoom(activeRef)) {
-  banner.classList.remove("show");
-  return;
- }
+ if (!activeRef || activeCallRoom === chatPathToCallRoom(activeRef)) { banner.classList.remove("show"); return; }
  const parts = await dbGet(`calls/${chatPathToCallRoom(activeRef)}/participants`);
  const names = Object.values(parts || {}).map(p => p?.username).filter(Boolean);
- if (names.length) {
-  $("call-banner-text").textContent = `📹 ${names.join(", ")} in a video call`;
-  banner.classList.add("show");
- } else {
-  banner.classList.remove("show");
- }
+ if (names.length) { $("call-banner-text").textContent = `📹 ${names.join(", ")} in a call`; banner.classList.add("show"); }
+ else banner.classList.remove("show");
 }
 
 function showView(name) {
  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
  $("view-" + name).classList.add("active");
- $("gif-picker").classList.remove("open");
- $("emoji-picker").classList.remove("open");
+ $("gif-picker").classList.remove("open"); $("emoji-picker").classList.remove("open");
  if (name !== "chat") {
-  $("members").classList.remove("show");
-  $("active-call-banner").classList.remove("show");
-  activeRef = null; activeKind = null; activeServer = null;
-  updateServerControls();
+  $("members").classList.remove("show"); $("thread-drawer").classList.remove("open");
+  $("active-call-banner").classList.remove("show"); $("recap-banner").classList.remove("show");
+  activeRef = null; activeKind = null; activeServer = null; replyTarget = null;
+  $("reply-bar").classList.remove("show"); updateServerControls();
   if (stopMessages) { stopMessages(); stopMessages = null; }
  }
 }
@@ -1070,129 +1577,87 @@ $("auth-switch").onclick = () => authMode(mode === "login" ? "register" : "login
 async function submitAuth() {
  const username = $("username").value.trim(), password = $("password").value;
  $("auth-error").textContent = "";
- if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) {
-  $("auth-error").textContent = "Username must be 3–24 characters (letters, numbers, underscores).";
-  return;
- }
- if (password.length < 6) {
-  $("auth-error").textContent = "Password must contain at least 6 characters.";
-  return;
- }
+ if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) { $("auth-error").textContent = "Username must be 3–24 characters (letters, numbers, underscores)."; return; }
+ if (password.length < 6) { $("auth-error").textContent = "Password must contain at least 6 characters."; return; }
  $("auth-submit").disabled = true;
  const lower = username.toLowerCase();
  try {
   if (mode === "register") {
-   const uid = randomId("user");
-   const salt = randomId("salt");
-   const passwordHash = await hashPassword(password, salt);
+   const uid = randomId("user"), salt = randomId("salt"), passwordHash = await hashPassword(password, salt);
    const tx = await runTransaction(dbRef(db, "usernames/" + lower), cur => cur === null ? uid : undefined);
-   if (!tx.committed) {
-    $("auth-error").textContent = "That username is already taken.";
-    return;
-   }
-   const profile = { uid, username, usernameLower: lower, salt, passwordHash, bio: "", createdAt: Date.now() };
+   if (!tx.committed) { $("auth-error").textContent = "That username is already taken."; return; }
+   const profile = { uid, username, usernameLower: lower, salt, passwordHash, bio: "", avatarUrl: "", timelineEnabled: false, createdAt: Date.now() };
    await dbSet("users/" + uid, profile);
-   startSession(profile);
-   toast("Account saved to Wormhole!");
+   startSession(profile); openTutorial(); toast("Account created! Welcome to WORMHOLE.");
   } else {
    const uid = await dbGet("usernames/" + lower);
-   if (!uid) {
-    $("auth-error").textContent = "No account found with that username.";
-    return;
-   }
+   if (!uid) { $("auth-error").textContent = "No account found with that username."; return; }
    const profile = await dbGet("users/" + uid);
-   if (!profile || !profile.passwordHash) {
-    $("auth-error").textContent = "Account data not found.";
-    return;
-   }
-   const candidateHash = await hashPassword(password, profile.salt || "");
-   if (candidateHash !== profile.passwordHash) {
-    $("auth-error").textContent = "Incorrect username or password.";
-    return;
-   }
+   if (!profile || !profile.passwordHash) { $("auth-error").textContent = "Account data not found."; return; }
+   if (await hashPassword(password, profile.salt || "") !== profile.passwordHash) { $("auth-error").textContent = "Incorrect username or password."; return; }
    startSession({ uid, ...profile });
   }
- } catch (e) {
-  $("auth-error").textContent = fbError(e, "Authentication failed.");
- } finally {
-  $("auth-submit").disabled = false;
- }
+ } catch (e) { $("auth-error").textContent = fbError(e, "Authentication failed."); }
+ finally { $("auth-submit").disabled = false; }
 }
 $("auth-submit").onclick = submitAuth;
-["username", "password"].forEach(id => $(id).addEventListener("keydown", e => {
- if (e.key === "Enter") { e.preventDefault(); submitAuth(); }
-}));
+["username", "password"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submitAuth(); } }));
 
 function startSession(profile) {
  me = profile;
- initialFriendSync = true;
- seenRequestUids.clear();
- clearWatchers();
+ pendingAvatarFile = null; pendingAvatarDataUrl = null; clearAvatarFlag = false;
+ initialFriendSync = true; seenRequestUids.clear(); clearWatchers();
  localStorage.setItem(SESSION_KEY, profile.uid);
- $("auth").style.display = "none";
- $("password").value = "";
- $("settings-username").value = me.username;
- $("settings-bio").value = me.bio || "";
+ $("auth").style.display = "none"; $("password").value = ""; $("avatar-input").value = "";
+ $("settings-username").value = me.username; $("settings-bio").value = me.bio || "";
+ $("settings-timeline-enabled").checked = Boolean(me.timelineEnabled);
+ syncAiConfigInputs();
  refreshUserUI();
+ logPresenceEvent("Came online");
+
  if (stopUsers) stopUsers();
  stopUsers = dbListen("users", data => {
-  knownUsers = data || {};
-  refreshUserUI();
+  knownUsers = data || {}; refreshUserUI();
   if (activeKind === "server" && activeServer) loadMembers(activeServer.id);
  });
- subscribeHome();
- subscribeServers();
- renderHomeNav();
+ if (stopScheduled) stopScheduled();
+ stopScheduled = dbListen("scheduledMessages", data => { knownScheduled = data || {}; renderScheduledList(); });
+
+ subscribeHome(); subscribeServers(); renderHomeNav();
 }
 $("logout-btn").onclick = async () => {
- await leaveVideoCall();
- me = null;
+ await logPresenceEvent("Went offline"); await leaveVideoCall(); me = null;
  localStorage.removeItem(SESSION_KEY);
- [stopMessages, stopFriends, stopRequests, stopServers, stopMembers, stopUsers].forEach(fn => fn && fn());
- stopMessages = stopFriends = stopRequests = stopServers = stopMembers = stopUsers = null;
- clearWatchers();
- activeServer = null;
- updateServerControls();
- $("popup-stack").innerHTML = "";
- $("auth").style.display = "grid";
+ [stopMessages, stopFriends, stopRequests, stopServers, stopMembers, stopUsers, stopScheduled, stopThread].forEach(fn => fn && fn());
+ stopMessages = stopFriends = stopRequests = stopServers = stopMembers = stopUsers = stopScheduled = stopThread = null;
+ clearWatchers(); activeServer = null; updateServerControls();
+ $("popup-stack").innerHTML = ""; $("auth").style.display = "grid";
 };
 
 (async function restoreSession() {
- const savedUid = localStorage.getItem(SESSION_KEY);
- if (!savedUid) return;
+ const savedUid = localStorage.getItem(SESSION_KEY); if (!savedUid) return;
  try {
   const profile = await dbGet("users/" + savedUid);
   if (profile && profile.username) startSession({ uid: savedUid, ...profile });
   else localStorage.removeItem(SESSION_KEY);
- } catch (e) {
-  toast(fbError(e, "Could not restore session."));
- }
+ } catch (e) { toast(fbError(e, "Could not restore session.")); }
 })();
 
 function subscribeHome() {
  if (stopFriends) stopFriends(); if (stopRequests) stopRequests();
  stopFriends = dbListen("friends/" + me.uid, data => {
-  knownFriends = data || {};
-  renderFriends();
+  knownFriends = data || {}; renderFriends();
   if (activeKind === "home") renderHomeNav();
   syncMessageWatchers();
  });
  stopRequests = dbListen("friendRequests/" + me.uid, data => {
-  const reqs = data || {};
-  renderRequests(reqs);
+  const reqs = data || {}; renderRequests(reqs);
   Object.entries(reqs).forEach(([uid, req]) => {
    if (!req || !req.username) return;
    if (!seenRequestUids.has(uid)) {
     seenRequestUids.add(uid);
     if (!initialFriendSync) {
-     showPopup({
-      kind: "friend",
-      badge: "👋",
-      title: "New Friend Request",
-      meta: "Friends Dashboard",
-      text: `${req.username} wants to be friends.`,
-      onClick: () => $("home-guild").click()
-     });
+     showPopup({ kind: "friend", badge: "👋", title: "New Friend Request", meta: "Friends Dashboard", text: `${req.username} wants to be friends.`, onClick: () => $("home-guild").click() });
     }
    }
   });
@@ -1203,12 +1668,21 @@ function renderHomeNav() {
  $("side-title").textContent = "Direct Messages";
  $("side-action").onclick = createServer;
  updateServerControls();
- $("nav").innerHTML = '<div class="section-label">Messages</div><button class="nav-btn active" id="home-nav">⌂ Friends</button><div class="section-label">Direct Messages</div><div id="dm-nav"></div>';
+ $("nav").innerHTML = '<div class="section-label">Messages</div><button class="nav-btn active" id="home-nav">⌂ Friends</button><button class="nav-btn" id="ai-nav-btn"><span>🤖 ' + AI_BOT_NAME + '</span><span class="ai-pill">AI</span></button><div class="section-label">Direct Messages</div><div id="dm-nav"></div>';
  $("home-nav").onclick = () => { activeKind = "home"; showView("home"); $("home-nav").classList.add("active"); renderHomeNav(); };
+ $("ai-nav-btn").onclick = openAiChatbot;
  const box = $("dm-nav");
  Object.entries(knownFriends).forEach(([uid, friend]) => {
   if (!friend || !friend.username) return;
-  const b = document.createElement("button"); b.className = "nav-btn"; b.textContent = "● " + friend.username; b.onclick = () => openDM(uid, friend.username); box.appendChild(b);
+  const convId = [me.uid, uid].sort().join("_");
+  const path = `conversations/${convId}/messages`;
+  const b = document.createElement("button"); b.className = "nav-btn";
+  const label = document.createElement("span"); label.textContent = "● " + friend.username; b.append(label);
+  const pings = pingCountByPath.get(path) || 0, unreads = unreadByPath.get(path) || 0;
+  if (pings > 0 || unreads > 0) {
+   const badge = document.createElement("span"); badge.className = "ping-badge"; badge.textContent = pings > 0 ? `@${pings}` : `${unreads}`; b.append(badge);
+  }
+  b.onclick = () => openDM(uid, friend.username); box.append(b);
  });
 }
 function renderFriends() {
@@ -1218,25 +1692,17 @@ function renderFriends() {
  box.className = "";
  entries.forEach(([uid, f]) => {
   const row = document.createElement("div"); row.className = "rowitem";
-  const left = document.createElement("span"); left.textContent = "🟢 " + f.username;
+  const left = document.createElement("span"); left.textContent = "🟢 " + f.username; left.style.cursor = "pointer"; left.onclick = () => openProfileModal(uid);
   const actions = document.createElement("div"); actions.style.display = "flex"; actions.style.gap = "6px";
   const msgBtn = document.createElement("button"); msgBtn.className = "btn small"; msgBtn.textContent = "Message"; msgBtn.onclick = () => openDM(uid, f.username);
   const remBtn = document.createElement("button"); remBtn.className = "btn small danger"; remBtn.textContent = "Remove"; remBtn.onclick = () => removeFriend(uid, f.username);
-  actions.append(msgBtn, remBtn);
-  row.append(left, actions); box.append(row);
+  actions.append(msgBtn, remBtn); row.append(left, actions); box.append(row);
  });
 }
 async function removeFriend(friendUid, friendName) {
  if (!confirm(`Remove ${friendName} from your friends list?`)) return;
- try {
-  await dbUpdate({
-   [`friends/${me.uid}/${friendUid}`]: null,
-   [`friends/${friendUid}/${me.uid}`]: null
-  });
-  toast(`Removed ${friendName}.`);
- } catch (e) {
-  toast(fbError(e, "Could not remove friend."));
- }
+ try { await dbUpdate({ [`friends/${me.uid}/${friendUid}`]: null, [`friends/${friendUid}/${me.uid}`]: null }); toast(`Removed ${friendName}.`); }
+ catch (e) { toast(fbError(e, "Could not remove friend.")); }
 }
 function renderRequests(data) {
  const box = $("requests"); box.innerHTML = "";
@@ -1266,145 +1732,110 @@ $("send-request").onclick = async () => {
 };
 async function acceptRequest(uid, username) {
  try {
-  await dbUpdate({
-   [`friends/${me.uid}/${uid}`]: { username },
-   [`friends/${uid}/${me.uid}`]: { username: me.username },
-   [`friendRequests/${me.uid}/${uid}`]: null
-  });
+  await dbUpdate({ [`friends/${me.uid}/${uid}`]: { username }, [`friends/${uid}/${me.uid}`]: { username: me.username }, [`friendRequests/${me.uid}/${uid}`]: null });
   toast("Friend added.");
  } catch (e) { toast(fbError(e)); }
 }
 async function openDM(uid, username) {
  const id = [me.uid, uid].sort().join("_");
  try {
-  await dbUpdate({
-   [`conversations/${id}/members/${me.uid}`]: true,
-   [`conversations/${id}/members/${uid}`]: true
-  });
+  await dbUpdate({ [`conversations/${id}/members/${me.uid}`]: true, [`conversations/${id}/members/${uid}`]: true });
   openChat("dm", `conversations/${id}/messages`, username, null);
  } catch (e) { toast(fbError(e)); }
 }
+
 function openChat(kind, path, title, server) {
  activeKind = kind; activeRef = path; activeServer = server || null;
+ replyTarget = null; $("reply-bar").classList.remove("show"); $("thread-drawer").classList.remove("open");
+ unreadByPath.delete(path); pingCountByPath.delete(path); lastSeenByPath.set(path, Date.now());
+ $("recap-banner").classList.remove("show");
+
  updateServerControls();
  $("chat-title").textContent = title;
- $("message-input").placeholder = "Message " + title;
+ $("message-input").placeholder = kind === "ai" ? "Ask WORMHOLE AI anything..." : `Message ${title} (@username to ping)`;
  showView("chat");
  activeKind = kind; activeRef = path; activeServer = server || null;
  updateServerControls();
+ logPresenceEvent(`Opened ${kind === "server" ? "#" + title : title}`);
+
  if (activeCallRoom !== chatPathToCallRoom(path)) $("video-stage").classList.remove("open");
  refreshCallBannerForCurrentChat();
  if (stopMessages) stopMessages();
  $("chatlog").innerHTML = '<div class="empty">Loading messages…</div>';
  stopMessages = dbListen(path, data => renderMessages(data || {}));
- if (kind === "server" && server) loadMembers(server.id);
+ if (kind === "server" && server) { loadMembers(server.id); renderServerNav(server.id, getServerData(server.id) || server); }
  else $("members").classList.remove("show");
 }
 
-// Emoji Picker & Reactions
 function initEmojiPicker() {
- const grid = $("emoji-grid");
- grid.innerHTML = "";
+ const grid = $("emoji-grid"); grid.innerHTML = "";
  EMOJIS.forEach(em => {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "emoji-btn";
-  btn.textContent = em;
-  btn.title = "Insert " + em;
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "emoji-btn"; btn.textContent = em; btn.title = "Insert " + em;
   btn.onclick = () => {
    const input = $("message-input");
-   const start = input.selectionStart ?? input.value.length;
-   const end = input.selectionEnd ?? input.value.length;
+   const start = input.selectionStart ?? input.value.length, end = input.selectionEnd ?? input.value.length;
    input.value = input.value.slice(0, start) + em + input.value.slice(end);
-   input.focus();
-   const nextPos = start + em.length;
-   input.setSelectionRange(nextPos, nextPos);
+   input.focus(); const nextPos = start + em.length; input.setSelectionRange(nextPos, nextPos);
   };
   grid.append(btn);
  });
 }
 initEmojiPicker();
-$("emoji-btn").onclick = () => {
- $("gif-picker").classList.remove("open");
- $("emoji-picker").classList.toggle("open");
-};
+$("emoji-btn").onclick = () => { $("gif-picker").classList.remove("open"); $("emoji-picker").classList.toggle("open"); };
 $("close-emoji-btn").onclick = () => $("emoji-picker").classList.remove("open");
+$("ping-everyone-btn").onclick = () => { const inp = $("message-input"); inp.value = (inp.value ? inp.value + " " : "") + "@everyone "; inp.focus(); };
 
 async function toggleReaction(msgId, emoji) {
  if (!activeRef || !msgId || !me) return;
  const path = `${activeRef}/${msgId}/reactions/${emoji}/${me.uid}`;
- try {
-  const existing = await dbGet(path);
-  await dbSet(path, existing ? null : true);
- } catch (e) {
-  toast(fbError(e, "Could not update reaction."));
- }
+ try { const existing = await dbGet(path); await dbSet(path, existing ? null : true); }
+ catch (e) { toast(fbError(e, "Could not update reaction.")); }
 }
 
-// GIF Picker
 function initGifPresets() {
- const grid = $("gif-presets");
- grid.innerHTML = "";
+ const grid = $("gif-presets"); grid.innerHTML = "";
  GIF_PRESETS.forEach(g => {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "gif-tile";
-  btn.title = g.name;
-  const img = document.createElement("img");
-  img.src = g.url;
-  img.alt = g.name;
-  btn.append(img);
-  btn.onclick = () => sendGif(g.url);
-  grid.append(btn);
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "gif-tile"; btn.title = g.name;
+  const img = document.createElement("img"); img.src = g.url; img.alt = g.name;
+  btn.append(img); btn.onclick = () => sendGif(g.url); grid.append(btn);
  });
 }
 initGifPresets();
-$("gif-btn").onclick = () => {
- $("emoji-picker").classList.remove("open");
- $("gif-picker").classList.toggle("open");
-};
+$("gif-btn").onclick = () => { $("emoji-picker").classList.remove("open"); $("gif-picker").classList.toggle("open"); };
 $("close-gif-btn").onclick = () => $("gif-picker").classList.remove("open");
 async function sendGif(url) {
  const clean = (url || "").trim();
  if (!/^https?:\/\//i.test(clean)) { toast("Enter a valid http(s) GIF/image URL."); return; }
- if (!activeRef || !activeKind) { toast("Open a DM or channel first."); return; }
+ if (!activeRef || !activeKind) { toast("Open a DM, AI chat, or channel first."); return; }
+ const ttlSec = Number($("ttl-select").value || 0);
  try {
-  await dbPush(activeRef, { uid: me.uid, username: me.username, text: "", gif: clean, attachment: null, createdAt: Date.now() });
-  $("custom-gif-url").value = "";
-  $("gif-picker").classList.remove("open");
+  await dbPush(activeRef, {
+   uid: me.uid, username: me.username, text: "", gif: clean, attachment: null,
+   replyTo: replyTarget, ttlSec, expiresAt: ttlSec ? Date.now() + ttlSec * 1000 : null, createdAt: Date.now()
+  });
+  replyTarget = null; $("reply-bar").classList.remove("show"); $("custom-gif-url").value = ""; $("gif-picker").classList.remove("open");
  } catch (e) { toast(fbError(e, "Failed to send GIF.")); }
 }
 $("send-custom-gif").onclick = () => sendGif($("custom-gif-url").value);
 
-// Attachments
 function clearAttachment() {
- pendingFile = null;
- $("file-input").value = "";
+ pendingFile = null; $("file-input").value = "";
  if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
- $("preview-thumb").hidden = true;
- $("preview-thumb").src = "";
- $("preview-name").textContent = "";
- $("preview-meta").textContent = "";
+ $("preview-thumb").hidden = true; $("preview-thumb").src = "";
+ $("preview-name").textContent = ""; $("preview-meta").textContent = "";
  $("attachment-preview").classList.remove("show");
 }
 $("attach-btn").onclick = () => $("file-input").click();
 $("clear-attachment").onclick = clearAttachment;
 $("file-input").onchange = () => {
- const file = $("file-input").files?.[0];
- if (!file) return;
- if (file.size > MAX_FILE_BYTES) {
-  toast("File must be 10 MB or smaller.");
-  $("file-input").value = "";
-  return;
- }
+ const file = $("file-input").files?.[0]; if (!file) return;
+ if (file.size > MAX_FILE_BYTES) { toast("File must be 10 MB or smaller."); $("file-input").value = ""; return; }
  clearAttachment();
  pendingFile = file;
  $("preview-name").textContent = file.name;
  $("preview-meta").textContent = formatBytes(file.size) + (file.type ? " · " + file.type : "");
  if (isImageFile(file.type, file.name)) {
-  previewUrl = URL.createObjectURL(file);
-  $("preview-thumb").src = previewUrl;
-  $("preview-thumb").hidden = false;
+  previewUrl = URL.createObjectURL(file); $("preview-thumb").src = previewUrl; $("preview-thumb").hidden = false;
  }
  $("attachment-preview").classList.add("show");
 };
@@ -1412,177 +1843,353 @@ $("file-input").onchange = () => {
 async function uploadAttachment(file) {
  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 100) || "upload";
  const path = `attachments/${me.uid}/${Date.now()}_${safeName}`;
- const sRef = storageRef(storage, path);
- await uploadBytes(sRef, file, { contentType: file.type || "application/octet-stream" });
- const url = await getDownloadURL(sRef);
- return { name: file.name, size: file.size, type: file.type || "application/octet-stream", url };
-}
-
-async function deleteMessage(msgId) {
- if (!activeRef || !msgId) return;
  try {
-  await remove(dbRef(db, `${activeRef}/${msgId}`));
-  toast("Message deleted.");
- } catch (e) {
-  toast(fbError(e, "Could not delete message."));
+  const sRef = storageRef(storage, path);
+  await uploadBytes(sRef, file, { contentType: file.type || "application/octet-stream" });
+  const url = await getDownloadURL(sRef);
+  return { name: file.name, size: file.size, type: file.type || "application/octet-stream", url, storage: "firebase" };
+ } catch (storageErr) {
+  console.warn("[WORMHOLE] Storage upload failed, trying inline fallback:", storageErr);
+  if (file.size > MAX_INLINE_FILE_BYTES) {
+   throw new Error(`Storage upload failed (${storageErr?.message || "check Storage rules/bucket"}), and file exceeds ${formatBytes(MAX_INLINE_FILE_BYTES)} inline fallback limit.`);
+  }
+  const dataUrl = await readFileAsDataUrl(file);
+  toast("Storage unavailable — attached file via inline fallback.");
+  return { name: file.name, size: file.size, type: file.type || "application/octet-stream", url: dataUrl, storage: "inline" };
  }
 }
 
+function requestDeleteMessage(msgId, msgObj) {
+ pendingDeleteMsg = { msgId, msgObj };
+ $("confirm-del-preview").textContent = msgObj?.text
+  ? `Delete "${msgObj.text.slice(0, 90)}"? This cannot be undone.`
+  : "Are you sure you want to permanently delete this message?";
+ $("confirm-del-backdrop").classList.add("open");
+}
+function closeDeleteModal() { pendingDeleteMsg = null; $("confirm-del-backdrop").classList.remove("open"); }
+$("cancel-del-btn").onclick = closeDeleteModal; $("cancel-del-x").onclick = closeDeleteModal;
+$("confirm-del-backdrop").onclick = e => { if (e.target === $("confirm-del-backdrop")) closeDeleteModal(); };
+$("confirm-del-btn").onclick = async () => {
+ if (!activeRef || !pendingDeleteMsg) return;
+ const { msgId } = pendingDeleteMsg; closeDeleteModal();
+ try { await remove(dbRef(db, `${activeRef}/${msgId}`)); toast("Message deleted."); }
+ catch (e) { toast(fbError(e, "Could not delete message.")); }
+};
+
+function setReplyContext(msgId, m, branched = false) {
+ replyTarget = {
+  id: msgId, username: m.username || "User",
+  text: (m.text || (m.gif ? "[GIF]" : (m.attachment ? `[File: ${m.attachment.name}]` : ""))).slice(0, 120),
+  branched
+ };
+ $("reply-bar-text").textContent = `${branched ? "🌿 Branching from" : "↩ Replying to"} ${replyTarget.username}: ${replyTarget.text}`;
+ $("reply-bar").classList.add("show"); $("message-input").focus();
+}
+$("cancel-reply-btn").onclick = () => { replyTarget = null; $("reply-bar").classList.remove("show"); };
+
+function openThreadDrawer(msgId, m) {
+ if (!activeRef || !msgId) return;
+ activeThreadMsgId = msgId;
+ $("thread-title").textContent = `🧵 Thread · ${m.username || "Message"}`;
+ $("thread-parent-box").innerHTML = `<strong>${m.username || "User"}</strong> <span class="time">${formatSmartTimestamp(m.createdAt)}</span><div style="margin-top:4px;color:#dce1f2">${m.text || "[Attachment/GIF]"}</div>`;
+ $("thread-drawer").classList.add("open");
+ if (stopThread) stopThread();
+ stopThread = dbListen(`${activeRef}/${msgId}/thread`, tData => {
+  const box = $("thread-msgs"); box.innerHTML = "";
+  const entries = Object.values(tData || {}).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  if (!entries.length) { box.innerHTML = '<div class="empty">No thread replies yet.</div>'; return; }
+  entries.forEach(item => {
+   const div = document.createElement("div"); div.className = "thread-msg";
+   div.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:3px"><strong style="color:#fff">${item.username || "User"}</strong><span class="time">${formatSmartTimestamp(item.createdAt)}</span></div>`;
+   const txt = document.createElement("div"); txt.textContent = item.text || "";
+   div.append(txt); box.append(div);
+  });
+  box.scrollTop = box.scrollHeight;
+ });
+}
+$("close-thread-btn").onclick = () => { $("thread-drawer").classList.remove("open"); activeThreadMsgId = null; if (stopThread) { stopThread(); stopThread = null; } };
+$("thread-form").onsubmit = async ev => {
+ ev.preventDefault();
+ const txt = $("thread-input").value.trim();
+ if (!txt || !activeRef || !activeThreadMsgId || !me) return;
+ try { await dbPush(`${activeRef}/${activeThreadMsgId}/thread`, { uid: me.uid, username: me.username, text: txt, createdAt: Date.now() }); $("thread-input").value = ""; }
+ catch (e) { toast(fbError(e, "Could not send thread reply.")); }
+};
+
 function renderLinkEmbed(urlStr) {
- let parsed;
- try { parsed = new URL(urlStr); } catch (_) { return null; }
- const box = document.createElement("div");
- box.className = "link-embed";
- const site = document.createElement("div");
- site.className = "embed-site";
- site.textContent = parsed.hostname.replace(/^www\./, "");
- const title = document.createElement("a");
- title.className = "embed-title";
- title.href = parsed.href;
- title.target = "_blank";
- title.rel = "noopener noreferrer";
+ let parsed; try { parsed = new URL(urlStr); } catch (_) { return null; }
+ const box = document.createElement("div"); box.className = "link-embed";
+ const site = document.createElement("div"); site.className = "embed-site"; site.textContent = parsed.hostname.replace(/^www\./, "");
+ const title = document.createElement("a"); title.className = "embed-title"; title.href = parsed.href; title.target = "_blank"; title.rel = "noopener noreferrer";
  title.textContent = parsed.pathname && parsed.pathname !== "/" ? `${parsed.hostname}${parsed.pathname}` : parsed.href;
- const subUrl = document.createElement("div");
- subUrl.className = "embed-url";
- subUrl.textContent = parsed.href;
+ const subUrl = document.createElement("div"); subUrl.className = "embed-url"; subUrl.textContent = parsed.href;
  box.append(site, title, subUrl);
  if (isImageFile("", parsed.pathname)) {
-  const img = document.createElement("img");
-  img.className = "embed-thumb";
-  img.src = parsed.href;
-  img.alt = "Embedded preview";
-  img.loading = "lazy";
+  const img = document.createElement("img"); img.className = "embed-thumb"; img.src = parsed.href; img.alt = "Embedded preview"; img.loading = "lazy";
   img.onclick = () => window.open(parsed.href, "_blank", "noopener,noreferrer");
   box.append(img);
  }
  return box;
 }
 
+function groupMessagesIntoBunches(sortedEntries) {
+ const bunches = [];
+ for (const [id, m] of sortedEntries) {
+  const prevBunch = bunches[bunches.length - 1];
+  const prevItem = prevBunch ? prevBunch.items[prevBunch.items.length - 1] : null;
+  const sameSender = prevBunch && prevBunch.uid === m.uid && prevBunch.username === m.username;
+  const withinWindow = prevItem && Math.abs((m.createdAt || 0) - (prevItem[1].createdAt || 0)) <= BUNCH_WINDOW_MS;
+  const sameBranchMode = Boolean(prevBunch?.branched) === Boolean(m.replyTo?.branched);
+  const nextIsReply = Boolean(m.replyTo && !m.replyTo.branched);
+
+  if (sameSender && withinWindow && sameBranchMode && !nextIsReply) {
+   prevBunch.items.push([id, m]);
+  } else {
+   bunches.push({
+    uid: m.uid,
+    username: m.username || "Unknown",
+    createdAt: m.createdAt || 0,
+    branched: Boolean(m.replyTo?.branched),
+    items: [[id, m]]
+   });
+  }
+ }
+ return bunches;
+}
+
 function renderMessages(data) {
  const box = $("chatlog"); box.innerHTML = "";
- const entries = Object.entries(data).filter(([, m]) => m).sort((a, b) => (a[1].createdAt || 0) - (b[1].createdAt || 0));
- if (!entries.length) { box.innerHTML = '<div class="empty">No messages yet. Start the conversation!</div>'; return; }
+ const now = Date.now();
+ const entries = Object.entries(data)
+  .filter(([, m]) => m && (!m.expiresAt || m.expiresAt > now))
+  .sort((a, b) => (a[1].createdAt || 0) - (b[1].createdAt || 0));
+
+ if (!entries.length) {
+  box.innerHTML = '<div class="empty">No messages yet. Start the conversation!</div>';
+  return;
+ }
 
  const srvRoles = activeKind === "server" && activeServer ? (getServerData(activeServer.id)?.roles || {}) : {};
+ const targetLang = $("translate-lang").value;
+ const bunches = groupMessagesIntoBunches(entries);
 
- entries.forEach(([id, m]) => {
-  const row = document.createElement("div"); row.className = "message";
-  const av = document.createElement("div"); av.className = "avatar";
-  renderAvatarEl(av, m.username);
-  const body = document.createElement("div"); body.className = "message-body";
-  const meta = document.createElement("div"); meta.className = "message-meta";
-  const name = document.createElement("strong"); name.textContent = m.username || "Unknown";
-  const time = document.createElement("span"); time.className = "time"; time.textContent = m.createdAt ? new Date(m.createdAt).toLocaleString() : "";
-  meta.append(name);
+ bunches.forEach(bunch => {
+  const isAi = bunch.uid === AI_BOT_UID;
+  const bunchHasPing = bunch.items.some(([, m]) => isPingForMe(m.text || "", m.uid));
 
-  if (activeKind === "server" && activeServer && m.uid) {
-   getMemberRoleIds(activeServer.id, m.uid).forEach(rid => {
+  const bunchEl = document.createElement("div");
+  bunchEl.className = "msg-bunch"
+   + (bunchHasPing ? " pinged" : "")
+   + (bunch.branched ? " branched" : "")
+   + (isAi ? " ai-msg" : "");
+
+  const av = document.createElement("div");
+  av.className = "avatar";
+  renderAvatarEl(av, bunch.username, knownUsers[bunch.uid]?.avatarUrl || "");
+  av.onclick = () => openProfileModal(bunch.uid || bunch.username);
+
+  const bunchBody = document.createElement("div");
+  bunchBody.className = "bunch-body";
+
+  const header = document.createElement("div");
+  header.className = "message-header";
+  const name = document.createElement("strong");
+  name.textContent = bunch.username;
+  name.onclick = () => openProfileModal(bunch.uid || bunch.username);
+  const time = document.createElement("span");
+  time.className = "time";
+  time.textContent = formatSmartTimestamp(bunch.createdAt);
+  header.append(name);
+
+  if (isAi) {
+   const aiTag = document.createElement("span");
+   aiTag.className = "role-tag";
+   aiTag.textContent = "ASSISTANT";
+   header.append(aiTag);
+  }
+  if (activeKind === "server" && activeServer && bunch.uid) {
+   getMemberRoleIds(activeServer.id, bunch.uid).forEach(rid => {
     const r = srvRoles[rid];
     if (!r) return;
     const tag = document.createElement("span");
     tag.className = "role-tag";
     tag.textContent = r.name;
     if (r.color) tag.style.borderColor = r.color;
-    meta.append(tag);
+    header.append(tag);
    });
   }
+  header.append(time);
+  bunchBody.append(header);
 
-  meta.append(time);
+  const itemsWrap = document.createElement("div");
+  itemsWrap.className = "bunch-items";
 
-  const actions = document.createElement("div");
-  actions.className = "msg-actions";
-  ["😀", "👍", "❤️"].forEach(em => {
-   const rBtn = document.createElement("button");
-   rBtn.type = "button";
-   rBtn.className = "msg-mini-btn";
-   rBtn.textContent = em;
-   rBtn.title = `React with ${em}`;
-   rBtn.onclick = () => toggleReaction(id, em);
-   actions.append(rBtn);
-  });
+  bunch.items.forEach(([id, m], idxInBunch) => {
+   const pinged = isPingForMe(m.text || "", m.uid);
+   const itemEl = document.createElement("div");
+   itemEl.className = "message" + (pinged ? " pinged-item" : "");
+   itemEl.id = "msg-" + id;
 
-  if (m.username && m.uid !== me.uid) {
+   if (m.replyTo) {
+    const rq = document.createElement("div");
+    rq.className = "reply-quote";
+    rq.textContent = `${m.replyTo.branched ? "🌿 Branch" : "↩ Reply"} · ${m.replyTo.username}: ${m.replyTo.text}`;
+    rq.onclick = () => document.getElementById("msg-" + m.replyTo.id)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    itemEl.append(rq);
+   }
+
+   const actions = document.createElement("div");
+   actions.className = "msg-actions";
+   ["😀", "👍", "❤️"].forEach(em => {
+    const rBtn = document.createElement("button");
+    rBtn.type = "button";
+    rBtn.className = "msg-mini-btn";
+    rBtn.textContent = em;
+    rBtn.onclick = () => toggleReaction(id, em);
+    actions.append(rBtn);
+   });
+
    const repBtn = document.createElement("button");
    repBtn.type = "button";
    repBtn.className = "msg-mini-btn";
-   repBtn.textContent = "🚩";
-   repBtn.title = `Report ${m.username}`;
-   repBtn.onclick = () => openReportModal(m.username);
-   actions.append(repBtn);
-  }
+   repBtn.textContent = "↩";
+   repBtn.title = "Reply";
+   repBtn.onclick = () => setReplyContext(id, m, false);
 
-  const canDelete = m.uid === me.uid || (activeKind === "server" && activeServer && hasServerPerm(activeServer.id, me.uid, "deleteMessages"));
-  if (canDelete) {
-   const del = document.createElement("button");
-   del.className = "msg-del-btn";
-   del.type = "button";
-   del.title = "Delete message";
-   del.textContent = "🗑 Delete";
-   del.onclick = () => deleteMessage(id);
-   actions.append(del);
-  }
-  meta.append(actions);
+   const brBtn = document.createElement("button");
+   brBtn.type = "button";
+   brBtn.className = "msg-mini-btn";
+   brBtn.textContent = "🌿";
+   brBtn.title = "Branch message";
+   brBtn.onclick = () => setReplyContext(id, m, true);
 
-  body.append(meta);
+   const tCount = Object.keys(m.thread || {}).length;
+   const thBtn = document.createElement("button");
+   thBtn.type = "button";
+   thBtn.className = "msg-mini-btn";
+   thBtn.textContent = tCount ? `🧵 ${tCount}` : "🧵";
+   thBtn.title = "Open Thread";
+   thBtn.onclick = () => openThreadDrawer(id, m);
 
-  if (m.text) {
-   const text = document.createElement("div"); text.className = "message-text"; text.textContent = m.text;
-   body.append(text);
-   extractUrls(m.text).forEach(u => {
-    const emb = renderLinkEmbed(u);
-    if (emb) body.append(emb);
-   });
-  }
-  if (m.gif) {
-   const gif = document.createElement("img");
-   gif.className = "gif-img";
-   gif.src = m.gif;
-   gif.alt = "GIF";
-   gif.loading = "lazy";
-   gif.onclick = () => window.open(m.gif, "_blank", "noopener,noreferrer");
-   body.append(gif);
-  }
-  if (m.attachment && m.attachment.url) {
-   const att = m.attachment;
-   if (isImageFile(att.type, att.name)) {
-    const img = document.createElement("img");
-    img.className = "attachment-img";
-    img.src = att.url;
-    img.alt = att.name || "Shared image";
-    img.loading = "lazy";
-    img.onclick = () => window.open(att.url, "_blank", "noopener,noreferrer");
-    body.append(img);
-   } else {
-    const link = document.createElement("a");
-    link.className = "attachment-file";
-    link.href = att.url;
-    link.download = att.name || "file";
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    const metaLabel = att.size ? ` (${formatBytes(att.size)})` : "";
-    link.textContent = `📄 ${att.name || "Download file"}${metaLabel}`;
-    body.append(link);
+   actions.append(repBtn, brBtn, thBtn);
+
+   if (m.username && m.uid !== me.uid && !isAi) {
+    const flagBtn = document.createElement("button");
+    flagBtn.type = "button";
+    flagBtn.className = "msg-mini-btn";
+    flagBtn.textContent = "🚩";
+    flagBtn.title = `Report ${m.username}`;
+    flagBtn.onclick = () => openReportModal(m.username);
+    actions.append(flagBtn);
    }
-  }
 
-  if (m.reactions) {
-   const rBar = document.createElement("div");
-   rBar.className = "reactions-bar";
-   Object.entries(m.reactions).forEach(([em, usersObj]) => {
-    const uids = Object.keys(usersObj || {}).filter(k => usersObj[k]);
-    if (!uids.length) return;
-    const pill = document.createElement("button");
-    pill.type = "button";
-    pill.className = "reaction-pill" + (uids.includes(me.uid) ? " mine" : "");
-    pill.textContent = `${em} ${uids.length}`;
-    pill.onclick = () => toggleReaction(id, em);
-    rBar.append(pill);
-   });
-   if (rBar.children.length) body.append(rBar);
-  }
+   const canDelete = m.uid === me.uid || isAi || (activeKind === "server" && activeServer && hasServerPerm(activeServer.id, me.uid, "deleteMessages"));
+   if (canDelete) {
+    const del = document.createElement("button");
+    del.className = "msg-del-btn";
+    del.type = "button";
+    del.title = "Delete message";
+    del.textContent = "🗑";
+    del.onclick = () => requestDeleteMessage(id, m);
+    actions.append(del);
+   }
+   itemEl.append(actions);
 
-  row.append(av, body); box.append(row);
+   if (m.text) {
+    const text = document.createElement("div");
+    text.className = "message-text";
+    if (idxInBunch > 0 && m.createdAt) {
+     const hoverTime = document.createElement("span");
+     hoverTime.className = "bunched-time";
+     hoverTime.textContent = formatSmartTimestamp(m.createdAt);
+     text.append(hoverTime);
+    }
+    renderFormattedText(text, m.text);
+    if (m.expiresAt) {
+     const remSec = Math.max(1, Math.ceil((m.expiresAt - now) / 1000));
+     const ttlPill = document.createElement("span");
+     ttlPill.className = "ttl-pill";
+     ttlPill.style.marginLeft = "6px";
+     ttlPill.textContent = `⏳ ${remSec < 60 ? remSec + "s" : Math.ceil(remSec / 60) + "m"}`;
+     text.append(ttlPill);
+    }
+    itemEl.append(text);
+    extractUrls(m.text).forEach(u => {
+     const emb = renderLinkEmbed(u);
+     if (emb) itemEl.append(emb);
+    });
+    if (targetLang !== "off") {
+     const tBox = document.createElement("div");
+     tBox.className = "translated-box";
+     tBox.textContent = "Translating...";
+     itemEl.append(tBox);
+     translateText(m.text, targetLang).then(tr => {
+      if (tBox.isConnected) tBox.textContent = tr ? `🌐 ${tr}` : "Translation unavailable.";
+     });
+    }
+   } else if (idxInBunch > 0 && m.createdAt) {
+    const hoverTime = document.createElement("span");
+    hoverTime.className = "bunched-time";
+    hoverTime.textContent = formatSmartTimestamp(m.createdAt);
+    itemEl.append(hoverTime);
+   }
+
+   if (m.gif) {
+    const gif = document.createElement("img");
+    gif.className = "gif-img";
+    gif.src = m.gif;
+    gif.alt = "GIF";
+    gif.loading = "lazy";
+    gif.onclick = () => window.open(m.gif, "_blank", "noopener,noreferrer");
+    itemEl.append(gif);
+   }
+
+   if (m.attachment && m.attachment.url) {
+    const att = m.attachment;
+    if (isImageFile(att.type, att.name)) {
+     const img = document.createElement("img");
+     img.className = "attachment-img";
+     img.src = att.url;
+     img.alt = att.name || "Shared image";
+     img.loading = "lazy";
+     img.onclick = () => window.open(att.url, "_blank", "noopener,noreferrer");
+     itemEl.append(img);
+    } else {
+     const link = document.createElement("a");
+     link.className = "attachment-file";
+     link.href = att.url;
+     link.download = att.name || "file";
+     link.target = "_blank";
+     link.rel = "noopener noreferrer";
+     link.textContent = `📄 ${att.name || "Download file"}${att.size ? ` (${formatBytes(att.size)})` : ""}`;
+     itemEl.append(link);
+    }
+   }
+
+   if (m.reactions) {
+    const rBar = document.createElement("div");
+    rBar.className = "reactions-bar";
+    Object.entries(m.reactions).forEach(([em, usersObj]) => {
+     const uids = Object.keys(usersObj || {}).filter(k => usersObj[k]);
+     if (!uids.length) return;
+     const pill = document.createElement("button");
+     pill.type = "button";
+     pill.className = "reaction-pill" + (uids.includes(me.uid) ? " mine" : "");
+     pill.textContent = `${em} ${uids.length}`;
+     pill.onclick = () => toggleReaction(id, em);
+     rBar.append(pill);
+    });
+    if (rBar.children.length) itemEl.append(rBar);
+   }
+
+   itemsWrap.append(itemEl);
+  });
+
+  bunchBody.append(itemsWrap);
+  bunchEl.append(av, bunchBody);
+  box.append(bunchEl);
  });
+
  box.scrollTop = box.scrollHeight;
 }
 
@@ -1590,12 +2197,39 @@ async function sendMessage() {
  const text = $("message-input").value.trim();
  if ((!text && !pendingFile) || !activeRef || !activeKind) return;
  $("send-message").disabled = true;
+
+ const ttlSec = Number($("ttl-select").value || 0);
+ const schedVal = $("schedule-input").value;
+ const schedTime = schedVal ? new Date(schedVal).getTime() : 0;
+ const currentPath = activeRef;
+ const currentKind = activeKind;
+ const currentReply = replyTarget;
+
  try {
   let attachment = null;
   if (pendingFile) attachment = await uploadAttachment(pendingFile);
-  await dbPush(activeRef, { uid: me.uid, username: me.username, text: text || "", attachment, createdAt: Date.now() });
-  $("message-input").value = "";
-  clearAttachment();
+
+  if (schedTime && schedTime > Date.now() + 1000) {
+   await dbPush("scheduledMessages", {
+    uid: me.uid, username: me.username, targetPath: currentPath, targetLabel: $("chat-title").textContent || "Chat",
+    text: text || "", attachment, replyTo: currentReply, ttlSec, sendAt: schedTime, createdAt: Date.now()
+   });
+   toast(`Message scheduled for ${formatSmartTimestamp(schedTime)}!`);
+  } else {
+   await dbPush(currentPath, {
+    uid: me.uid, username: me.username, text: text || "", attachment, replyTo: currentReply,
+    ttlSec, expiresAt: ttlSec ? Date.now() + ttlSec * 1000 : null, createdAt: Date.now()
+   });
+  }
+
+  $("message-input").value = ""; $("schedule-input").value = "";
+  replyTarget = null; $("reply-bar").classList.remove("show"); clearAttachment();
+
+  if (currentKind === "ai" && text) {
+   const historySnap = await dbGet(currentPath);
+   const aiReply = await generateAiReply(text, Object.values(historySnap || {}));
+   await dbPush(currentPath, { uid: AI_BOT_UID, username: AI_BOT_NAME, text: aiReply, createdAt: Date.now() });
+  }
  } catch (e) {
   toast(fbError(e, "Failed to send message."));
  } finally {
@@ -1605,27 +2239,18 @@ async function sendMessage() {
 $("send-message").onclick = sendMessage;
 $("message-input").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
 
-// Servers, Channels & Roles
 function subscribeServers() {
  if (stopServers) stopServers();
  stopServers = dbListen("servers", data => {
   knownServers = data || {};
   if (activeServer && !knownServers[activeServer.id]) {
-   activeServer = null;
-   updateServerControls();
-   $("home-guild").click();
-   toast("That server was deleted.");
+   activeServer = null; updateServerControls(); $("home-guild").click(); toast("That server was deleted.");
   } else if (activeServer && knownServers[activeServer.id]) {
-   activeServer.ownerId = knownServers[activeServer.id].ownerId;
-   activeServer.name = knownServers[activeServer.id].name;
+   activeServer.ownerId = knownServers[activeServer.id].ownerId; activeServer.name = knownServers[activeServer.id].name;
    updateServerControls();
-   if (activeKind === "server") {
-    loadMembers(activeServer.id);
-    if ($("modal-backdrop").classList.contains("open")) renderRolesModal();
-   }
+   if (activeKind === "server") { loadMembers(activeServer.id); renderServerNav(activeServer.id, knownServers[activeServer.id]); if ($("modal-backdrop").classList.contains("open")) renderRolesModal(); }
   }
-  renderServerRail();
-  syncMessageWatchers();
+  renderServerRail(); syncMessageWatchers();
   if ($("view-discovery").classList.contains("active")) renderDiscovery();
  });
 }
@@ -1633,330 +2258,289 @@ function renderServerRail() {
  const rail = $("server-rail"); rail.innerHTML = "";
  Object.entries(knownServers).forEach(([id, s]) => {
   if (!s || !s.name) return;
-  const b = document.createElement("button");
-  b.className = "guild";
-  b.dataset.serverId = id;
-  b.title = s.name;
-  b.textContent = initials(s.name);
+  const b = document.createElement("button"); b.className = "guild"; b.dataset.serverId = id; b.title = s.name; b.textContent = initials(s.name);
   if (activeServer && activeServer.id === id) b.classList.add("active");
-  b.onclick = () => enterServer(id, s);
-  rail.append(b);
+  b.onclick = () => enterServer(id, s); rail.append(b);
  });
 }
 async function createServer() {
  const name = prompt("Choose a server name:"); if (!name || !name.trim()) return;
- const serverId = randomId("srv");
- const channelId = randomId("ch");
- const adminRoleId = randomId("role");
+ const serverId = randomId("srv"), channelId = randomId("ch"), catId = randomId("cat"), archiveFolderId = randomId("fld"), adminRoleId = randomId("role");
  try {
   await dbUpdate({
    [`servers/${serverId}`]: {
-    name: name.trim().slice(0, 40),
-    ownerId: me.uid,
-    createdAt: Date.now(),
-    roles: {
-     [adminRoleId]: {
-      name: "Admin",
-      color: "#7185ff",
-      perms: { manageChannels: true, deleteMessages: true, manageRoles: true }
-     }
-    },
-    channels: { [channelId]: { name: "general" } },
+    name: name.trim().slice(0, 40), ownerId: me.uid, createdAt: Date.now(),
+    roles: { [adminRoleId]: { name: "Admin", color: "#7185ff", perms: { manageChannels: true, deleteMessages: true, manageRoles: true } } },
+    categories: { [catId]: { name: "Text Channels" } },
+    folders: { [archiveFolderId]: { name: "Archived Channels", isArchive: true } },
+    channels: { [channelId]: { name: "general", categoryId: catId, folderId: "" } },
     members: { [me.uid]: { username: me.username, joinedAt: Date.now(), roles: { [adminRoleId]: true } } }
    }
   });
-  toast("Server created.");
+  toast("Server created with categories & archive folder!");
  } catch (e) { toast(fbError(e)); }
 }
 async function deleteServer(serverId, serverName) {
- if (!serverId) return;
- if (!confirm(`Delete server "${serverName || "this server"}"? This removes all its channels, roles, and messages.`)) return;
+ if (!serverId || !confirm(`Delete server "${serverName || "this server"}"?`)) return;
  try {
   await remove(dbRef(db, `servers/${serverId}`));
-  if (activeServer && activeServer.id === serverId) {
-   activeServer = null;
-   updateServerControls();
-   $("home-guild").click();
-  }
+  if (activeServer && activeServer.id === serverId) { activeServer = null; updateServerControls(); $("home-guild").click(); }
   toast("Server deleted.");
- } catch (e) {
-  toast(fbError(e, "Could not delete server."));
- }
+ } catch (e) { toast(fbError(e, "Could not delete server.")); }
 }
-$("delete-server-btn").onclick = () => {
- if (activeServer) deleteServer(activeServer.id, activeServer.name);
-};
+$("delete-server-btn").onclick = () => { if (activeServer) deleteServer(activeServer.id, activeServer.name); };
 $("side-action").onclick = createServer; $("hero-create-server").onclick = createServer;
+
+function renderServerNav(serverId, serverObj) {
+ const s = serverObj || getServerData(serverId) || {};
+ const channels = s.channels || {};
+ const categories = s.categories || { general_cat: { name: "Channels" } };
+ const folders = s.folders || {};
+ const canManage = hasServerPerm(serverId, me.uid, "manageChannels");
+ $("side-title").textContent = s.name || "Server";
+ $("side-action").onclick = () => createChannel(serverId);
+ const nav = $("nav"); nav.innerHTML = "";
+
+ if (canManage) {
+  const bar = document.createElement("div"); bar.style.display = "flex"; bar.style.gap = "6px"; bar.style.marginBottom = "10px";
+  const addCh = document.createElement("button"); addCh.type = "button"; addCh.className = "btn small"; addCh.style.flex = "1"; addCh.textContent = "+ Channel"; addCh.onclick = () => createChannel(serverId);
+  const addCat = document.createElement("button"); addCat.type = "button"; addCat.className = "btn small secondary"; addCat.textContent = "+ Cat"; addCat.title = "New Category"; addCat.onclick = () => createCategory(serverId);
+  const addFld = document.createElement("button"); addFld.type = "button"; addFld.className = "btn small secondary"; addFld.textContent = "📁"; addFld.title = "New Folder"; addFld.onclick = () => createFolder(serverId);
+  bar.append(addCh, addCat, addFld); nav.append(bar);
+ }
+
+ const buildChannelBtn = (cid, ch) => {
+  const chPath = `servers/${serverId}/messages/${cid}`;
+  const b = document.createElement("button"); b.className = "nav-btn" + (activeRef === chPath ? " active" : "");
+  const left = document.createElement("span"); left.textContent = "# " + ch.name; b.append(left);
+  const pings = pingCountByPath.get(chPath) || 0, unreads = unreadByPath.get(chPath) || 0;
+  if (pings > 0 || unreads > 0) {
+   const badge = document.createElement("span"); badge.className = "ping-badge"; badge.textContent = pings > 0 ? `@${pings}` : `${unreads}`; b.append(badge);
+  }
+  b.onclick = () => {
+   document.querySelectorAll(".nav-btn").forEach(x => x.classList.remove("active")); b.classList.add("active");
+   openChat("server", chPath, ch.name, { id: serverId, name: s.name, ownerId: s.ownerId });
+  };
+  return b;
+ };
+
+ Object.entries(categories).forEach(([catId, cat]) => {
+  if (!cat) return;
+  const sec = document.createElement("div"); sec.className = "section-label";
+  const toggle = document.createElement("button"); toggle.type = "button"; toggle.className = "cat-toggle";
+  const isCollapsed = collapsedCats.has(catId);
+  toggle.textContent = `${isCollapsed ? "▸" : "▾"} ${cat.name || "Category"}`;
+  toggle.onclick = () => { if (collapsedCats.has(catId)) collapsedCats.delete(catId); else collapsedCats.add(catId); renderServerNav(serverId, s); };
+  sec.append(toggle); nav.append(sec);
+  if (!isCollapsed) {
+   Object.entries(channels).forEach(([cid, ch]) => {
+    if (!ch || ch.folderId) return;
+    if ((ch.categoryId || Object.keys(categories)[0]) === catId) nav.append(buildChannelBtn(cid, ch));
+   });
+  }
+ });
+
+ Object.entries(folders).forEach(([fldId, fld]) => {
+  if (!fld) return;
+  const fBlock = document.createElement("div"); fBlock.className = "folder-block";
+  const fHead = document.createElement("div"); fHead.className = "folder-head";
+  const isClosed = collapsedFolders.has(fldId);
+  const fBtn = document.createElement("button"); fBtn.type = "button"; fBtn.className = "cat-toggle";
+  fBtn.textContent = `${isClosed ? "▸" : "▾"} 📁 ${fld.name || "Folder"}`;
+  fBtn.onclick = () => { if (collapsedFolders.has(fldId)) collapsedFolders.delete(fldId); else collapsedFolders.add(fldId); renderServerNav(serverId, s); };
+  fHead.append(fBtn); fBlock.append(fHead);
+  if (!isClosed) {
+   Object.entries(channels).forEach(([cid, ch]) => { if (ch && ch.folderId === fldId) fBlock.append(buildChannelBtn(cid, ch)); });
+  }
+  nav.append(fBlock);
+ });
+}
+
+async function createCategory(serverId) {
+ if (!hasServerPerm(serverId, me.uid, "manageChannels")) return;
+ const name = prompt("Category name:"); if (!name || !name.trim()) return;
+ await dbSet(`servers/${serverId}/categories/${randomId("cat")}`, { name: name.trim().slice(0, 30) }); toast("Category added.");
+}
+async function createFolder(serverId) {
+ if (!hasServerPerm(serverId, me.uid, "manageChannels")) return;
+ const name = prompt("Folder name (e.g. Archive):"); if (!name || !name.trim()) return;
+ await dbSet(`servers/${serverId}/folders/${randomId("fld")}`, { name: name.trim().slice(0, 30) }); toast("Folder added.");
+}
 
 async function enterServer(id, server, targetPath = null) {
  try {
   const existingMember = await dbGet(`servers/${id}/members/${me.uid}`);
-  await dbSet(`servers/${id}/members/${me.uid}`, {
-   username: me.username,
-   joinedAt: existingMember?.joinedAt || Date.now(),
-   roles: existingMember?.roles || {}
-  });
-  const channels = (await dbGet(`servers/${id}/channels`)) || {};
-  activeServer = { id, name: server.name, ownerId: server.ownerId };
-  updateServerControls();
-  $("side-title").textContent = server.name;
-  $("side-action").onclick = () => createChannel(id);
-  const canAddCh = hasServerPerm(id, me.uid, "manageChannels");
-  $("nav").innerHTML = `<div class="section-label">Text Channels ${canAddCh ? '<span id="add-channel" class="link">＋</span>' : ""}</div><div id="channel-nav"></div>`;
-  if (canAddCh) $("add-channel").onclick = () => createChannel(id);
-  const list = $("channel-nav"); const ids = Object.keys(channels);
-  let targetBtn = null;
-  ids.forEach(cid => {
-   const chPath = `servers/${id}/messages/${cid}`;
-   const b = document.createElement("button"); b.className = "nav-btn"; b.textContent = "# " + channels[cid].name;
-   b.onclick = () => {
-    document.querySelectorAll(".nav-btn").forEach(x => x.classList.remove("active"));
-    b.classList.add("active");
-    openChat("server", chPath, channels[cid].name, { id, name: server.name, ownerId: server.ownerId });
-   };
-   if (targetPath && chPath === targetPath) targetBtn = b;
-   list.append(b);
-  });
+  await dbSet(`servers/${id}/members/${me.uid}`, { username: me.username, joinedAt: existingMember?.joinedAt || Date.now(), roles: existingMember?.roles || {} });
+  const fullSrv = (await dbGet(`servers/${id}`)) || server;
+  const channels = fullSrv.channels || {};
+  activeServer = { id, name: fullSrv.name, ownerId: fullSrv.ownerId };
+  updateServerControls(); renderServerNav(id, fullSrv);
+  const ids = Object.keys(channels);
   document.querySelectorAll(".guild").forEach(x => x.classList.remove("active"));
   [...$("server-rail").children].find(x => x.dataset.serverId === id)?.classList.add("active");
-  if (targetBtn) { targetBtn.click(); }
-  else if (ids.length) { list.firstChild.click(); }
-  else { showView("home"); $("chatlog").innerHTML = ""; }
+  if (targetPath && ids.some(cid => `servers/${id}/messages/${cid}` === targetPath)) {
+   const cid = ids.find(k => `servers/${id}/messages/${k}` === targetPath);
+   openChat("server", targetPath, channels[cid].name, activeServer);
+  } else if (ids.length) {
+   openChat("server", `servers/${id}/messages/${ids[0]}`, channels[ids[0]].name, activeServer);
+  } else { showView("home"); }
  } catch (e) { toast(fbError(e)); }
 }
+
 async function createChannel(serverId) {
  if (!hasServerPerm(serverId, me.uid, "manageChannels")) { toast("You need Manage Channels permission."); return; }
  const name = prompt("Channel name (letters, numbers, hyphens):"); if (!name) return;
  const clean = name.toLowerCase().trim().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, 32);
  if (!clean) { toast("Enter a valid channel name."); return; }
+ const s = (await dbGet(`servers/${serverId}`)) || {};
+ const catIds = Object.keys(s.categories || {}), fldIds = Object.keys(s.folders || {});
+ const dest = prompt(`Place in folder? Enter folder number (1-${fldIds.length}) or leave blank for category:\n` + fldIds.map((k, i) => `${i + 1}. ${s.folders[k].name}`).join("\n"), "");
+ let folderId = "", categoryId = catIds[0] || "";
+ const fIdx = Number(dest) - 1;
+ if (dest && fIdx >= 0 && fIdx < fldIds.length) folderId = fldIds[fIdx];
+ else if (catIds.length > 1) {
+  const cPick = prompt(`Category number (1-${catIds.length}):\n` + catIds.map((k, i) => `${i + 1}. ${s.categories[k].name}`).join("\n"), "1");
+  const cIdx = Number(cPick) - 1;
+  if (cIdx >= 0 && cIdx < catIds.length) categoryId = catIds[cIdx];
+ }
  const channelId = randomId("ch");
- try {
-  await dbSet(`servers/${serverId}/channels/${channelId}`, { name: clean });
-  const s = await dbGet(`servers/${serverId}`);
-  await enterServer(serverId, s);
- } catch (e) { toast(fbError(e)); }
+ await dbSet(`servers/${serverId}/channels/${channelId}`, { name: clean, categoryId, folderId });
+ const updated = await dbGet(`servers/${serverId}`);
+ await enterServer(serverId, updated, `servers/${serverId}/messages/${channelId}`);
 }
 
 function loadMembers(serverId) {
- if (stopMembers) stopMembers();
- $("members").classList.add("show");
+ if (stopMembers) stopMembers(); $("members").classList.add("show");
  stopMembers = dbListen(`servers/${serverId}/members`, data => {
-  const s = getServerData(serverId);
-  const roles = s?.roles || {};
-  const canManageRoles = hasServerPerm(serverId, me.uid, "manageRoles");
+  const s = getServerData(serverId), roles = s?.roles || {}, canManageRoles = hasServerPerm(serverId, me.uid, "manageRoles");
   const entries = Object.entries(data || {}).filter(([, m]) => m && m.username);
-  $("member-count").textContent = `MEMBERS — ${entries.length}`;
-  $("member-list").innerHTML = "";
+  $("member-count").textContent = `MEMBERS — ${entries.length}`; $("member-list").innerHTML = "";
   entries.forEach(([uid, m]) => {
    const uProfile = knownUsers[uid] || {};
    const row = document.createElement("div"); row.className = "member";
    const top = document.createElement("div"); top.className = "member-top";
    const identity = document.createElement("div"); identity.className = "member-identity";
    const a = document.createElement("div"); a.className = "avatar"; a.style.width = "26px"; a.style.height = "26px";
-   renderAvatarEl(a, m.username);
-   const n = document.createElement("span"); n.className = "member-name"; n.textContent = m.username + (s?.ownerId === uid ? " 👑" : "");
-   identity.append(a, n);
-   top.append(identity);
-
+   renderAvatarEl(a, m.username); a.onclick = () => openProfileModal(uid);
+   const n = document.createElement("span"); n.className = "member-name"; n.textContent = m.username + (s?.ownerId === uid ? " 👑" : ""); n.onclick = () => openProfileModal(uid);
+   identity.append(a, n); top.append(identity);
    if (uid !== me.uid) {
-    const rep = document.createElement("button");
-    rep.type = "button";
-    rep.className = "msg-mini-btn";
-    rep.textContent = "🚩";
-    rep.title = `Report ${m.username}`;
-    rep.onclick = () => openReportModal(m.username);
-    top.append(rep);
+    const pingBtn = document.createElement("button"); pingBtn.type = "button"; pingBtn.className = "msg-mini-btn"; pingBtn.textContent = "@"; pingBtn.title = `Ping ${m.username}`;
+    pingBtn.onclick = () => { const inp = $("message-input"); inp.value = (inp.value ? inp.value + " " : "") + `@${m.username} `; inp.focus(); };
+    const rep = document.createElement("button"); rep.type = "button"; rep.className = "msg-mini-btn"; rep.textContent = "🚩"; rep.title = `Report ${m.username}`;
+    rep.onclick = () => openReportModal(m.username); top.append(pingBtn, rep);
    }
    row.append(top);
-
-   if (uProfile.bio) {
-    const bioEl = document.createElement("div");
-    bioEl.className = "member-bio";
-    bioEl.textContent = uProfile.bio;
-    row.append(bioEl);
-   }
-
-   const mRoles = getMemberRoleIds(serverId, uid);
-   const chips = document.createElement("div"); chips.className = "member-roles";
+   if (uProfile.bio) { const bioEl = document.createElement("div"); bioEl.className = "member-bio"; bioEl.textContent = uProfile.bio; row.append(bioEl); }
+   const mRoles = getMemberRoleIds(serverId, uid), chips = document.createElement("div"); chips.className = "member-roles";
    Object.entries(roles).forEach(([rid, r]) => {
-    if (!r) return;
-    const active = mRoles.includes(rid);
-    if (!active && !canManageRoles) return;
-    const chip = document.createElement("button");
-    chip.type = "button";
-    chip.className = "role-chip";
+    if (!r) return; const active = mRoles.includes(rid); if (!active && !canManageRoles) return;
+    const chip = document.createElement("button"); chip.type = "button"; chip.className = "role-chip";
     chip.textContent = (active ? "✓ " : "+ ") + r.name;
     chip.style.background = active ? (r.color || "#7185ff") + "33" : "transparent";
-    chip.style.borderColor = r.color || "#7185ff";
-    chip.style.color = active ? "#fff" : "#9ba4bd";
-    if (canManageRoles) {
-     chip.title = active ? `Remove ${r.name}` : `Assign ${r.name}`;
-     chip.onclick = () => toggleMemberRole(serverId, uid, rid, !active);
-    }
+    chip.style.borderColor = r.color || "#7185ff"; chip.style.color = active ? "#fff" : "#9ba4bd";
+    if (canManageRoles) chip.onclick = () => toggleMemberRole(serverId, uid, rid, !active);
     chips.append(chip);
    });
-   if (chips.children.length) row.append(chips);
-   $("member-list").append(row);
+   if (chips.children.length) row.append(chips); $("member-list").append(row);
   });
  });
 }
 async function toggleMemberRole(serverId, targetUid, roleId, assign) {
- try {
-  await dbSet(`servers/${serverId}/members/${targetUid}/roles/${roleId}`, assign ? true : null);
- } catch (e) { toast(fbError(e, "Could not update member role.")); }
+ try { await dbSet(`servers/${serverId}/members/${targetUid}/roles/${roleId}`, assign ? true : null); }
+ catch (e) { toast(fbError(e, "Could not update member role.")); }
 }
 
-// Roles Modal
-$("open-roles-btn").onclick = () => {
- if (!activeServer) return;
- $("modal-backdrop").classList.add("open");
- renderRolesModal();
-};
+$("open-roles-btn").onclick = () => { if (activeServer) { $("modal-backdrop").classList.add("open"); renderRolesModal(); } };
 $("close-modal-btn").onclick = () => $("modal-backdrop").classList.remove("open");
 $("modal-backdrop").onclick = e => { if (e.target === $("modal-backdrop")) $("modal-backdrop").classList.remove("open"); };
-
 $("create-role-btn").onclick = async () => {
  if (!activeServer || !hasServerPerm(activeServer.id, me.uid, "manageRoles")) return;
- const name = $("new-role-name").value.trim();
- if (!name) { toast("Enter a role name."); return; }
+ const name = $("new-role-name").value.trim(); if (!name) { toast("Enter a role name."); return; }
  const roleId = randomId("role");
- const roleObj = {
-  name: name.slice(0, 24),
-  color: $("new-role-color").value || "#7185ff",
-  perms: {
-   manageChannels: $("perm-manage-channels").checked,
-   deleteMessages: $("perm-delete-messages").checked,
-   manageRoles: $("perm-manage-roles").checked
-  }
- };
- try {
-  await dbSet(`servers/${activeServer.id}/roles/${roleId}`, roleObj);
-  $("new-role-name").value = "";
-  $("perm-manage-channels").checked = false;
-  $("perm-delete-messages").checked = false;
-  $("perm-manage-roles").checked = false;
-  toast("Role created.");
-  renderRolesModal();
- } catch (e) { toast(fbError(e, "Could not create role.")); }
+ await dbSet(`servers/${activeServer.id}/roles/${roleId}`, {
+  name: name.slice(0, 24), color: $("new-role-color").value || "#7185ff",
+  perms: { manageChannels: $("perm-manage-channels").checked, deleteMessages: $("perm-delete-messages").checked, manageRoles: $("perm-manage-roles").checked }
+ });
+ $("new-role-name").value = ""; $("perm-manage-channels").checked = $("perm-delete-messages").checked = $("perm-manage-roles").checked = false;
+ toast("Role created."); renderRolesModal();
 };
-
 function renderRolesModal() {
- const box = $("role-list-box");
- box.innerHTML = "";
+ const box = $("role-list-box"); box.innerHTML = "";
  const roles = activeServer ? (getServerData(activeServer.id)?.roles || {}) : {};
  const entries = Object.entries(roles);
  if (!entries.length) { box.innerHTML = '<div class="empty">No roles created yet.</div>'; return; }
  entries.forEach(([rid, r]) => {
   const row = document.createElement("div"); row.className = "rowitem";
   const left = document.createElement("div");
-  const title = document.createElement("strong");
-  title.textContent = r.name;
-  title.style.color = r.color || "#fff";
-  const perms = [];
-  if (r.perms?.manageChannels) perms.push("Channels");
-  if (r.perms?.deleteMessages) perms.push("Delete Msgs");
-  if (r.perms?.manageRoles) perms.push("Roles");
-  const sub = document.createElement("div"); sub.className = "muted";
-  sub.textContent = perms.length ? "Perms: " + perms.join(", ") : "Standard role";
+  const title = document.createElement("strong"); title.textContent = r.name; title.style.color = r.color || "#fff";
+  const perms = []; if (r.perms?.manageChannels) perms.push("Channels"); if (r.perms?.deleteMessages) perms.push("Delete Msgs"); if (r.perms?.manageRoles) perms.push("Roles");
+  const sub = document.createElement("div"); sub.className = "muted"; sub.textContent = perms.length ? "Perms: " + perms.join(", ") : "Standard role";
   left.append(title, sub);
-
-  const del = document.createElement("button");
-  del.type = "button";
-  del.className = "btn small danger";
-  del.textContent = "Delete";
-  del.onclick = async () => {
-   try {
-    await remove(dbRef(db, `servers/${activeServer.id}/roles/${rid}`));
-    renderRolesModal();
-   } catch (e) { toast(fbError(e)); }
-  };
-  row.append(left, del);
-  box.append(row);
+  const del = document.createElement("button"); del.type = "button"; del.className = "btn small danger"; del.textContent = "Delete";
+  del.onclick = async () => { await remove(dbRef(db, `servers/${activeServer.id}/roles/${rid}`)); renderRolesModal(); };
+  row.append(left, del); box.append(row);
  });
 }
 
-// Edit Bio & Settings
+$("avatar-input").onchange = async () => {
+ const file = $("avatar-input").files?.[0]; if (!file) return;
+ if (!file.type.startsWith("image/")) { toast("Please choose an image file."); $("avatar-input").value = ""; return; }
+ if (file.size > MAX_AVATAR_BYTES) { toast("Profile picture must be 5 MB or smaller."); $("avatar-input").value = ""; return; }
+ try {
+  const dataUrl = await readFileAsDataUrl(file);
+  pendingAvatarFile = file; pendingAvatarDataUrl = dataUrl; clearAvatarFlag = false; refreshUserUI();
+ } catch (_) { toast("Could not preview selected image."); }
+};
+$("remove-avatar-btn").onclick = () => { pendingAvatarFile = null; pendingAvatarDataUrl = null; clearAvatarFlag = true; $("avatar-input").value = ""; refreshUserUI(); };
 $("save-profile").onclick = async () => {
  if (!me) return;
- const bio = $("settings-bio").value.trim().slice(0, 240);
+ const bio = $("settings-bio").value.trim().slice(0, 240), timelineEnabled = $("settings-timeline-enabled").checked;
  $("save-profile").disabled = true;
  try {
-  await dbUpdate({
-   [`users/${me.uid}/bio`]: bio,
-   [`users/${me.uid}/avatarUrl`]: null
-  });
-  me.bio = bio;
-  delete me.avatarUrl;
-  refreshUserUI();
-  toast("Bio saved!");
- } catch (e) {
-  toast(fbError(e, "Could not save bio."));
- } finally {
-  $("save-profile").disabled = false;
- }
+  let nextAvatarUrl = me.avatarUrl || "";
+  if (clearAvatarFlag) nextAvatarUrl = "";
+  else if (pendingAvatarFile) {
+   try {
+    const ext = (pendingAvatarFile.name.split(".").pop() || "png").replace(/[^a-zA-Z0-9]/g, "").slice(0, 8) || "png";
+    const sRef = storageRef(storage, `avatars/${me.uid}_${Date.now()}.${ext}`);
+    await uploadBytes(sRef, pendingAvatarFile, { contentType: pendingAvatarFile.type || "image/png" });
+    nextAvatarUrl = await getDownloadURL(sRef);
+   } catch (_) { nextAvatarUrl = pendingAvatarDataUrl || nextAvatarUrl; }
+  }
+  await dbUpdate({ [`users/${me.uid}/bio`]: bio, [`users/${me.uid}/avatarUrl`]: nextAvatarUrl, [`users/${me.uid}/timelineEnabled`]: timelineEnabled });
+  me.bio = bio; me.avatarUrl = nextAvatarUrl; me.timelineEnabled = timelineEnabled;
+  pendingAvatarFile = null; pendingAvatarDataUrl = null; clearAvatarFlag = false; $("avatar-input").value = "";
+  refreshUserUI(); toast("Profile saved!");
+ } catch (e) { toast(fbError(e, "Could not save profile.")); }
+ finally { $("save-profile").disabled = false; }
 };
 
-// Report Player Modal & Email to xdevastation25@gmail.com
 function formatReportText() {
- const targetUser = $("report-username").value.trim() || "[Unknown]";
- const reason = $("report-reason").value.trim() || "[No reason provided]";
- const reporter = me?.username || "Anonymous";
+ const targetUser = $("report-username").value.trim() || "[Unknown]", reason = $("report-reason").value.trim() || "[No reason provided]", reporter = me?.username || "Anonymous";
  return `Reporting Username: ${targetUser}\nReason: ${reason}\nReported By: ${reporter}\nTime: ${new Date().toISOString()}`;
 }
 function updateMailtoHref() {
  const targetUser = $("report-username").value.trim();
- const subject = encodeURIComponent(`WORMHOLE Player Report: ${targetUser || "Player"}`);
- const body = encodeURIComponent(formatReportText());
- $("mailto-report-link").href = `mailto:${REPORT_EMAIL}?subject=${subject}&body=${body}`;
+ $("mailto-report-link").href = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(`WORMHOLE Player Report: ${targetUser || "Player"}`)}&body=${encodeURIComponent(formatReportText())}`;
 }
 function openReportModal(prefillUsername = "") {
- $("report-username").value = prefillUsername;
- $("report-reason").value = "";
- $("report-error").textContent = "";
- updateMailtoHref();
- $("report-backdrop").classList.add("open");
- $("report-username").focus();
+ $("report-username").value = prefillUsername; $("report-reason").value = ""; $("report-error").textContent = "";
+ updateMailtoHref(); $("report-backdrop").classList.add("open"); $("report-username").focus();
 }
 $("close-report-btn").onclick = () => $("report-backdrop").classList.remove("open");
 $("report-backdrop").onclick = e => { if (e.target === $("report-backdrop")) $("report-backdrop").classList.remove("open"); };
-$("report-username").addEventListener("input", updateMailtoHref);
-$("report-reason").addEventListener("input", updateMailtoHref);
-
-$("open-report-home").onclick = () => openReportModal("");
-$("home-report-btn").onclick = () => openReportModal("");
-$("open-report-chat").onclick = () => openReportModal("");
-$("home-edit-profile").onclick = () => { showView("settings"); $("side-title").textContent = "Edit Bio"; updateServerControls(); };
-
+$("report-username").addEventListener("input", updateMailtoHref); $("report-reason").addEventListener("input", updateMailtoHref);
+$("open-report-home").onclick = () => openReportModal(""); $("home-report-btn").onclick = () => openReportModal(""); $("open-report-chat").onclick = () => openReportModal("");
+$("home-edit-profile").onclick = () => { showView("settings"); $("side-title").textContent = "Profile Settings"; updateServerControls(); refreshUserUI(); syncAiConfigInputs(); };
 $("copy-report-btn").onclick = async () => {
- const text = formatReportText();
- try {
-  await navigator.clipboard.writeText(text);
-  toast("Report copied to clipboard.");
- } catch (_) {
-  toast("Could not copy automatically—select and copy the report text.");
- }
+ try { await navigator.clipboard.writeText(formatReportText()); toast("Report copied to clipboard."); } catch (_) { toast("Could not copy automatically."); }
 };
-
 $("mailto-report-link").addEventListener("click", async e => {
- const targetUser = $("report-username").value.trim();
- const reason = $("report-reason").value.trim();
- if (!targetUser || !reason) {
-  e.preventDefault();
-  $("report-error").textContent = "Please enter both Reporting Username and Reason.";
-  return;
- }
- $("report-error").textContent = "";
- updateMailtoHref();
- if (me) {
-  dbPush("reports", {
-   reportedUsername: targetUser,
-   reason,
-   reportedBy: me.username,
-   reportedByUid: me.uid,
-   targetEmail: REPORT_EMAIL,
-   createdAt: Date.now()
-  }).catch(() => {});
- }
+ const targetUser = $("report-username").value.trim(), reason = $("report-reason").value.trim();
+ if (!targetUser || !reason) { e.preventDefault(); $("report-error").textContent = "Please enter both Reporting Username and Reason."; return; }
+ $("report-error").textContent = ""; updateMailtoHref();
+ if (me) dbPush("reports", { reportedUsername: targetUser, reason, reportedBy: me.username, reportedByUid: me.uid, targetEmail: REPORT_EMAIL, createdAt: Date.now() }).catch(() => {});
 });
 
 $("home-guild").onclick = () => { document.querySelectorAll(".guild").forEach(x => x.classList.remove("active")); $("home-guild").classList.add("active"); activeKind = "home"; renderHomeNav(); showView("home"); };
@@ -1972,14 +2556,11 @@ function renderDiscovery() {
   const actions = document.createElement("div"); actions.style.display = "flex"; actions.style.gap = "8px";
   const join = document.createElement("button"); join.className = "btn"; join.textContent = "Join Server"; join.onclick = () => enterServer(id, s);
   actions.append(join);
-  if (s.ownerId === me.uid) {
-   const del = document.createElement("button"); del.className = "btn danger"; del.textContent = "Delete Server"; del.onclick = () => deleteServer(id, s.name);
-   actions.append(del);
-  }
+  if (s.ownerId === me.uid) { const del = document.createElement("button"); del.className = "btn danger"; del.textContent = "Delete Server"; del.onclick = () => deleteServer(id, s.name); actions.append(del); }
   card.append(title, desc, actions); box.append(card);
  });
 }
-$("settings-btn").onclick = () => { showView("settings"); $("side-title").textContent = "Edit Bio"; updateServerControls(); refreshUserUI(); };
+$("settings-btn").onclick = () => { showView("settings"); $("side-title").textContent = "Profile Settings"; updateServerControls(); refreshUserUI(); syncAiConfigInputs(); };
 $("save-username").onclick = async () => {
  const next = $("settings-username").value.trim(), lower = next.toLowerCase();
  if (!/^[a-zA-Z0-9_]{3,24}$/.test(next)) { toast("Username must be 3–24 letters, numbers, or underscores."); return; }
@@ -1987,28 +2568,16 @@ $("save-username").onclick = async () => {
  try {
   const taken = await dbGet("usernames/" + lower);
   if (taken && taken !== me.uid) { toast("That username is already taken."); return; }
-  await dbUpdate({
-   [`usernames/${lower}`]: me.uid,
-   [`usernames/${me.usernameLower}`]: null,
-   [`users/${me.uid}/username`]: next,
-   [`users/${me.uid}/usernameLower`]: lower
-  });
-  me.username = next; me.usernameLower = lower;
-  refreshUserUI();
-  toast("Username updated.");
+  await dbUpdate({ [`usernames/${lower}`]: me.uid, [`usernames/${me.usernameLower}`]: null, [`users/${me.uid}/username`]: next, [`users/${me.uid}/usernameLower`]: lower });
+  me.username = next; me.usernameLower = lower; refreshUserUI(); toast("Username updated.");
  } catch (e) { toast(fbError(e)); }
 };
 $("save-password").onclick = async () => {
  const nextPwd = $("settings-password").value;
  if (nextPwd.length < 6) { toast("Password must contain at least 6 characters."); return; }
- const salt = randomId("salt");
- const passwordHash = await hashPassword(nextPwd, salt);
- try {
-  await dbUpdate({ [`users/${me.uid}/salt`]: salt, [`users/${me.uid}/passwordHash`]: passwordHash });
-  me.salt = salt; me.passwordHash = passwordHash;
-  $("settings-password").value = "";
-  toast("Password updated.");
- } catch (e) { toast(fbError(e)); }
+ const salt = randomId("salt"), passwordHash = await hashPassword(nextPwd, salt);
+ try { await dbUpdate({ [`users/${me.uid}/salt`]: salt, [`users/${me.uid}/passwordHash`]: passwordHash }); me.salt = salt; me.passwordHash = passwordHash; $("settings-password").value = ""; toast("Password updated."); }
+ catch (e) { toast(fbError(e)); }
 };
 </script>
 </body>
