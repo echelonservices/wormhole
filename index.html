@@ -150,7 +150,7 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(113,133,255,.13)}
 <body>
 <div id="auth">
  <div class="auth-card">
-  <h1>WORMHOLE</h1><p class="sub" id="auth-sub">Your space. Your people. Your conversations.</p>
+  <h1>WORMHOLE</h1><p class="sub" id="auth-sub">Log in with your username and password.</p>
   <div id="auth-error" class="error"></div>
   <label class="field-label" for="username">Username</label><input id="username" autocomplete="username" maxlength="24" placeholder="Your username">
   <label class="field-label" for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters">
@@ -236,7 +236,7 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(113,133,255,.13)}
 <div id="toast"></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getDatabase, ref as dbRef, get, set, push, onValue, update, remove, runTransaction } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+import { getDatabase, ref as dbRef, get, set, push, onValue, update, runTransaction } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
 
 const firebaseConfig = {
@@ -246,536 +246,502 @@ const firebaseConfig = {
  storageBucket:"iris-d3c32.firebasestorage.app",
  projectId:"iris-d3c32"
 };
-const app=initializeApp(firebaseConfig), db=getDatabase(app), storage=getStorage(app);
-const $=id=>document.getElementById(id);
-const SESSION_KEY="wormhole_session_v1";
-const LOCAL_STORE_KEY="wormhole_local_db_v1";
-const MAX_FILE_BYTES=10*1024*1024;
-const INLINE_MAX_BYTES=2*1024*1024;
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const storage = getStorage(app);
 
-let me=null, mode="login", activeRef=null, activeKind=null, activeServer=null, pendingFile=null, previewUrl=null;
-let stopMessages=null, stopFriends=null, stopRequests=null, stopServers=null, stopMembers=null;
-let knownFriends={}, knownServers={};
+const $ = id => document.getElementById(id);
+const SESSION_KEY = "wormhole_session_v1";
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
 
-function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";clearTimeout(toast._t);toast._t=setTimeout(()=>$("toast").style.display="none",2800)}
-function initials(name){return (name||"?").slice(0,2).toUpperCase()}
-function formatBytes(bytes){
- if(!bytes&&bytes!==0)return"";
- if(bytes<1024)return bytes+" B";
- if(bytes<1024*1024)return (bytes/1024).toFixed(1)+" KB";
- return (bytes/(1024*1024)).toFixed(1)+" MB";
+let me = null, mode = "login", activeRef = null, activeKind = null, activeServer = null, pendingFile = null, previewUrl = null;
+let stopMessages = null, stopFriends = null, stopRequests = null, stopServers = null, stopMembers = null;
+let knownFriends = {}, knownServers = {};
+
+function toast(msg) {
+ $("toast").textContent = msg;
+ $("toast").style.display = "block";
+ clearTimeout(toast._t);
+ toast._t = setTimeout(() => { $("toast").style.display = "none"; }, 3200);
 }
-function isImageFile(type="",name=""){
- return type.startsWith("image/")||/\.(png|jpe?g|gif|webp|avif|bmp|svg)$/i.test(name);
+function fbError(err, fallback = "Firebase operation failed.") {
+ console.error("[WORMHOLE Firebase Error]", err);
+ const code = err?.code || "";
+ if (code === "PERMISSION_DENIED" || code === "storage/unauthorized") {
+  return "Permission denied by Firebase Rules. Update your Realtime Database and Storage rules.";
+ }
+ return err?.message || fallback;
 }
-async function hashPassword(password,salt){
- const data=new TextEncoder().encode(salt+":"+password);
- const buf=await crypto.subtle.digest("SHA-256",data);
- return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+function initials(name) { return (name || "?").slice(0, 2).toUpperCase(); }
+function formatBytes(bytes) {
+ if (!bytes && bytes !== 0) return "";
+ if (bytes < 1024) return bytes + " B";
+ if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+ return (bytes / (1024 * 1024)).toFixed(1) + " MB";
 }
-function randomId(prefix="u"){
- const bytes=new Uint8Array(12);
+function isImageFile(type = "", name = "") {
+ return type.startsWith("image/") || /\.(png|jpe?g|gif|webp|avif|bmp|svg)$/i.test(name);
+}
+async function hashPassword(password, salt) {
+ const data = new TextEncoder().encode(salt + ":" + password);
+ const buf = await crypto.subtle.digest("SHA-256", data);
+ return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function randomId(prefix = "u") {
+ const bytes = new Uint8Array(12);
  crypto.getRandomValues(bytes);
- return prefix+"_"+[...bytes].map(b=>b.toString(16).padStart(2,"0")).join("");
+ return prefix + "_" + [...bytes].map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-// Local fallback store if Realtime Database rules block unauthenticated writes
-function readLocal(){try{return JSON.parse(localStorage.getItem(LOCAL_STORE_KEY)||"{}")}catch(_){return{}}}
-function writeLocal(obj){localStorage.setItem(LOCAL_STORE_KEY,JSON.stringify(obj))}
-function getLocalPath(path){
- return path.split("/").filter(Boolean).reduce((acc,k)=>acc&&acc[k]!==undefined?acc[k]:null,readLocal());
+async function dbGet(path) {
+ const snap = await get(dbRef(db, path));
+ return snap.exists() ? snap.val() : null;
 }
-function setLocalPath(path,val){
- const root=readLocal(), parts=path.split("/").filter(Boolean);
- let cur=root;
- for(let i=0;i<parts.length-1;i++){if(typeof cur[parts[i]]!=="object"||cur[parts[i]]===null)cur[parts[i]]={};cur=cur[parts[i]]}
- if(val===null)delete cur[parts[parts.length-1]];
- else cur[parts[parts.length-1]]=val;
- writeLocal(root);
- window.dispatchEvent(new CustomEvent("wh-local-change",{detail:path}));
+async function dbSet(path, val) {
+ await set(dbRef(db, path), val);
 }
-
-async function dbGet(path){
- try{const snap=await get(dbRef(db,path));return snap.exists()?snap.val():getLocalPath(path)}
- catch(_){return getLocalPath(path)}
+async function dbUpdate(updates) {
+ await update(dbRef(db), updates);
 }
-async function dbSet(path,val){
- setLocalPath(path,val);
- try{await set(dbRef(db,path),val)}catch(_){}
+async function dbPush(path, val) {
+ const node = push(dbRef(db, path));
+ await set(node, val);
+ return node.key;
 }
-async function dbUpdate(updates){
- Object.entries(updates).forEach(([p,v])=>setLocalPath(p,v));
- try{await update(dbRef(db),updates)}catch(_){}
-}
-async function dbPush(path,val){
- const key="m_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
- setLocalPath(`${path}/${key}`,val);
- try{await set(dbRef(db,`${path}/${key}`),val)}catch(_){}
- return key;
-}
-function dbListen(path,cb){
- let latestRemote=null;
- const emit=()=>{
-  const local=getLocalPath(path)||{};
-  const merged={...(typeof local==="object"?local:{}),...(typeof latestRemote==="object"&&latestRemote?latestRemote:{})};
-  cb(merged);
- };
- const unsubRemote=onValue(dbRef(db,path),snap=>{latestRemote=snap.val();emit()},()=>emit());
- const onLocal=()=>emit();
- window.addEventListener("wh-local-change",onLocal);
- emit();
- return ()=>{unsubRemote();window.removeEventListener("wh-local-change",onLocal)};
+function dbListen(path, cb) {
+ return onValue(
+  dbRef(db, path),
+  snap => cb(snap.val() || {}),
+  err => toast(fbError(err, "Failed to sync live updates from Firebase."))
+ );
 }
 
-function showView(name){
- document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
- $("view-"+name).classList.add("active");
- if(name!=="chat"){
+function showView(name) {
+ document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+ $("view-" + name).classList.add("active");
+ if (name !== "chat") {
   $("members").classList.remove("show");
-  activeRef=null;activeKind=null;activeServer=null;
-  if(stopMessages){stopMessages();stopMessages=null}
+  activeRef = null; activeKind = null; activeServer = null;
+  if (stopMessages) { stopMessages(); stopMessages = null; }
  }
 }
-
-function authMode(next){
- mode=next;
- $("password").autocomplete=next==="login"?"current-password":"new-password";
- $("auth-submit").textContent=next==="login"?"Log In":"Create Account";
- $("auth-switch-copy").textContent=next==="login"?"Need an account?":"Already have an account?";
- $("auth-switch").textContent=next==="login"?"Register":"Log In";
- $("auth-sub").textContent=next==="login"?"Log in with your username and password.":"Create your WORMHOLE account.";
- $("auth-error").textContent="";
+function authMode(next) {
+ mode = next;
+ $("password").autocomplete = next === "login" ? "current-password" : "new-password";
+ $("auth-submit").textContent = next === "login" ? "Log In" : "Create Account";
+ $("auth-switch-copy").textContent = next === "login" ? "Need an account?" : "Already have an account?";
+ $("auth-switch").textContent = next === "login" ? "Register" : "Log In";
+ $("auth-sub").textContent = next === "login" ? "Log in with your username and password." : "Create your WORMHOLE account.";
+ $("auth-error").textContent = "";
 }
-$("auth-switch").onclick=()=>authMode(mode==="login"?"register":"login");
+$("auth-switch").onclick = () => authMode(mode === "login" ? "register" : "login");
 
-async function submitAuth(){
- const username=$("username").value.trim(), password=$("password").value;
- $("auth-error").textContent="";
- if(!/^[a-zA-Z0-9_]{3,24}$/.test(username)){
-  $("auth-error").textContent="Username must be 3–24 characters (letters, numbers, underscores).";
+async function submitAuth() {
+ const username = $("username").value.trim(), password = $("password").value;
+ $("auth-error").textContent = "";
+ if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) {
+  $("auth-error").textContent = "Username must be 3–24 characters (letters, numbers, underscores).";
   return;
  }
- if(password.length<6){
-  $("auth-error").textContent="Password must contain at least 6 characters.";
+ if (password.length < 6) {
+  $("auth-error").textContent = "Password must contain at least 6 characters.";
   return;
  }
- $("auth-submit").disabled=true;
- const lower=username.toLowerCase();
- try{
-  if(mode==="register"){
-   const existingUid=await dbGet("usernames/"+lower);
-   if(existingUid){
-    $("auth-error").textContent="That username is already taken.";
+ $("auth-submit").disabled = true;
+ const lower = username.toLowerCase();
+ try {
+  if (mode === "register") {
+   const uid = randomId("user");
+   const salt = randomId("salt");
+   const passwordHash = await hashPassword(password, salt);
+   const tx = await runTransaction(dbRef(db, "usernames/" + lower), cur => cur === null ? uid : undefined);
+   if (!tx.committed) {
+    $("auth-error").textContent = "That username is already taken.";
     return;
    }
-   const uid=randomId("user");
-   const salt=randomId("salt");
-   const passwordHash=await hashPassword(password,salt);
-   try{
-    const res=await runTransaction(dbRef(db,"usernames/"+lower),cur=>cur===null?uid:undefined);
-    if(!res.committed){
-     $("auth-error").textContent="That username is already taken.";
-     return;
-    }
-   }catch(_){}
-   const profile={uid,username,usernameLower:lower,salt,passwordHash,createdAt:Date.now()};
-   await dbSet("usernames/"+lower,uid);
-   await dbSet("users/"+uid,profile);
+   const profile = { uid, username, usernameLower: lower, salt, passwordHash, createdAt: Date.now() };
+   await dbSet("users/" + uid, profile);
    startSession(profile);
-   toast("Account created!");
-  }else{
-   const uid=await dbGet("usernames/"+lower);
-   if(!uid){
-    $("auth-error").textContent="No account found with that username.";
+   toast("Account saved to Firebase!");
+  } else {
+   const uid = await dbGet("usernames/" + lower);
+   if (!uid) {
+    $("auth-error").textContent = "No account found with that username.";
     return;
    }
-   const profile=await dbGet("users/"+uid);
-   if(!profile||!profile.passwordHash){
-    $("auth-error").textContent="Account data not found.";
+   const profile = await dbGet("users/" + uid);
+   if (!profile || !profile.passwordHash) {
+    $("auth-error").textContent = "Account data not found.";
     return;
    }
-   const candidateHash=await hashPassword(password,profile.salt||"");
-   if(candidateHash!==profile.passwordHash){
-    $("auth-error").textContent="Incorrect username or password.";
+   const candidateHash = await hashPassword(password, profile.salt || "");
+   if (candidateHash !== profile.passwordHash) {
+    $("auth-error").textContent = "Incorrect username or password.";
     return;
    }
-   startSession({uid,...profile});
+   startSession({ uid, ...profile });
   }
- }catch(e){
-  $("auth-error").textContent=e.message||"Authentication failed.";
- }finally{
-  $("auth-submit").disabled=false;
+ } catch (e) {
+  $("auth-error").textContent = fbError(e, "Authentication failed.");
+ } finally {
+  $("auth-submit").disabled = false;
  }
 }
-$("auth-submit").onclick=submitAuth;
-["username","password"].forEach(id=>$(id).addEventListener("keydown",e=>{
- if(e.key==="Enter"){e.preventDefault();submitAuth()}
+$("auth-submit").onclick = submitAuth;
+["username", "password"].forEach(id => $(id).addEventListener("keydown", e => {
+ if (e.key === "Enter") { e.preventDefault(); submitAuth(); }
 }));
 
-function startSession(profile){
- me=profile;
- localStorage.setItem(SESSION_KEY,profile.uid);
- $("auth").style.display="none";
- $("password").value="";
- $("my-name").textContent=me.username;
- $("my-avatar").textContent=initials(me.username);
- $("settings-username").value=me.username;
+function startSession(profile) {
+ me = profile;
+ localStorage.setItem(SESSION_KEY, profile.uid);
+ $("auth").style.display = "none";
+ $("password").value = "";
+ $("my-name").textContent = me.username;
+ $("my-avatar").textContent = initials(me.username);
+ $("settings-username").value = me.username;
  subscribeHome();
  subscribeServers();
  renderHomeNav();
 }
-
-$("logout-btn").onclick=()=>{
- me=null;
+$("logout-btn").onclick = () => {
+ me = null;
  localStorage.removeItem(SESSION_KEY);
- if(stopMessages){stopMessages();stopMessages=null}
- if(stopFriends){stopFriends();stopFriends=null}
- if(stopRequests){stopRequests();stopRequests=null}
- if(stopServers){stopServers();stopServers=null}
- if(stopMembers){stopMembers();stopMembers=null}
- $("auth").style.display="grid";
+ [stopMessages, stopFriends, stopRequests, stopServers, stopMembers].forEach(fn => fn && fn());
+ stopMessages = stopFriends = stopRequests = stopServers = stopMembers = null;
+ $("auth").style.display = "grid";
 };
 
-(async function restoreSession(){
- const savedUid=localStorage.getItem(SESSION_KEY);
- if(!savedUid)return;
- const profile=await dbGet("users/"+savedUid);
- if(profile&&profile.username)startSession({uid:savedUid,...profile});
- else localStorage.removeItem(SESSION_KEY);
+(async function restoreSession() {
+ const savedUid = localStorage.getItem(SESSION_KEY);
+ if (!savedUid) return;
+ try {
+  const profile = await dbGet("users/" + savedUid);
+  if (profile && profile.username) startSession({ uid: savedUid, ...profile });
+  else localStorage.removeItem(SESSION_KEY);
+ } catch (e) {
+  toast(fbError(e, "Could not restore session."));
+ }
 })();
 
-function subscribeHome(){
- if(stopFriends)stopFriends();if(stopRequests)stopRequests();
- stopFriends=dbListen("friends/"+me.uid,data=>{knownFriends=data||{};renderFriends();if(activeKind==="home")renderHomeNav()});
- stopRequests=dbListen("friendRequests/"+me.uid,data=>renderRequests(data||{}));
+function subscribeHome() {
+ if (stopFriends) stopFriends(); if (stopRequests) stopRequests();
+ stopFriends = dbListen("friends/" + me.uid, data => { knownFriends = data || {}; renderFriends(); if (activeKind === "home") renderHomeNav(); });
+ stopRequests = dbListen("friendRequests/" + me.uid, data => renderRequests(data || {}));
 }
-function renderHomeNav(){
- $("side-title").textContent="Direct Messages";$("side-action").onclick=createServer;
- $("nav").innerHTML='<div class="section-label">Messages</div><button class="nav-btn active" id="home-nav">⌂ Friends</button><div class="section-label">Direct Messages</div><div id="dm-nav"></div>';
- $("home-nav").onclick=()=>{activeKind="home";showView("home");$("home-nav").classList.add("active");renderHomeNav()};
- const box=$("dm-nav");
- Object.entries(knownFriends).forEach(([uid,friend])=>{
-  if(!friend||!friend.username)return;
-  const b=document.createElement("button");b.className="nav-btn";b.textContent="● "+friend.username;b.onclick=()=>openDM(uid,friend.username);box.appendChild(b);
+function renderHomeNav() {
+ $("side-title").textContent = "Direct Messages"; $("side-action").onclick = createServer;
+ $("nav").innerHTML = '<div class="section-label">Messages</div><button class="nav-btn active" id="home-nav">⌂ Friends</button><div class="section-label">Direct Messages</div><div id="dm-nav"></div>';
+ $("home-nav").onclick = () => { activeKind = "home"; showView("home"); $("home-nav").classList.add("active"); renderHomeNav(); };
+ const box = $("dm-nav");
+ Object.entries(knownFriends).forEach(([uid, friend]) => {
+  if (!friend || !friend.username) return;
+  const b = document.createElement("button"); b.className = "nav-btn"; b.textContent = "● " + friend.username; b.onclick = () => openDM(uid, friend.username); box.appendChild(b);
  });
 }
-function renderFriends(){
- const box=$("friends");box.innerHTML="";
- const entries=Object.entries(knownFriends).filter(([,f])=>f&&f.username);
- if(!entries.length){box.className="empty";box.textContent="No friends yet.";return}
- box.className="";
- entries.forEach(([uid,f])=>{
-  const row=document.createElement("div");row.className="rowitem";
-  const left=document.createElement("span");left.textContent="🟢 "+f.username;
-  const b=document.createElement("button");b.className="btn small";b.textContent="Message";b.onclick=()=>openDM(uid,f.username);
-  row.append(left,b);box.append(row);
+function renderFriends() {
+ const box = $("friends"); box.innerHTML = "";
+ const entries = Object.entries(knownFriends).filter(([, f]) => f && f.username);
+ if (!entries.length) { box.className = "empty"; box.textContent = "No friends yet."; return; }
+ box.className = "";
+ entries.forEach(([uid, f]) => {
+  const row = document.createElement("div"); row.className = "rowitem";
+  const left = document.createElement("span"); left.textContent = "🟢 " + f.username;
+  const b = document.createElement("button"); b.className = "btn small"; b.textContent = "Message"; b.onclick = () => openDM(uid, f.username);
+  row.append(left, b); box.append(row);
  });
 }
-function renderRequests(data){
- const box=$("requests");box.innerHTML="";
- const entries=Object.entries(data).filter(([,r])=>r&&r.username);
- if(!entries.length){box.className="empty";box.textContent="No pending requests.";return}
- box.className="";
- entries.forEach(([uid,req])=>{
-  const row=document.createElement("div");row.className="rowitem";
-  const label=document.createElement("span");label.textContent=(req.username||"A user")+" sent you a request";
-  const actions=document.createElement("span");
-  const yes=document.createElement("button");yes.className="btn small";yes.textContent="Accept";yes.onclick=()=>acceptRequest(uid,req.username);
-  const no=document.createElement("button");no.className="btn small secondary";no.style.marginLeft="5px";no.textContent="Decline";no.onclick=()=>dbSet(`friendRequests/${me.uid}/${uid}`,null);
-  actions.append(yes,no);row.append(label,actions);box.append(row);
+function renderRequests(data) {
+ const box = $("requests"); box.innerHTML = "";
+ const entries = Object.entries(data).filter(([, r]) => r && r.username);
+ if (!entries.length) { box.className = "empty"; box.textContent = "No pending requests."; return; }
+ box.className = "";
+ entries.forEach(([uid, req]) => {
+  const row = document.createElement("div"); row.className = "rowitem";
+  const label = document.createElement("span"); label.textContent = (req.username || "A user") + " sent you a request";
+  const actions = document.createElement("span");
+  const yes = document.createElement("button"); yes.className = "btn small"; yes.textContent = "Accept"; yes.onclick = () => acceptRequest(uid, req.username);
+  const no = document.createElement("button"); no.className = "btn small secondary"; no.style.marginLeft = "5px"; no.textContent = "Decline";
+  no.onclick = () => dbSet(`friendRequests/${me.uid}/${uid}`, null).catch(e => toast(fbError(e)));
+  actions.append(yes, no); row.append(label, actions); box.append(row);
  });
 }
-$("send-request").onclick=async()=>{
- const username=$("friend-search").value.trim().toLowerCase();if(!username)return;
- if(username===me.username.toLowerCase()){toast("You cannot add yourself.");return}
- const uid=await dbGet("usernames/"+username);
- if(!uid){toast("Username not found.");return}
- if(knownFriends[uid]){toast("You are already friends.");return}
- await dbSet(`friendRequests/${uid}/${me.uid}`,{username:me.username,createdAt:Date.now()});
- $("friend-search").value="";toast("Friend request sent.");
+$("send-request").onclick = async () => {
+ const username = $("friend-search").value.trim().toLowerCase(); if (!username) return;
+ if (username === me.username.toLowerCase()) { toast("You cannot add yourself."); return; }
+ try {
+  const uid = await dbGet("usernames/" + username);
+  if (!uid) { toast("Username not found."); return; }
+  if (knownFriends[uid]) { toast("You are already friends."); return; }
+  await dbSet(`friendRequests/${uid}/${me.uid}`, { username: me.username, createdAt: Date.now() });
+  $("friend-search").value = ""; toast("Friend request sent.");
+ } catch (e) { toast(fbError(e)); }
 };
-async function acceptRequest(uid,username){
- await dbUpdate({
-  [`friends/${me.uid}/${uid}`]:{username},
-  [`friends/${uid}/${me.uid}`]:{username:me.username},
-  [`friendRequests/${me.uid}/${uid}`]:null
- });
- toast("Friend added.");
+async function acceptRequest(uid, username) {
+ try {
+  await dbUpdate({
+   [`friends/${me.uid}/${uid}`]: { username },
+   [`friends/${uid}/${me.uid}`]: { username: me.username },
+   [`friendRequests/${me.uid}/${uid}`]: null
+  });
+  toast("Friend added.");
+ } catch (e) { toast(fbError(e)); }
 }
-async function openDM(uid,username){
- const id=[me.uid,uid].sort().join("_");
- await dbUpdate({
-  [`conversations/${id}/members/${me.uid}`]:true,
-  [`conversations/${id}/members/${uid}`]:true
- });
- openChat("dm",`conversations/${id}/messages`,username,null);
+async function openDM(uid, username) {
+ const id = [me.uid, uid].sort().join("_");
+ try {
+  await dbUpdate({
+   [`conversations/${id}/members/${me.uid}`]: true,
+   [`conversations/${id}/members/${uid}`]: true
+  });
+  openChat("dm", `conversations/${id}/messages`, username, null);
+ } catch (e) { toast(fbError(e)); }
 }
-function openChat(kind,path,title,server){
- activeKind=kind;activeRef=path;activeServer=server||null;
- $("chat-title").textContent=title;
- $("message-input").placeholder="Message "+title;
+function openChat(kind, path, title, server) {
+ activeKind = kind; activeRef = path; activeServer = server || null;
+ $("chat-title").textContent = title;
+ $("message-input").placeholder = "Message " + title;
  showView("chat");
- activeKind=kind;activeRef=path;activeServer=server||null;
- if(stopMessages)stopMessages();
- $("chatlog").innerHTML='<div class="empty">Loading messages…</div>';
- stopMessages=dbListen(path,data=>renderMessages(data||{}));
- if(kind==="server"&&server)loadMembers(server.id);
+ activeKind = kind; activeRef = path; activeServer = server || null;
+ if (stopMessages) stopMessages();
+ $("chatlog").innerHTML = '<div class="empty">Loading messages…</div>';
+ stopMessages = dbListen(path, data => renderMessages(data || {}));
+ if (kind === "server" && server) loadMembers(server.id);
  else $("members").classList.remove("show");
 }
 
-function clearAttachment(){
- pendingFile=null;
- $("file-input").value="";
- if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null}
- $("preview-thumb").hidden=true;
- $("preview-thumb").src="";
- $("preview-name").textContent="";
- $("preview-meta").textContent="";
+function clearAttachment() {
+ pendingFile = null;
+ $("file-input").value = "";
+ if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+ $("preview-thumb").hidden = true;
+ $("preview-thumb").src = "";
+ $("preview-name").textContent = "";
+ $("preview-meta").textContent = "";
  $("attachment-preview").classList.remove("show");
 }
-$("attach-btn").onclick=()=>$("file-input").click();
-$("clear-attachment").onclick=clearAttachment;
-$("file-input").onchange=()=>{
- const file=$("file-input").files?.[0];
- if(!file)return;
- if(file.size>MAX_FILE_BYTES){
+$("attach-btn").onclick = () => $("file-input").click();
+$("clear-attachment").onclick = clearAttachment;
+$("file-input").onchange = () => {
+ const file = $("file-input").files?.[0];
+ if (!file) return;
+ if (file.size > MAX_FILE_BYTES) {
   toast("File must be 10 MB or smaller.");
-  $("file-input").value="";
+  $("file-input").value = "";
   return;
  }
  clearAttachment();
- pendingFile=file;
- $("preview-name").textContent=file.name;
- $("preview-meta").textContent=formatBytes(file.size)+(file.type?" · "+file.type:"");
- if(isImageFile(file.type,file.name)){
-  previewUrl=URL.createObjectURL(file);
-  $("preview-thumb").src=previewUrl;
-  $("preview-thumb").hidden=false;
+ pendingFile = file;
+ $("preview-name").textContent = file.name;
+ $("preview-meta").textContent = formatBytes(file.size) + (file.type ? " · " + file.type : "");
+ if (isImageFile(file.type, file.name)) {
+  previewUrl = URL.createObjectURL(file);
+  $("preview-thumb").src = previewUrl;
+  $("preview-thumb").hidden = false;
  }
  $("attachment-preview").classList.add("show");
 };
 
-function fileToDataURL(file){
- return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onload=()=>resolve(reader.result);
-  reader.onerror=()=>reject(new Error("Could not read file."));
-  reader.readAsDataURL(file);
- });
+async function uploadAttachment(file) {
+ const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 100) || "upload";
+ const path = `attachments/${me.uid}/${Date.now()}_${safeName}`;
+ const sRef = storageRef(storage, path);
+ await uploadBytes(sRef, file, { contentType: file.type || "application/octet-stream" });
+ const url = await getDownloadURL(sRef);
+ return { name: file.name, size: file.size, type: file.type || "application/octet-stream", url };
 }
 
-async function uploadAttachment(file){
- const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(0,100)||"upload";
- const path=`attachments/${me.uid}/${Date.now()}_${safeName}`;
- try{
-  const sRef=storageRef(storage,path);
-  await uploadBytes(sRef,file,{contentType:file.type||"application/octet-stream"});
-  const url=await getDownloadURL(sRef);
-  return {name:file.name,size:file.size,type:file.type||"application/octet-stream",url};
- }catch(_){
-  if(file.size>INLINE_MAX_BYTES){
-   throw new Error("Enable Firebase Storage for files larger than 2 MB.");
-  }
-  const url=await fileToDataURL(file);
-  return {name:file.name,size:file.size,type:file.type||"application/octet-stream",url};
- }
-}
+function renderMessages(data) {
+ const box = $("chatlog"); box.innerHTML = "";
+ const messages = Object.entries(data).filter(([, m]) => m).sort((a, b) => (a[1].createdAt || 0) - (b[1].createdAt || 0));
+ if (!messages.length) { box.innerHTML = '<div class="empty">No messages yet. Start the conversation!</div>'; return; }
+ messages.forEach(([, m]) => {
+  const row = document.createElement("div"); row.className = "message";
+  const av = document.createElement("div"); av.className = "avatar"; av.textContent = initials(m.username);
+  const body = document.createElement("div"); body.className = "message-body";
+  const meta = document.createElement("div"); meta.className = "message-meta";
+  const name = document.createElement("strong"); name.textContent = m.username || "Unknown";
+  const time = document.createElement("span"); time.className = "time"; time.textContent = m.createdAt ? new Date(m.createdAt).toLocaleString() : "";
+  meta.append(name, time); body.append(meta);
 
-function renderMessages(data){
- const box=$("chatlog");box.innerHTML="";
- const messages=Object.entries(data).filter(([,m])=>m).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
- if(!messages.length){box.innerHTML='<div class="empty">No messages yet. Start the conversation!</div>';return}
- messages.forEach(([id,m])=>{
-  const row=document.createElement("div");row.className="message";
-  const av=document.createElement("div");av.className="avatar";av.textContent=initials(m.username);
-  const body=document.createElement("div");body.className="message-body";
-  const meta=document.createElement("div");meta.className="message-meta";
-  const name=document.createElement("strong");name.textContent=m.username||"Unknown";
-  const time=document.createElement("span");time.className="time";time.textContent=m.createdAt?new Date(m.createdAt).toLocaleString():"";
-  meta.append(name,time);body.append(meta);
-
-  if(m.text){
-   const text=document.createElement("div");text.className="message-text";text.textContent=m.text;
+  if (m.text) {
+   const text = document.createElement("div"); text.className = "message-text"; text.textContent = m.text;
    body.append(text);
   }
-  if(m.attachment&&m.attachment.url){
-   const att=m.attachment;
-   if(isImageFile(att.type,att.name)){
-    const img=document.createElement("img");
-    img.className="attachment-img";
-    img.src=att.url;
-    img.alt=att.name||"Shared image";
-    img.loading="lazy";
-    img.onclick=()=>{
-     const w=window.open();
-     if(w){w.document.write(`<img src="${att.url}" style="max-width:100%;height:auto">`)}
-    };
+  if (m.attachment && m.attachment.url) {
+   const att = m.attachment;
+   if (isImageFile(att.type, att.name)) {
+    const img = document.createElement("img");
+    img.className = "attachment-img";
+    img.src = att.url;
+    img.alt = att.name || "Shared image";
+    img.loading = "lazy";
+    img.onclick = () => window.open(att.url, "_blank", "noopener,noreferrer");
     body.append(img);
-   }else{
-    const link=document.createElement("a");
-    link.className="attachment-file";
-    link.href=att.url;
-    link.download=att.name||"file";
-    link.target="_blank";
-    link.rel="noopener noreferrer";
-    const metaLabel=att.size?` (${formatBytes(att.size)})`:"";
-    link.textContent=`📄 ${att.name||"Download file"}${metaLabel}`;
+   } else {
+    const link = document.createElement("a");
+    link.className = "attachment-file";
+    link.href = att.url;
+    link.download = att.name || "file";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    const metaLabel = att.size ? ` (${formatBytes(att.size)})` : "";
+    link.textContent = `📄 ${att.name || "Download file"}${metaLabel}`;
     body.append(link);
    }
   }
-  row.append(av,body);box.append(row);
+  row.append(av, body); box.append(row);
  });
- box.scrollTop=box.scrollHeight;
+ box.scrollTop = box.scrollHeight;
 }
 
-async function sendMessage(){
- const text=$("message-input").value.trim();
- if((!text&&!pendingFile)||!activeRef||!activeKind)return;
- $("send-message").disabled=true;
- try{
-  let attachment=null;
-  if(pendingFile){
-   attachment=await uploadAttachment(pendingFile);
-  }
-  await dbPush(activeRef,{
-   uid:me.uid,
-   username:me.username,
-   text:text||"",
-   attachment,
-   createdAt:Date.now()
-  });
-  $("message-input").value="";
+async function sendMessage() {
+ const text = $("message-input").value.trim();
+ if ((!text && !pendingFile) || !activeRef || !activeKind) return;
+ $("send-message").disabled = true;
+ try {
+  let attachment = null;
+  if (pendingFile) attachment = await uploadAttachment(pendingFile);
+  await dbPush(activeRef, { uid: me.uid, username: me.username, text: text || "", attachment, createdAt: Date.now() });
+  $("message-input").value = "";
   clearAttachment();
- }catch(e){
-  toast(e.message||"Failed to send message.");
- }finally{
-  $("send-message").disabled=false;
+ } catch (e) {
+  toast(fbError(e, "Failed to send message."));
+ } finally {
+  $("send-message").disabled = false;
  }
 }
-$("send-message").onclick=sendMessage;
-$("message-input").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
+$("send-message").onclick = sendMessage;
+$("message-input").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
 
-function subscribeServers(){
- if(stopServers)stopServers();
- stopServers=dbListen("servers",data=>{knownServers=data||{};renderServerRail();if($("view-discovery").classList.contains("active"))renderDiscovery()});
+function subscribeServers() {
+ if (stopServers) stopServers();
+ stopServers = dbListen("servers", data => { knownServers = data || {}; renderServerRail(); if ($("view-discovery").classList.contains("active")) renderDiscovery(); });
 }
-function renderServerRail(){
- const rail=$("server-rail");rail.innerHTML="";
- Object.entries(knownServers).forEach(([id,s])=>{
-  if(!s||!s.name)return;
-  const b=document.createElement("button");
-  b.className="guild";
-  b.dataset.serverId=id;
-  b.title=s.name;
-  b.textContent=initials(s.name);
-  if(activeServer&&activeServer.id===id)b.classList.add("active");
-  b.onclick=()=>enterServer(id,s);
+function renderServerRail() {
+ const rail = $("server-rail"); rail.innerHTML = "";
+ Object.entries(knownServers).forEach(([id, s]) => {
+  if (!s || !s.name) return;
+  const b = document.createElement("button");
+  b.className = "guild";
+  b.dataset.serverId = id;
+  b.title = s.name;
+  b.textContent = initials(s.name);
+  if (activeServer && activeServer.id === id) b.classList.add("active");
+  b.onclick = () => enterServer(id, s);
   rail.append(b);
  });
 }
-async function createServer(){
- const name=prompt("Choose a server name:");if(!name||!name.trim())return;
- const serverId=randomId("srv");
- const channelId=randomId("ch");
- await dbUpdate({
-  [`servers/${serverId}`]:{
-   name:name.trim().slice(0,40),
-   ownerId:me.uid,
-   createdAt:Date.now(),
-   channels:{[channelId]:{name:"general"}},
-   members:{[me.uid]:{username:me.username,joinedAt:Date.now()}}
-  }
- });
- toast("Server created.");
+async function createServer() {
+ const name = prompt("Choose a server name:"); if (!name || !name.trim()) return;
+ const serverId = randomId("srv");
+ const channelId = randomId("ch");
+ try {
+  await dbUpdate({
+   [`servers/${serverId}`]: {
+    name: name.trim().slice(0, 40),
+    ownerId: me.uid,
+    createdAt: Date.now(),
+    channels: { [channelId]: { name: "general" } },
+    members: { [me.uid]: { username: me.username, joinedAt: Date.now() } }
+   }
+  });
+  toast("Server created.");
+ } catch (e) { toast(fbError(e)); }
 }
-$("side-action").onclick=createServer;$("create-server-home").onclick=createServer;$("hero-create-server").onclick=createServer;
+$("side-action").onclick = createServer; $("create-server-home").onclick = createServer; $("hero-create-server").onclick = createServer;
 
-async function enterServer(id,server){
- await dbSet(`servers/${id}/members/${me.uid}`,{username:me.username,joinedAt:Date.now()});
- const channels=(await dbGet(`servers/${id}/channels`))||{};
- $("side-title").textContent=server.name;$("side-action").onclick=()=>createChannel(id);
- $("nav").innerHTML='<div class="section-label">Text Channels <span id="add-channel" class="link">＋</span></div><div id="channel-nav"></div>';
- $("add-channel").onclick=()=>createChannel(id);
- const list=$("channel-nav");const ids=Object.keys(channels);
- ids.forEach(cid=>{
-  const b=document.createElement("button");b.className="nav-btn";b.textContent="# "+channels[cid].name;
-  b.onclick=()=>{
-   document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active"));
-   b.classList.add("active");
-   openChat("server",`servers/${id}/messages/${cid}`,channels[cid].name,{id,name:server.name});
-  };
-  list.append(b);
- });
- document.querySelectorAll(".guild").forEach(x=>x.classList.remove("active"));
- [...$("server-rail").children].find(x=>x.dataset.serverId===id)?.classList.add("active");
- if(ids.length){list.firstChild.click()}else{showView("home");$("chatlog").innerHTML=""}
+async function enterServer(id, server) {
+ try {
+  await dbSet(`servers/${id}/members/${me.uid}`, { username: me.username, joinedAt: Date.now() });
+  const channels = (await dbGet(`servers/${id}/channels`)) || {};
+  $("side-title").textContent = server.name; $("side-action").onclick = () => createChannel(id);
+  $("nav").innerHTML = '<div class="section-label">Text Channels <span id="add-channel" class="link">＋</span></div><div id="channel-nav"></div>';
+  $("add-channel").onclick = () => createChannel(id);
+  const list = $("channel-nav"); const ids = Object.keys(channels);
+  ids.forEach(cid => {
+   const b = document.createElement("button"); b.className = "nav-btn"; b.textContent = "# " + channels[cid].name;
+   b.onclick = () => {
+    document.querySelectorAll(".nav-btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    openChat("server", `servers/${id}/messages/${cid}`, channels[cid].name, { id, name: server.name });
+   };
+   list.append(b);
+  });
+  document.querySelectorAll(".guild").forEach(x => x.classList.remove("active"));
+  [...$("server-rail").children].find(x => x.dataset.serverId === id)?.classList.add("active");
+  if (ids.length) { list.firstChild.click(); } else { showView("home"); $("chatlog").innerHTML = ""; }
+ } catch (e) { toast(fbError(e)); }
 }
-async function createChannel(serverId){
- const name=prompt("Channel name (letters, numbers, hyphens):");if(!name)return;
- const clean=name.toLowerCase().trim().replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"").slice(0,32);
- if(!clean){toast("Enter a valid channel name.");return}
- const channelId=randomId("ch");
- await dbSet(`servers/${serverId}/channels/${channelId}`,{name:clean});
- const s=await dbGet(`servers/${serverId}`);
- await enterServer(serverId,s);
+async function createChannel(serverId) {
+ const name = prompt("Channel name (letters, numbers, hyphens):"); if (!name) return;
+ const clean = name.toLowerCase().trim().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, 32);
+ if (!clean) { toast("Enter a valid channel name."); return; }
+ const channelId = randomId("ch");
+ try {
+  await dbSet(`servers/${serverId}/channels/${channelId}`, { name: clean });
+  const s = await dbGet(`servers/${serverId}`);
+  await enterServer(serverId, s);
+ } catch (e) { toast(fbError(e)); }
 }
-function loadMembers(serverId){
- if(stopMembers)stopMembers();
+function loadMembers(serverId) {
+ if (stopMembers) stopMembers();
  $("members").classList.add("show");
- stopMembers=dbListen(`servers/${serverId}/members`,data=>{
-  const members=Object.values(data||{}).filter(m=>m&&m.username);
-  $("member-count").textContent=`MEMBERS — ${members.length}`;$("member-list").innerHTML="";
-  members.forEach(m=>{
-   const row=document.createElement("div");row.className="member";
-   const a=document.createElement("div");a.className="avatar";a.style.width="25px";a.style.height="25px";a.textContent=initials(m.username);
-   const n=document.createElement("span");n.textContent=m.username;
-   row.append(a,n);$("member-list").append(row);
+ stopMembers = dbListen(`servers/${serverId}/members`, data => {
+  const members = Object.values(data || {}).filter(m => m && m.username);
+  $("member-count").textContent = `MEMBERS — ${members.length}`; $("member-list").innerHTML = "";
+  members.forEach(m => {
+   const row = document.createElement("div"); row.className = "member";
+   const a = document.createElement("div"); a.className = "avatar"; a.style.width = "25px"; a.style.height = "25px"; a.textContent = initials(m.username);
+   const n = document.createElement("span"); n.textContent = m.username;
+   row.append(a, n); $("member-list").append(row);
   });
  });
 }
-$("home-guild").onclick=()=>{document.querySelectorAll(".guild").forEach(x=>x.classList.remove("active"));$("home-guild").classList.add("active");activeKind="home";renderHomeNav();showView("home")};
-$("discover-guild").onclick=()=>{showView("discovery");$("side-title").textContent="Discover";$("side-action").onclick=createServer;renderDiscovery()};
-function renderDiscovery(){
- const box=$("discovery-list");box.innerHTML="";
- const entries=Object.entries(knownServers).filter(([,s])=>s&&s.name);
- if(!entries.length){box.innerHTML='<div class="empty">No servers have been created yet.</div>';return}
- entries.forEach(([id,s])=>{
-  const card=document.createElement("div");card.className="card";
-  const title=document.createElement("h3");title.textContent=s.name;
-  const desc=document.createElement("p");desc.className="muted";desc.textContent="Community server";
-  const join=document.createElement("button");join.className="btn";join.textContent="Join Server";join.onclick=()=>enterServer(id,s);
-  card.append(title,desc,join);box.append(card);
+$("home-guild").onclick = () => { document.querySelectorAll(".guild").forEach(x => x.classList.remove("active")); $("home-guild").classList.add("active"); activeKind = "home"; renderHomeNav(); showView("home"); };
+$("discover-guild").onclick = () => { showView("discovery"); $("side-title").textContent = "Discover"; $("side-action").onclick = createServer; renderDiscovery(); };
+function renderDiscovery() {
+ const box = $("discovery-list"); box.innerHTML = "";
+ const entries = Object.entries(knownServers).filter(([, s]) => s && s.name);
+ if (!entries.length) { box.innerHTML = '<div class="empty">No servers have been created yet.</div>'; return; }
+ entries.forEach(([id, s]) => {
+  const card = document.createElement("div"); card.className = "card";
+  const title = document.createElement("h3"); title.textContent = s.name;
+  const desc = document.createElement("p"); desc.className = "muted"; desc.textContent = "Community server";
+  const join = document.createElement("button"); join.className = "btn"; join.textContent = "Join Server"; join.onclick = () => enterServer(id, s);
+  card.append(title, desc, join); box.append(card);
  });
 }
-$("settings-btn").onclick=()=>{showView("settings");$("side-title").textContent="Settings"};
-$("save-username").onclick=async()=>{
- const next=$("settings-username").value.trim(),lower=next.toLowerCase();
- if(!/^[a-zA-Z0-9_]{3,24}$/.test(next)){toast("Username must be 3–24 letters, numbers, or underscores.");return}
- if(lower===me.usernameLower){toast("No username changes to save.");return}
- const taken=await dbGet("usernames/"+lower);
- if(taken&&taken!==me.uid){toast("That username is already taken.");return}
- await dbUpdate({
-  [`usernames/${lower}`]:me.uid,
-  [`usernames/${me.usernameLower}`]:null,
-  [`users/${me.uid}/username`]:next,
-  [`users/${me.uid}/usernameLower`]:lower
- });
- me.username=next;me.usernameLower=lower;
- $("my-name").textContent=next;$("my-avatar").textContent=initials(next);
- toast("Username updated.");
+$("settings-btn").onclick = () => { showView("settings"); $("side-title").textContent = "Settings"; };
+$("save-username").onclick = async () => {
+ const next = $("settings-username").value.trim(), lower = next.toLowerCase();
+ if (!/^[a-zA-Z0-9_]{3,24}$/.test(next)) { toast("Username must be 3–24 letters, numbers, or underscores."); return; }
+ if (lower === me.usernameLower) { toast("No username changes to save."); return; }
+ try {
+  const taken = await dbGet("usernames/" + lower);
+  if (taken && taken !== me.uid) { toast("That username is already taken."); return; }
+  await dbUpdate({
+   [`usernames/${lower}`]: me.uid,
+   [`usernames/${me.usernameLower}`]: null,
+   [`users/${me.uid}/username`]: next,
+   [`users/${me.uid}/usernameLower`]: lower
+  });
+  me.username = next; me.usernameLower = lower;
+  $("my-name").textContent = next; $("my-avatar").textContent = initials(next);
+  toast("Username updated.");
+ } catch (e) { toast(fbError(e)); }
 };
-$("save-password").onclick=async()=>{
- const nextPwd=$("settings-password").value;
- if(nextPwd.length<6){toast("Password must contain at least 6 characters.");return}
- const salt=randomId("salt");
- const passwordHash=await hashPassword(nextPwd,salt);
- await dbUpdate({
-  [`users/${me.uid}/salt`]:salt,
-  [`users/${me.uid}/passwordHash`]:passwordHash
- });
- me.salt=salt;me.passwordHash=passwordHash;
- $("settings-password").value="";
- toast("Password updated.");
+$("save-password").onclick = async () => {
+ const nextPwd = $("settings-password").value;
+ if (nextPwd.length < 6) { toast("Password must contain at least 6 characters."); return; }
+ const salt = randomId("salt");
+ const passwordHash = await hashPassword(nextPwd, salt);
+ try {
+  await dbUpdate({ [`users/${me.uid}/salt`]: salt, [`users/${me.uid}/passwordHash`]: passwordHash });
+  me.salt = salt; me.passwordHash = passwordHash;
+  $("settings-password").value = "";
+  toast("Password updated.");
+ } catch (e) { toast(fbError(e)); }
 };
 </script>
 </body>
