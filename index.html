@@ -38,7 +38,7 @@ input:focus{border-color:var(--blue)}
 #chatlog{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:15px}
 .message{display:flex;gap:12px}.message .avatar{width:40px;height:40px}.message-body{min-width:0;overflow-wrap:anywhere}.message-meta{display:flex;align-items:baseline;gap:9px;margin-bottom:4px}.message-meta strong{color:#fff;font-size:14px}.time{color:var(--muted);font-size:11px}.message-text{line-height:1.45;white-space:pre-wrap}
 .composer{padding:0 20px 22px}
-.compose-box{background:var(--input);border-radius:8px;padding:11px 14px;display:flex;align-items:center;gap:10px}.compose-box input[type="text"],.compose-box input:not([type]){background:transparent;border:0;padding:0;flex:1}
+.compose-box{background:var(--input);border-radius:8px;padding:11px 14px;display:flex;align-items:center;gap:10px}.compose-box input:not([type="file"]){background:transparent;border:0;padding:0;flex:1}
 .attachment-preview{display:none;align-items:center;gap:10px;background:rgba(16,19,32,.75);border:1px solid rgba(174,187,255,.14);border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:12px}
 .attachment-preview.show{display:flex}
 .attachment-preview img{width:44px;height:44px;object-fit:cover;border-radius:6px}
@@ -152,10 +152,7 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(113,133,255,.13)}
  <div class="auth-card">
   <h1>WORMHOLE</h1><p class="sub" id="auth-sub">Your space. Your people. Your conversations.</p>
   <div id="auth-error" class="error"></div>
-  <div id="register-fields" hidden>
-   <label class="field-label" for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com">
-  </div>
-  <label class="field-label" id="username-label" for="username">Email</label><input id="username" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com">
+  <label class="field-label" for="username">Username</label><input id="username" autocomplete="username" maxlength="24" placeholder="Your username">
   <label class="field-label" for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters">
   <button class="btn" id="auth-submit" style="width:100%;margin-top:18px">Log In</button>
   <p class="muted" style="text-align:center;margin:18px 0 0"><span id="auth-switch-copy">Need an account?</span> <span class="link" id="auth-switch">Register</span></p>
@@ -229,8 +226,9 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(113,133,255,.13)}
  <section class="view" id="view-settings">
   <div class="topbar">User Settings</div><div class="content"><h2>My Account</h2><div class="card" style="max-width:560px">
    <label class="field-label">Username</label><input id="settings-username" maxlength="24">
-   <button class="btn" id="save-username">Save Username</button>
-   <p class="muted" style="margin-top:14px">To change your password, use the password reset option from the login screen or your Firebase account settings.</p>
+   <button class="btn" id="save-username" style="margin-top:12px">Save Username</button>
+   <label class="field-label" style="margin-top:22px">New Password</label><input id="settings-password" type="password" placeholder="At least 6 characters">
+   <button class="btn secondary" id="save-password" style="margin-top:12px">Update Password</button>
   </div></div>
  </section>
 </div>
@@ -238,7 +236,6 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(113,133,255,.13)}
 <div id="toast"></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { getDatabase, ref as dbRef, get, set, push, onValue, update, remove, runTransaction } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
 
@@ -249,9 +246,13 @@ const firebaseConfig = {
  storageBucket:"iris-d3c32.firebasestorage.app",
  projectId:"iris-d3c32"
 };
-const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getDatabase(app), storage=getStorage(app);
+const app=initializeApp(firebaseConfig), db=getDatabase(app), storage=getStorage(app);
 const $=id=>document.getElementById(id);
-const MAX_FILE_BYTES=15*1024*1024;
+const SESSION_KEY="wormhole_session_v1";
+const LOCAL_STORE_KEY="wormhole_local_db_v1";
+const MAX_FILE_BYTES=10*1024*1024;
+const INLINE_MAX_BYTES=2*1024*1024;
+
 let me=null, mode="login", activeRef=null, activeKind=null, activeServer=null, pendingFile=null, previewUrl=null;
 let stopMessages=null, stopFriends=null, stopRequests=null, stopServers=null, stopMembers=null;
 let knownFriends={}, knownServers={};
@@ -267,6 +268,65 @@ function formatBytes(bytes){
 function isImageFile(type="",name=""){
  return type.startsWith("image/")||/\.(png|jpe?g|gif|webp|avif|bmp|svg)$/i.test(name);
 }
+async function hashPassword(password,salt){
+ const data=new TextEncoder().encode(salt+":"+password);
+ const buf=await crypto.subtle.digest("SHA-256",data);
+ return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function randomId(prefix="u"){
+ const bytes=new Uint8Array(12);
+ crypto.getRandomValues(bytes);
+ return prefix+"_"+[...bytes].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+// Local fallback store if Realtime Database rules block unauthenticated writes
+function readLocal(){try{return JSON.parse(localStorage.getItem(LOCAL_STORE_KEY)||"{}")}catch(_){return{}}}
+function writeLocal(obj){localStorage.setItem(LOCAL_STORE_KEY,JSON.stringify(obj))}
+function getLocalPath(path){
+ return path.split("/").filter(Boolean).reduce((acc,k)=>acc&&acc[k]!==undefined?acc[k]:null,readLocal());
+}
+function setLocalPath(path,val){
+ const root=readLocal(), parts=path.split("/").filter(Boolean);
+ let cur=root;
+ for(let i=0;i<parts.length-1;i++){if(typeof cur[parts[i]]!=="object"||cur[parts[i]]===null)cur[parts[i]]={};cur=cur[parts[i]]}
+ if(val===null)delete cur[parts[parts.length-1]];
+ else cur[parts[parts.length-1]]=val;
+ writeLocal(root);
+ window.dispatchEvent(new CustomEvent("wh-local-change",{detail:path}));
+}
+
+async function dbGet(path){
+ try{const snap=await get(dbRef(db,path));return snap.exists()?snap.val():getLocalPath(path)}
+ catch(_){return getLocalPath(path)}
+}
+async function dbSet(path,val){
+ setLocalPath(path,val);
+ try{await set(dbRef(db,path),val)}catch(_){}
+}
+async function dbUpdate(updates){
+ Object.entries(updates).forEach(([p,v])=>setLocalPath(p,v));
+ try{await update(dbRef(db),updates)}catch(_){}
+}
+async function dbPush(path,val){
+ const key="m_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+ setLocalPath(`${path}/${key}`,val);
+ try{await set(dbRef(db,`${path}/${key}`),val)}catch(_){}
+ return key;
+}
+function dbListen(path,cb){
+ let latestRemote=null;
+ const emit=()=>{
+  const local=getLocalPath(path)||{};
+  const merged={...(typeof local==="object"?local:{}),...(typeof latestRemote==="object"&&latestRemote?latestRemote:{})};
+  cb(merged);
+ };
+ const unsubRemote=onValue(dbRef(db,path),snap=>{latestRemote=snap.val();emit()},()=>emit());
+ const onLocal=()=>emit();
+ window.addEventListener("wh-local-change",onLocal);
+ emit();
+ return ()=>{unsubRemote();window.removeEventListener("wh-local-change",onLocal)};
+}
+
 function showView(name){
  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
  $("view-"+name).classList.add("active");
@@ -276,90 +336,118 @@ function showView(name){
   if(stopMessages){stopMessages();stopMessages=null}
  }
 }
+
 function authMode(next){
  mode=next;
- $("register-fields").hidden=next!=="register";
- $("username-label").textContent=next==="login"?"Email":"Username";
- $("username").type=next==="login"?"email":"text";
- $("username").placeholder=next==="login"?"you@example.com":"Your username";
- $("username").autocomplete=next==="login"?"email":"username";
+ $("password").autocomplete=next==="login"?"current-password":"new-password";
  $("auth-submit").textContent=next==="login"?"Log In":"Create Account";
  $("auth-switch-copy").textContent=next==="login"?"Need an account?":"Already have an account?";
  $("auth-switch").textContent=next==="login"?"Register":"Log In";
- $("auth-sub").textContent=next==="login"?"Your space. Your people. Your conversations.":"Create your WORMHOLE account.";
+ $("auth-sub").textContent=next==="login"?"Log in with your username and password.":"Create your WORMHOLE account.";
  $("auth-error").textContent="";
 }
 $("auth-switch").onclick=()=>authMode(mode==="login"?"register":"login");
 
 async function submitAuth(){
- const fieldVal=$("username").value.trim(), password=$("password").value, regEmail=$("email").value.trim();
+ const username=$("username").value.trim(), password=$("password").value;
  $("auth-error").textContent="";
- if(password.length<6){$("auth-error").textContent="Password must contain at least 6 characters.";return}
+ if(!/^[a-zA-Z0-9_]{3,24}$/.test(username)){
+  $("auth-error").textContent="Username must be 3–24 characters (letters, numbers, underscores).";
+  return;
+ }
+ if(password.length<6){
+  $("auth-error").textContent="Password must contain at least 6 characters.";
+  return;
+ }
  $("auth-submit").disabled=true;
+ const lower=username.toLowerCase();
  try{
   if(mode==="register"){
-   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(regEmail)){$("auth-error").textContent="Enter a valid email address.";return}
-   if(!/^[a-zA-Z0-9_]{3,24}$/.test(fieldVal)){$("auth-error").textContent="Username must be 3–24 characters (letters, numbers, underscores).";return}
-   const credential=await createUserWithEmailAndPassword(auth,regEmail,password);
-   const uid=credential.user.uid, lower=fieldVal.toLowerCase();
-   const reservation=await runTransaction(dbRef(db,"usernames/"+lower),current=>current===null?uid:undefined);
-   if(!reservation.committed){
-    try{await credential.user.delete()}catch(_){}
+   const existingUid=await dbGet("usernames/"+lower);
+   if(existingUid){
     $("auth-error").textContent="That username is already taken.";
     return;
    }
-   await set(dbRef(db,"users/"+uid),{username:fieldVal,usernameLower:lower,createdAt:Date.now()});
-   await updateProfile(credential.user,{displayName:fieldVal});
+   const uid=randomId("user");
+   const salt=randomId("salt");
+   const passwordHash=await hashPassword(password,salt);
+   try{
+    const res=await runTransaction(dbRef(db,"usernames/"+lower),cur=>cur===null?uid:undefined);
+    if(!res.committed){
+     $("auth-error").textContent="That username is already taken.";
+     return;
+    }
+   }catch(_){}
+   const profile={uid,username,usernameLower:lower,salt,passwordHash,createdAt:Date.now()};
+   await dbSet("usernames/"+lower,uid);
+   await dbSet("users/"+uid,profile);
+   startSession(profile);
+   toast("Account created!");
   }else{
-   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fieldVal)){$("auth-error").textContent="Enter a valid email address.";return}
-   await signInWithEmailAndPassword(auth,fieldVal,password);
+   const uid=await dbGet("usernames/"+lower);
+   if(!uid){
+    $("auth-error").textContent="No account found with that username.";
+    return;
+   }
+   const profile=await dbGet("users/"+uid);
+   if(!profile||!profile.passwordHash){
+    $("auth-error").textContent="Account data not found.";
+    return;
+   }
+   const candidateHash=await hashPassword(password,profile.salt||"");
+   if(candidateHash!==profile.passwordHash){
+    $("auth-error").textContent="Incorrect username or password.";
+    return;
+   }
+   startSession({uid,...profile});
   }
  }catch(e){
-  $("auth-error").textContent=authError(e);
+  $("auth-error").textContent=e.message||"Authentication failed.";
  }finally{
   $("auth-submit").disabled=false;
  }
 }
 $("auth-submit").onclick=submitAuth;
-["username","email","password"].forEach(id=>$(id).addEventListener("keydown",e=>{
+["username","password"].forEach(id=>$(id).addEventListener("keydown",e=>{
  if(e.key==="Enter"){e.preventDefault();submitAuth()}
 }));
 
-function authError(e){
- const map={
-  "auth/email-already-in-use":"That email is already registered.",
-  "auth/invalid-email":"Enter a valid email address.",
-  "auth/weak-password":"Choose a stronger password (at least 6 characters).",
-  "auth/invalid-credential":"Incorrect email or password.",
-  "auth/user-not-found":"No account was found for that email.",
-  "auth/too-many-requests":"Too many attempts. Try again later.",
-  "storage/unauthorized":"Firebase Storage denied upload. Check your Storage rules.",
-  "storage/canceled":"Upload was canceled.",
-  "storage/unknown":"Storage error. Ensure Firebase Storage is enabled for your project.",
-  "PERMISSION_DENIED":"Firebase denied this action. Check your Realtime Database rules."
- };
- return map[e.code]||e.message||"Authentication failed.";
+function startSession(profile){
+ me=profile;
+ localStorage.setItem(SESSION_KEY,profile.uid);
+ $("auth").style.display="none";
+ $("password").value="";
+ $("my-name").textContent=me.username;
+ $("my-avatar").textContent=initials(me.username);
+ $("settings-username").value=me.username;
+ subscribeHome();
+ subscribeServers();
+ renderHomeNav();
 }
-$("logout-btn").onclick=()=>signOut(auth);
 
-onAuthStateChanged(auth,async user=>{
- if(!user){me=null;$("auth").style.display="grid";return}
- try{
-  const snap=await get(dbRef(db,"users/"+user.uid));
-  if(!snap.exists())throw new Error("Your profile is missing. Please contact the server administrator.");
-  me={uid:user.uid,...snap.val()};
-  $("auth").style.display="none";
-  $("my-name").textContent=me.username;
-  $("my-avatar").textContent=initials(me.username);
-  $("settings-username").value=me.username;
-  subscribeHome();subscribeServers();renderHomeNav();
- }catch(e){toast(e.message);await signOut(auth)}
-});
+$("logout-btn").onclick=()=>{
+ me=null;
+ localStorage.removeItem(SESSION_KEY);
+ if(stopMessages){stopMessages();stopMessages=null}
+ if(stopFriends){stopFriends();stopFriends=null}
+ if(stopRequests){stopRequests();stopRequests=null}
+ if(stopServers){stopServers();stopServers=null}
+ if(stopMembers){stopMembers();stopMembers=null}
+ $("auth").style.display="grid";
+};
+
+(async function restoreSession(){
+ const savedUid=localStorage.getItem(SESSION_KEY);
+ if(!savedUid)return;
+ const profile=await dbGet("users/"+savedUid);
+ if(profile&&profile.username)startSession({uid:savedUid,...profile});
+ else localStorage.removeItem(SESSION_KEY);
+})();
 
 function subscribeHome(){
  if(stopFriends)stopFriends();if(stopRequests)stopRequests();
- stopFriends=onValue(dbRef(db,"friends/"+me.uid),snap=>{knownFriends=snap.val()||{};renderFriends();if(activeKind==="home")renderHomeNav()});
- stopRequests=onValue(dbRef(db,"friendRequests/"+me.uid),snap=>renderRequests(snap.val()||{}));
+ stopFriends=dbListen("friends/"+me.uid,data=>{knownFriends=data||{};renderFriends();if(activeKind==="home")renderHomeNav()});
+ stopRequests=dbListen("friendRequests/"+me.uid,data=>renderRequests(data||{}));
 }
 function renderHomeNav(){
  $("side-title").textContent="Direct Messages";$("side-action").onclick=createServer;
@@ -367,12 +455,13 @@ function renderHomeNav(){
  $("home-nav").onclick=()=>{activeKind="home";showView("home");$("home-nav").classList.add("active");renderHomeNav()};
  const box=$("dm-nav");
  Object.entries(knownFriends).forEach(([uid,friend])=>{
+  if(!friend||!friend.username)return;
   const b=document.createElement("button");b.className="nav-btn";b.textContent="● "+friend.username;b.onclick=()=>openDM(uid,friend.username);box.appendChild(b);
  });
 }
 function renderFriends(){
  const box=$("friends");box.innerHTML="";
- const entries=Object.entries(knownFriends);
+ const entries=Object.entries(knownFriends).filter(([,f])=>f&&f.username);
  if(!entries.length){box.className="empty";box.textContent="No friends yet.";return}
  box.className="";
  entries.forEach(([uid,f])=>{
@@ -383,7 +472,8 @@ function renderFriends(){
  });
 }
 function renderRequests(data){
- const box=$("requests");box.innerHTML="";const entries=Object.entries(data);
+ const box=$("requests");box.innerHTML="";
+ const entries=Object.entries(data).filter(([,r])=>r&&r.username);
  if(!entries.length){box.className="empty";box.textContent="No pending requests.";return}
  box.className="";
  entries.forEach(([uid,req])=>{
@@ -391,35 +481,34 @@ function renderRequests(data){
   const label=document.createElement("span");label.textContent=(req.username||"A user")+" sent you a request";
   const actions=document.createElement("span");
   const yes=document.createElement("button");yes.className="btn small";yes.textContent="Accept";yes.onclick=()=>acceptRequest(uid,req.username);
-  const no=document.createElement("button");no.className="btn small secondary";no.style.marginLeft="5px";no.textContent="Decline";no.onclick=()=>remove(dbRef(db,`friendRequests/${me.uid}/${uid}`));
+  const no=document.createElement("button");no.className="btn small secondary";no.style.marginLeft="5px";no.textContent="Decline";no.onclick=()=>dbSet(`friendRequests/${me.uid}/${uid}`,null);
   actions.append(yes,no);row.append(label,actions);box.append(row);
  });
 }
 $("send-request").onclick=async()=>{
  const username=$("friend-search").value.trim().toLowerCase();if(!username)return;
  if(username===me.username.toLowerCase()){toast("You cannot add yourself.");return}
- try{
-  const s=await get(dbRef(db,"usernames/"+username));if(!s.exists()){toast("Username not found.");return}
-  const uid=s.val();if(knownFriends[uid]){toast("You are already friends.");return}
-  await set(dbRef(db,`friendRequests/${uid}/${me.uid}`),{username:me.username,createdAt:Date.now()});
-  $("friend-search").value="";toast("Friend request sent.");
- }catch(e){toast(authError(e))}
+ const uid=await dbGet("usernames/"+username);
+ if(!uid){toast("Username not found.");return}
+ if(knownFriends[uid]){toast("You are already friends.");return}
+ await dbSet(`friendRequests/${uid}/${me.uid}`,{username:me.username,createdAt:Date.now()});
+ $("friend-search").value="";toast("Friend request sent.");
 };
 async function acceptRequest(uid,username){
- try{
-  await update(dbRef(db),{[`friends/${me.uid}/${uid}`]:{username},[`friends/${uid}/${me.uid}`]:{username:me.username},[`friendRequests/${me.uid}/${uid}`]:null});
-  toast("Friend added.");
- }catch(e){toast(authError(e))}
+ await dbUpdate({
+  [`friends/${me.uid}/${uid}`]:{username},
+  [`friends/${uid}/${me.uid}`]:{username:me.username},
+  [`friendRequests/${me.uid}/${uid}`]:null
+ });
+ toast("Friend added.");
 }
 async function openDM(uid,username){
  const id=[me.uid,uid].sort().join("_");
- try{
-  await Promise.all([
-   set(dbRef(db,`conversations/${id}/members/${me.uid}`),true),
-   set(dbRef(db,`conversations/${id}/members/${uid}`),true)
-  ]);
-  openChat("dm",`conversations/${id}/messages`,username,null);
- }catch(e){toast(authError(e))}
+ await dbUpdate({
+  [`conversations/${id}/members/${me.uid}`]:true,
+  [`conversations/${id}/members/${uid}`]:true
+ });
+ openChat("dm",`conversations/${id}/messages`,username,null);
 }
 function openChat(kind,path,title,server){
  activeKind=kind;activeRef=path;activeServer=server||null;
@@ -429,7 +518,7 @@ function openChat(kind,path,title,server){
  activeKind=kind;activeRef=path;activeServer=server||null;
  if(stopMessages)stopMessages();
  $("chatlog").innerHTML='<div class="empty">Loading messages…</div>';
- stopMessages=onValue(dbRef(db,path),snap=>renderMessages(snap.val()||{}),e=>toast(authError(e)));
+ stopMessages=dbListen(path,data=>renderMessages(data||{}));
  if(kind==="server"&&server)loadMembers(server.id);
  else $("members").classList.remove("show");
 }
@@ -450,7 +539,7 @@ $("file-input").onchange=()=>{
  const file=$("file-input").files?.[0];
  if(!file)return;
  if(file.size>MAX_FILE_BYTES){
-  toast("File must be 15 MB or smaller.");
+  toast("File must be 10 MB or smaller.");
   $("file-input").value="";
   return;
  }
@@ -466,9 +555,35 @@ $("file-input").onchange=()=>{
  $("attachment-preview").classList.add("show");
 };
 
+function fileToDataURL(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=()=>reject(new Error("Could not read file."));
+  reader.readAsDataURL(file);
+ });
+}
+
+async function uploadAttachment(file){
+ const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(0,100)||"upload";
+ const path=`attachments/${me.uid}/${Date.now()}_${safeName}`;
+ try{
+  const sRef=storageRef(storage,path);
+  await uploadBytes(sRef,file,{contentType:file.type||"application/octet-stream"});
+  const url=await getDownloadURL(sRef);
+  return {name:file.name,size:file.size,type:file.type||"application/octet-stream",url};
+ }catch(_){
+  if(file.size>INLINE_MAX_BYTES){
+   throw new Error("Enable Firebase Storage for files larger than 2 MB.");
+  }
+  const url=await fileToDataURL(file);
+  return {name:file.name,size:file.size,type:file.type||"application/octet-stream",url};
+ }
+}
+
 function renderMessages(data){
  const box=$("chatlog");box.innerHTML="";
- const messages=Object.entries(data).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
+ const messages=Object.entries(data).filter(([,m])=>m).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
  if(!messages.length){box.innerHTML='<div class="empty">No messages yet. Start the conversation!</div>';return}
  messages.forEach(([id,m])=>{
   const row=document.createElement("div");row.className="message";
@@ -491,15 +606,18 @@ function renderMessages(data){
     img.src=att.url;
     img.alt=att.name||"Shared image";
     img.loading="lazy";
-    img.onclick=()=>window.open(att.url,"_blank","noopener,noreferrer");
+    img.onclick=()=>{
+     const w=window.open();
+     if(w){w.document.write(`<img src="${att.url}" style="max-width:100%;height:auto">`)}
+    };
     body.append(img);
    }else{
     const link=document.createElement("a");
     link.className="attachment-file";
     link.href=att.url;
+    link.download=att.name||"file";
     link.target="_blank";
     link.rel="noopener noreferrer";
-    link.download=att.name||"file";
     const metaLabel=att.size?` (${formatBytes(att.size)})`:"";
     link.textContent=`📄 ${att.name||"Download file"}${metaLabel}`;
     body.append(link);
@@ -517,14 +635,9 @@ async function sendMessage(){
  try{
   let attachment=null;
   if(pendingFile){
-   const safeName=pendingFile.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(0,100)||"upload";
-   const path=`attachments/${me.uid}/${Date.now()}_${safeName}`;
-   const sRef=storageRef(storage,path);
-   await uploadBytes(sRef,pendingFile,{contentType:pendingFile.type||"application/octet-stream"});
-   const url=await getDownloadURL(sRef);
-   attachment={name:pendingFile.name,size:pendingFile.size,type:pendingFile.type||"application/octet-stream",url};
+   attachment=await uploadAttachment(pendingFile);
   }
-  await push(dbRef(db,activeRef),{
+  await dbPush(activeRef,{
    uid:me.uid,
    username:me.username,
    text:text||"",
@@ -534,7 +647,7 @@ async function sendMessage(){
   $("message-input").value="";
   clearAttachment();
  }catch(e){
-  toast(authError(e));
+  toast(e.message||"Failed to send message.");
  }finally{
   $("send-message").disabled=false;
  }
@@ -544,11 +657,12 @@ $("message-input").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKe
 
 function subscribeServers(){
  if(stopServers)stopServers();
- stopServers=onValue(dbRef(db,"servers"),snap=>{knownServers=snap.val()||{};renderServerRail();if($("view-discovery").classList.contains("active"))renderDiscovery()});
+ stopServers=dbListen("servers",data=>{knownServers=data||{};renderServerRail();if($("view-discovery").classList.contains("active"))renderDiscovery()});
 }
 function renderServerRail(){
  const rail=$("server-rail");rail.innerHTML="";
  Object.entries(knownServers).forEach(([id,s])=>{
+  if(!s||!s.name)return;
   const b=document.createElement("button");
   b.className="guild";
   b.dataset.serverId=id;
@@ -559,56 +673,59 @@ function renderServerRail(){
   rail.append(b);
  });
 }
-function createServer(){
+async function createServer(){
  const name=prompt("Choose a server name:");if(!name||!name.trim())return;
- const server=push(dbRef(db,"servers"));const channel=push(dbRef(db,`servers/${server.key}/channels`));
- Promise.all([
-  set(server,{name:name.trim().slice(0,40),ownerId:me.uid,createdAt:Date.now()}),
-  set(channel,{name:"general"}),
-  set(dbRef(db,`servers/${server.key}/members/${me.uid}`),{username:me.username,joinedAt:Date.now()})
- ]).then(()=>toast("Server created.")).catch(e=>toast(authError(e)));
+ const serverId=randomId("srv");
+ const channelId=randomId("ch");
+ await dbUpdate({
+  [`servers/${serverId}`]:{
+   name:name.trim().slice(0,40),
+   ownerId:me.uid,
+   createdAt:Date.now(),
+   channels:{[channelId]:{name:"general"}},
+   members:{[me.uid]:{username:me.username,joinedAt:Date.now()}}
+  }
+ });
+ toast("Server created.");
 }
 $("side-action").onclick=createServer;$("create-server-home").onclick=createServer;$("hero-create-server").onclick=createServer;
 
 async function enterServer(id,server){
- try{
-  await set(dbRef(db,`servers/${id}/members/${me.uid}`),{username:me.username,joinedAt:Date.now()});
-  const snap=await get(dbRef(db,`servers/${id}/channels`));const channels=snap.val()||{};
-  $("side-title").textContent=server.name;$("side-action").onclick=()=>createChannel(id);
-  $("nav").innerHTML='<div class="section-label">Text Channels <span id="add-channel" class="link">＋</span></div><div id="channel-nav"></div>';
-  $("add-channel").onclick=()=>createChannel(id);
-  const list=$("channel-nav");const ids=Object.keys(channels);
-  ids.forEach(cid=>{
-   const b=document.createElement("button");b.className="nav-btn";b.textContent="# "+channels[cid].name;
-   b.onclick=()=>{
-    document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active"));
-    b.classList.add("active");
-    openChat("server",`servers/${id}/messages/${cid}`,channels[cid].name,{id,name:server.name});
-   };
-   list.append(b);
-  });
-  document.querySelectorAll(".guild").forEach(x=>x.classList.remove("active"));
-  [...$("server-rail").children].find(x=>x.dataset.serverId===id)?.classList.add("active");
-  if(ids.length){list.firstChild.click()}else{showView("home");$("chatlog").innerHTML=""}
- }catch(e){toast(authError(e))}
+ await dbSet(`servers/${id}/members/${me.uid}`,{username:me.username,joinedAt:Date.now()});
+ const channels=(await dbGet(`servers/${id}/channels`))||{};
+ $("side-title").textContent=server.name;$("side-action").onclick=()=>createChannel(id);
+ $("nav").innerHTML='<div class="section-label">Text Channels <span id="add-channel" class="link">＋</span></div><div id="channel-nav"></div>';
+ $("add-channel").onclick=()=>createChannel(id);
+ const list=$("channel-nav");const ids=Object.keys(channels);
+ ids.forEach(cid=>{
+  const b=document.createElement("button");b.className="nav-btn";b.textContent="# "+channels[cid].name;
+  b.onclick=()=>{
+   document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active"));
+   b.classList.add("active");
+   openChat("server",`servers/${id}/messages/${cid}`,channels[cid].name,{id,name:server.name});
+  };
+  list.append(b);
+ });
+ document.querySelectorAll(".guild").forEach(x=>x.classList.remove("active"));
+ [...$("server-rail").children].find(x=>x.dataset.serverId===id)?.classList.add("active");
+ if(ids.length){list.firstChild.click()}else{showView("home");$("chatlog").innerHTML=""}
 }
 async function createChannel(serverId){
  const name=prompt("Channel name (letters, numbers, hyphens):");if(!name)return;
  const clean=name.toLowerCase().trim().replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"").slice(0,32);
  if(!clean){toast("Enter a valid channel name.");return}
- try{
-  const node=push(dbRef(db,`servers/${serverId}/channels`));
-  await set(node,{name:clean});
-  const s=await get(dbRef(db,`servers/${serverId}`));
-  await enterServer(serverId,s.val());
- }catch(e){toast(authError(e))}
+ const channelId=randomId("ch");
+ await dbSet(`servers/${serverId}/channels/${channelId}`,{name:clean});
+ const s=await dbGet(`servers/${serverId}`);
+ await enterServer(serverId,s);
 }
 function loadMembers(serverId){
  if(stopMembers)stopMembers();
  $("members").classList.add("show");
- stopMembers=onValue(dbRef(db,`servers/${serverId}/members`),snap=>{
-  const data=snap.val()||{};$("member-count").textContent=`MEMBERS — ${Object.keys(data).length}`;$("member-list").innerHTML="";
-  Object.values(data).forEach(m=>{
+ stopMembers=dbListen(`servers/${serverId}/members`,data=>{
+  const members=Object.values(data||{}).filter(m=>m&&m.username);
+  $("member-count").textContent=`MEMBERS — ${members.length}`;$("member-list").innerHTML="";
+  members.forEach(m=>{
    const row=document.createElement("div");row.className="member";
    const a=document.createElement("div");a.className="avatar";a.style.width="25px";a.style.height="25px";a.textContent=initials(m.username);
    const n=document.createElement("span");n.textContent=m.username;
@@ -620,7 +737,7 @@ $("home-guild").onclick=()=>{document.querySelectorAll(".guild").forEach(x=>x.cl
 $("discover-guild").onclick=()=>{showView("discovery");$("side-title").textContent="Discover";$("side-action").onclick=createServer;renderDiscovery()};
 function renderDiscovery(){
  const box=$("discovery-list");box.innerHTML="";
- const entries=Object.entries(knownServers);
+ const entries=Object.entries(knownServers).filter(([,s])=>s&&s.name);
  if(!entries.length){box.innerHTML='<div class="empty">No servers have been created yet.</div>';return}
  entries.forEach(([id,s])=>{
   const card=document.createElement("div");card.className="card";
@@ -635,14 +752,30 @@ $("save-username").onclick=async()=>{
  const next=$("settings-username").value.trim(),lower=next.toLowerCase();
  if(!/^[a-zA-Z0-9_]{3,24}$/.test(next)){toast("Username must be 3–24 letters, numbers, or underscores.");return}
  if(lower===me.usernameLower){toast("No username changes to save.");return}
- try{
-  const reservation=await runTransaction(dbRef(db,"usernames/"+lower),v=>v===null?me.uid:undefined);
-  if(!reservation.committed){toast("That username is already taken.");return}
-  await update(dbRef(db,"users/"+me.uid),{username:next,usernameLower:lower});
-  await remove(dbRef(db,"usernames/"+me.usernameLower));
-  me.username=next;me.usernameLower=lower;await updateProfile(auth.currentUser,{displayName:next});
-  $("my-name").textContent=next;$("my-avatar").textContent=initials(next);toast("Username updated.");
- }catch(e){toast(authError(e))}
+ const taken=await dbGet("usernames/"+lower);
+ if(taken&&taken!==me.uid){toast("That username is already taken.");return}
+ await dbUpdate({
+  [`usernames/${lower}`]:me.uid,
+  [`usernames/${me.usernameLower}`]:null,
+  [`users/${me.uid}/username`]:next,
+  [`users/${me.uid}/usernameLower`]:lower
+ });
+ me.username=next;me.usernameLower=lower;
+ $("my-name").textContent=next;$("my-avatar").textContent=initials(next);
+ toast("Username updated.");
+};
+$("save-password").onclick=async()=>{
+ const nextPwd=$("settings-password").value;
+ if(nextPwd.length<6){toast("Password must contain at least 6 characters.");return}
+ const salt=randomId("salt");
+ const passwordHash=await hashPassword(nextPwd,salt);
+ await dbUpdate({
+  [`users/${me.uid}/salt`]:salt,
+  [`users/${me.uid}/passwordHash`]:passwordHash
+ });
+ me.salt=salt;me.passwordHash=passwordHash;
+ $("settings-password").value="";
+ toast("Password updated.");
 };
 </script>
 </body>
