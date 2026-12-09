@@ -5,167 +5,197 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WORMHOLE</title>
 <style>
-:root{--guild:#1e1f22;--side:#2b2d31;--main:#313338;--panel:#232428;--hover:#3b3d44;--selected:#404249;--blue:#5865f2;--blue2:#4752c4;--text:#dbdee1;--muted:#949ba4;--green:#23a55a;--red:#f23f43;--input:#383a40}
+:root{
+ --guild:#10121b;--side:#171a27;--main:#1d2030;--panel:#141724;
+ --hover:#2b3044;--selected:#303750;--blue:#7185ff;--blue2:#5c6ee8;
+ --text:#e9ebf7;--muted:#9ba4bd;--green:#42d69a;--red:#e65367;--input:#272c40;
+ --line:rgba(174,187,255,.12);--glow:rgba(105,127,255,.22)
+}
 *{box-sizing:border-box;font-family:"gg sans","Noto Sans","Segoe UI",Arial,sans-serif}
-body{margin:0;background:var(--main);color:var(--text);height:100vh;display:flex;overflow:hidden}
-button,input{font:inherit}button{cursor:pointer}
-#auth{position:fixed;inset:0;background:var(--guild);z-index:10;display:grid;place-items:center;padding:20px}
-.auth-card{width:min(440px,100%);background:var(--main);padding:32px;border-radius:8px;box-shadow:0 12px 40px #0006}
-h1,h2,h3,p{margin-top:0}h1{color:white;text-align:center;letter-spacing:3px;margin-bottom:6px} .sub{text-align:center;color:var(--muted);margin-bottom:24px}
-.field-label{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;margin:14px 0 7px}
-input{width:100%;background:var(--guild);border:1px solid #18191c;color:var(--text);padding:11px;border-radius:4px;outline:none}
-input:focus{border-color:var(--blue)}
-.btn{border:0;background:var(--blue);color:white;border-radius:4px;padding:10px 16px;font-weight:600}
-.btn:hover{background:var(--blue2)}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.secondary{background:#4e5058}.btn.danger{background:var(--red)}.btn.danger:hover{filter:brightness(1.08)}.btn.small{padding:6px 10px;font-size:12px}
-.link{color:#00a8fc;cursor:pointer}.error{color:#ff777b;min-height:20px;font-size:13px;margin:8px 0}
-#guilds{width:72px;flex:none;background:var(--guild);display:flex;align-items:center;flex-direction:column;gap:9px;padding:12px 0;overflow:auto}
-.guild{width:48px;height:48px;border-radius:50%;border:0;background:var(--main);color:var(--text);font-weight:700;transition:.15s;position:relative}
-.guild:hover,.guild.active{border-radius:16px;background:var(--blue);color:white}.guild.add{color:var(--green);font-size:25px}
-.guild-sep{width:32px;height:2px;background:#35363c;margin:3px}
-#sidebar{width:245px;flex:none;background:var(--side);display:flex;flex-direction:column;min-width:190px}
-.side-head{height:49px;border-bottom:1px solid #202126;display:flex;align-items:center;justify-content:space-between;padding:0 15px;color:white;font-weight:700;gap:8px}
-.side-head-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+body{margin:0;background:var(--main);background-image:radial-gradient(ellipse at 70% -15%,rgba(94,111,255,.13),transparent 42%),radial-gradient(ellipse at 15% 100%,rgba(123,71,220,.08),transparent 35%);color:var(--text);height:100vh;display:flex;overflow:hidden}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+
+#auth{position:fixed;inset:0;background:linear-gradient(115deg,rgba(10,12,22,.94),rgba(17,19,34,.78)),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85") center/cover;z-index:10;display:grid;place-items:center;padding:20px}
+.auth-card{width:min(460px,100%);padding:40px;background:rgba(24,27,43,.9);border:1px solid rgba(178,190,255,.18);border-radius:18px;box-shadow:0 28px 90px #050713a8,0 0 70px rgba(91,112,255,.12);backdrop-filter:blur(18px)}
+h1,h2,h3,p{margin-top:0}
+h1{color:white;text-align:center;font-size:32px;letter-spacing:7px;margin-bottom:6px;text-shadow:0 0 28px rgba(126,145,255,.6)}
+.sub{text-align:center;color:var(--muted);margin-bottom:24px;font-size:14px;line-height:1.6}
+.field-label{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.9px;margin:14px 0 7px}
+input,select,textarea{width:100%;background:#111522;border:1px solid rgba(174,187,255,.13);color:var(--text);padding:11px 13px;border-radius:9px;outline:none;transition:border-color .18s,box-shadow .18s}
+textarea{resize:vertical;min-height:76px;line-height:1.45}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(113,133,255,.13)}
+.btn{border:0;background:linear-gradient(135deg,#8192ff,#5b6fe9);color:white;border-radius:9px;padding:10px 16px;font-weight:600;box-shadow:0 7px 20px rgba(82,101,225,.19);transition:transform .16s,box-shadow .16s,filter .16s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{background:linear-gradient(135deg,#91a0ff,#687bf5);transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn.secondary{background:#343a50;box-shadow:none}
+.btn.secondary:hover{background:#3e4560}
+.btn.danger{background:var(--red);box-shadow:none}
+.btn.danger:hover{filter:brightness(1.08)}
+.btn.success{background:#23a55a;box-shadow:none}
+.btn.success:hover{filter:brightness(1.08)}
+.btn.small{padding:6px 10px;font-size:12px;border-radius:7px}
+.link{color:#7da6ff;cursor:pointer}
+.link:hover{text-decoration:underline}
+.error{color:#ff777b;min-height:20px;font-size:13px;margin:8px 0}
+
+#guilds{width:72px;flex:none;background:rgba(12,14,23,.96);border-right:1px solid var(--line);display:flex;align-items:center;flex-direction:column;gap:9px;padding:14px 0;overflow:auto}
+.guild{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.04);background:#24283b;color:var(--text);font-weight:700;transition:.15s;position:relative;flex:none}
+.guild:hover,.guild.active{border-radius:16px;background:linear-gradient(145deg,#8292ff,#596ce8);color:white;box-shadow:0 7px 22px rgba(88,105,235,.35)}
+.guild.add{background:#1c2d31;color:#50d5a0;font-size:24px}
+.guild-sep{width:32px;height:2px;background:#35363c;margin:3px;flex:none}
+
+#sidebar{width:250px;flex:none;background:rgba(23,26,39,.97);border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:190px}
+.side-head{height:58px;border-bottom:1px solid var(--line);background:rgba(20,23,36,.48);display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:white;font-weight:700;gap:6px}
+.side-head-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-size:14px}
 .side-head-actions{display:flex;align-items:center;gap:2px}
-#nav{padding:10px 8px;overflow:auto;flex:1}
-.section-label{color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;margin:16px 7px 6px;display:flex;justify-content:space-between;align-items:center}
-.nav-btn{width:100%;border:0;background:transparent;color:var(--muted);text-align:left;padding:8px;border-radius:4px;margin:1px 0;display:flex;align-items:center;gap:8px}
-.nav-btn:hover{background:#ffffff0c;color:var(--text)}.nav-btn.active{background:var(--selected);color:white}
-.userbar{height:58px;background:var(--panel);display:flex;align-items:center;padding:8px;gap:9px}
-.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:white;font-weight:700;flex:none}
-.user-info{overflow:hidden;flex:1}.user-name{font-size:13px;color:white;font-weight:700;overflow:hidden;text-overflow:ellipsis}.user-status{font-size:11px;color:var(--muted)}
-.icon-btn{border:0;background:transparent;color:var(--muted);padding:6px;border-radius:4px}.icon-btn:hover{background:var(--hover);color:white}
+#nav{padding:12px 10px;overflow:auto;flex:1}
+.section-label{color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin:18px 7px 6px;display:flex;justify-content:space-between;align-items:center}
+.section-label:first-child{margin-top:4px}
+.nav-btn{width:100%;border:0;background:transparent;color:var(--muted);text-align:left;padding:9px 10px;border-radius:8px;margin:1px 0;display:flex;align-items:center;gap:8px;transition:background .15s,color .15s}
+.nav-btn:hover{background:#ffffff0c;color:var(--text)}
+.nav-btn.active{background:linear-gradient(90deg,rgba(113,133,255,.22),rgba(113,133,255,.07));color:white}
+
+.userbar{height:68px;background:#111522;border-top:1px solid var(--line);display:flex;align-items:center;padding:10px;gap:9px}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#9a8cff,#526df0);color:white;font-weight:700;flex:none;box-shadow:0 4px 14px rgba(91,111,239,.2);overflow:hidden;font-size:13px}
+.user-info{overflow:hidden;flex:1}
+.user-name{font-size:13px;color:white;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.user-status{font-size:11px;color:var(--green)}
+.icon-btn{border:0;background:transparent;color:var(--muted);padding:6px 8px;border-radius:7px;transition:background .15s,color .15s}
+.icon-btn:hover{background:var(--hover);color:white}
+
 #main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
-.view{height:100%;display:none;flex-direction:column;min-width:0}.view.active{display:flex}
-.topbar{height:49px;flex:none;border-bottom:1px solid #202126;display:flex;align-items:center;padding:0 18px;gap:9px;color:white;font-weight:700}
-#chatlog{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:15px}
-.message{display:flex;gap:12px;position:relative;padding:4px 6px;border-radius:8px}.message:hover{background:rgba(255,255,255,.03)}
-.message .avatar{width:40px;height:40px}.message-body{min-width:0;flex:1;overflow-wrap:anywhere}.message-meta{display:flex;align-items:baseline;gap:9px;margin-bottom:4px}.message-meta strong{color:#fff;font-size:14px}.time{color:var(--muted);font-size:11px}.message-text{line-height:1.45;white-space:pre-wrap}
-.msg-del-btn{opacity:0;border:0;background:rgba(230,83,103,.16);color:#ff8a99;border-radius:5px;padding:3px 7px;font-size:11px;margin-left:auto;transition:opacity .15s,background .15s}
-.message:hover .msg-del-btn,.msg-del-btn:focus{opacity:1}
-.msg-del-btn:hover{background:rgba(230,83,103,.32);color:#fff}
-.composer{padding:0 20px 22px}
-.compose-box{background:var(--input);border-radius:8px;padding:11px 14px;display:flex;align-items:center;gap:10px}.compose-box input:not([type="file"]){background:transparent;border:0;padding:0;flex:1}
-.attachment-preview{display:none;align-items:center;gap:10px;background:rgba(16,19,32,.75);border:1px solid rgba(174,187,255,.14);border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:12px}
+.view{height:100%;display:none;flex-direction:column;min-width:0}
+.view.active{display:flex}
+.topbar{height:58px;flex:none;border-bottom:1px solid var(--line);background:rgba(20,23,36,.48);display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:12px;color:white;font-weight:700}
+.topbar-left{display:flex;align-items:center;gap:8px;min-width:0}
+.topbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+#active-call-banner{display:none;align-items:center;justify-content:space-between;gap:10px;padding:9px 20px;background:rgba(66,214,154,.12);border-bottom:1px solid rgba(66,214,154,.28);color:#b7f5dc;font-size:13px}
+#active-call-banner.show{display:flex}
+
+/* Video Call Stage */
+#video-stage{display:none;flex-direction:column;gap:12px;padding:14px 24px;background:rgba(12,15,26,.92);border-bottom:1px solid var(--line);flex:none}
+#video-stage.open{display:flex}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;max-height:310px;overflow:auto}
+.video-tile{position:relative;background:#0b0e18;border:1px solid rgba(174,187,255,.16);border-radius:12px;overflow:hidden;aspect-ratio:16/10;display:grid;place-items:center}
+.video-tile video{width:100%;height:100%;object-fit:cover;display:block}
+.video-label{position:absolute;left:8px;bottom:8px;background:rgba(10,13,24,.78);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.call-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+
+#chatlog{flex:1;overflow:auto;padding:22px 26px;display:flex;flex-direction:column;gap:14px}
+.message{display:flex;gap:12px;position:relative;padding:6px 8px;border-radius:10px}
+.message:hover{background:rgba(255,255,255,.03)}
+.message .avatar{width:40px;height:40px}
+.message-body{min-width:0;flex:1;overflow-wrap:anywhere}
+.message-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.message-meta strong{color:#fff;font-size:14px}
+.role-tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(113,133,255,.18);border:1px solid rgba(113,133,255,.35);color:#dce2ff;letter-spacing:.3px}
+.time{color:var(--muted);font-size:11px}
+.message-text{line-height:1.55;white-space:pre-wrap;color:#dce1f2}
+.msg-actions{opacity:0;display:inline-flex;align-items:center;gap:4px;margin-left:auto;transition:opacity .15s}
+.message:hover .msg-actions,.msg-actions:focus-within{opacity:1}
+.msg-mini-btn{border:0;background:rgba(255,255,255,.07);color:#cfd6ec;border-radius:6px;padding:3px 7px;font-size:11px}
+.msg-mini-btn:hover{background:rgba(113,133,255,.28);color:#fff}
+.msg-del-btn{border:0;background:rgba(230,83,103,.16);color:#ff8a99;border-radius:6px;padding:3px 8px;font-size:11px}
+.msg-del-btn:hover{background:rgba(230,83,103,.34);color:#fff}
+
+.reactions-bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.reaction-pill{border:1px solid rgba(174,187,255,.22);background:rgba(113,133,255,.12);color:#e9ebf7;border-radius:999px;padding:2px 8px;font-size:12px;display:inline-flex;align-items:center;gap:4px}
+.reaction-pill.mine{border-color:var(--blue);background:rgba(113,133,255,.28)}
+
+.attachment-img,.gif-img{display:block;max-width:min(390px,100%);max-height:300px;border-radius:11px;margin-top:8px;border:1px solid rgba(174,187,255,.15);cursor:pointer}
+.attachment-file{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:10px 14px;border-radius:10px;background:rgba(14,17,29,.75);border:1px solid rgba(174,187,255,.15);color:#e9ebf7;text-decoration:none;font-size:13px}
+.attachment-file:hover{border-color:var(--blue);background:rgba(28,33,54,.9)}
+
+.link-embed{margin-top:8px;max-width:440px;background:rgba(15,18,31,.82);border:1px solid rgba(174,187,255,.15);border-left:4px solid var(--blue);border-radius:9px;padding:11px 13px;display:flex;flex-direction:column;gap:4px}
+.embed-site{font-size:11px;color:#9ba4bd;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.embed-title{font-size:13px;font-weight:700;color:#8fb2ff;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.embed-title:hover{text-decoration:underline}
+.embed-url{font-size:11px;color:#8c96b3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.embed-thumb{margin-top:6px;max-width:100%;max-height:200px;border-radius:8px;object-fit:cover;cursor:pointer}
+
+.composer{padding:0 24px 22px;position:relative}
+.compose-box{background:#171b2b;border:1px solid var(--line);border-radius:13px;padding:10px 14px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 26px #05071324}
+.compose-box input:not([type="file"]){background:transparent;border:0;padding:4px 0;flex:1;box-shadow:none}
+.attachment-preview{display:none;align-items:center;gap:10px;background:rgba(16,19,32,.85);border:1px solid rgba(174,187,255,.16);border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:12px}
 .attachment-preview.show{display:flex}
 .attachment-preview img{width:44px;height:44px;object-fit:cover;border-radius:6px}
 .attachment-preview-info{flex:1;min-width:0}
 .attachment-preview-name{color:#fff;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.attachment-img{display:block;max-width:min(380px,100%);max-height:300px;border-radius:10px;margin-top:8px;border:1px solid rgba(174,187,255,.15);cursor:pointer}
-.attachment-file{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:10px 14px;border-radius:10px;background:rgba(14,17,29,.7);border:1px solid rgba(174,187,255,.15);color:#e9ebf7;text-decoration:none;font-size:13px}
-.attachment-file:hover{border-color:var(--blue);background:rgba(28,33,54,.85)}
-.content{padding:24px;overflow:auto;flex:1}.content h2{color:white;font-size:22px}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:18px}
-.card{background:var(--side);border-radius:8px;padding:18px;margin-bottom:16px}.card h3{font-size:12px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid #ffffff0d;padding-bottom:9px;margin-bottom:14px}
-.inline-form{display:flex;gap:8px;align-items:center}.inline-form input{flex:1;min-width:0}.rowitem{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--guild);padding:10px 12px;border-radius:5px;margin:7px 0}
-.rowitem .muted{margin-top:3px}.empty{color:var(--muted);font-size:13px;padding:8px 0}
-#members{width:220px;flex:none;background:var(--side);padding:17px 10px;overflow:auto;display:none}
-#members.show{display:block}.member{display:flex;align-items:center;gap:8px;padding:7px;border-radius:4px;color:var(--muted);font-size:13px}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:white;padding:10px 16px;border-radius:6px;display:none;z-index:30;box-shadow:0 4px 20px #0008}
 
-/* Pop-up notification UI */
-#popup-stack{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;flex-direction:column;gap:10px;width:min(350px,calc(100vw - 32px));pointer-events:none}
+.picker-popover{display:none;position:absolute;left:24px;bottom:84px;width:min(380px,calc(100% - 48px));background:#161a2a;border:1px solid rgba(174,187,255,.22);border-radius:14px;padding:14px;box-shadow:0 18px 48px rgba(0,0,0,.55);z-index:25}
+.picker-popover.open{display:block}
+.gif-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0;max-height:220px;overflow:auto}
+.gif-tile{border:1px solid rgba(174,187,255,.12);border-radius:8px;overflow:hidden;background:#0f121e;padding:0;height:96px}
+.gif-tile:hover{border-color:var(--blue)}
+.gif-tile img{width:100%;height:100%;object-fit:cover;display:block}
+
+.emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:8px;max-height:190px;overflow:auto}
+.emoji-btn{border:0;background:transparent;border-radius:7px;padding:6px 0;font-size:20px;line-height:1;transition:background .12s,transform .12s}
+.emoji-btn:hover{background:rgba(113,133,255,.2);transform:scale(1.12)}
+
+.content{padding:26px;overflow:auto;flex:1}
+.content h2{color:white;font-size:24px;letter-spacing:-.5px}
+.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:18px}
+.card{background:linear-gradient(145deg,rgba(37,42,62,.95),rgba(28,32,49,.96));border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px rgba(5,7,18,.12)}
+.card h3{font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:var(--muted);border-bottom:1px solid #ffffff0d;padding-bottom:9px;margin-bottom:14px}
+.inline-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.inline-form input,.inline-form select{flex:1;min-width:140px}
+.rowitem{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(14,17,29,.58);border:1px solid rgba(174,187,255,.08);padding:10px 12px;border-radius:9px;margin:7px 0;flex-wrap:wrap}
+.empty{color:var(--muted);font-size:13px;padding:8px 0}
+
+#members{width:265px;flex:none;background:rgba(23,26,39,.97);border-left:1px solid var(--line);padding:16px 12px;overflow:auto;display:none}
+#members.show{display:block}
+.member{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:8px;background:rgba(14,17,29,.42);border:1px solid rgba(174,187,255,.06);margin-bottom:8px}
+.member-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--text);font-weight:600}
+.member-identity{display:flex;align-items:center;gap:8px;min-width:0}
+.member-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.member-bio{font-size:11px;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
+.member-roles{display:flex;flex-wrap:wrap;gap:4px}
+.role-chip{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.15);cursor:pointer}
+
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(5,7,15,.72);backdrop-filter:blur(6px);z-index:35;place-items:center;padding:18px}
+.modal-backdrop.open{display:grid}
+.modal-box{width:min(520px,100%);max-height:86vh;overflow:auto;background:#191d2e;border:1px solid rgba(174,187,255,.2);border-radius:16px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.check-row{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0;color:#dce1f2}
+.check-row input[type="checkbox"]{width:auto;margin:0}
+
+.profile-preview-row{display:flex;align-items:center;gap:14px;margin:12px 0 6px}
+.profile-preview-row .avatar{width:64px;height:64px;font-size:20px}
+.profile-bio-box{margin-top:6px;font-size:13px;color:#c9d0e8;line-height:1.5;white-space:pre-wrap}
+
+#popup-stack{position:fixed;right:20px;bottom:20px;z-index:45;display:flex;flex-direction:column;gap:10px;width:min(350px,calc(100vw - 32px));pointer-events:none}
 .notif-popup{pointer-events:auto;background:linear-gradient(145deg,rgba(32,37,58,.97),rgba(20,24,40,.98));border:1px solid rgba(174,187,255,.22);border-left:4px solid var(--blue);border-radius:12px;padding:13px 14px;box-shadow:0 16px 40px rgba(0,0,0,.48);backdrop-filter:blur(14px);display:flex;gap:11px;align-items:flex-start;cursor:pointer;animation:popIn .18s ease-out}
 .notif-popup.friend-req{border-left-color:var(--green)}
-.notif-popup:hover{border-color:rgba(145,160,255,.45)}
-.notif-badge{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(113,133,255,.18);color:#c2ccff;font-weight:700;flex:none;font-size:14px}
+.notif-popup.call-req{border-left-color:#ff9f43}
+.notif-badge{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(113,133,255,.18);color:#c2ccff;font-weight:700;flex:none;font-size:13px}
 .notif-popup.friend-req .notif-badge{background:rgba(66,214,154,.16);color:#75e8b9}
+.notif-popup.call-req .notif-badge{background:rgba(255,159,67,.18);color:#ffc482}
 .notif-body{flex:1;min-width:0}
 .notif-title{font-size:13px;font-weight:700;color:#fff;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.notif-sub{font-size:11px;color:#aeb7d4;margin-bottom:4px}
+.notif-sub{font-size:11px;color:#aeb7d4;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .notif-text{font-size:12px;color:#dce1f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .notif-close{border:0;background:transparent;color:var(--muted);padding:2px 6px;border-radius:6px;font-size:15px;line-height:1}
 .notif-close:hover{background:rgba(255,255,255,.08);color:#fff}
 @keyframes popIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 
-@media(max-width:760px){#members{display:none!important}.grid{grid-template-columns:1fr}#sidebar{width:205px}#guilds{width:58px}.guild{width:42px;height:42px}.content{padding:16px}}
-@media(max-width:540px){#sidebar{width:165px;min-width:150px}.side-head{padding:0 9px}#guilds{width:52px}.content{padding:12px}.auth-card{padding:24px}}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#171b2b;border:1px solid var(--line);color:white;padding:10px 16px;border-radius:10px;display:none;z-index:50;box-shadow:0 6px 24px #0009}
 
-/* WORMHOLE visual refresh */
-:root{
- --guild:#10121b;--side:#171a27;--main:#1d2030;--panel:#141724;
- --hover:#2b3044;--selected:#303750;--blue:#7185ff;--blue2:#5c6ee8;
- --text:#e9ebf7;--muted:#9ba4bd;--green:#42d69a;--input:#272c40;
- --line:rgba(174,187,255,.12);--glow:rgba(105,127,255,.22)
-}
-body{background:var(--main);background-image:radial-gradient(ellipse at 70% -15%,rgba(94,111,255,.13),transparent 42%),radial-gradient(ellipse at 15% 100%,rgba(123,71,220,.08),transparent 35%)}
-#auth{
- background:linear-gradient(115deg,rgba(10,12,22,.94),rgba(17,19,34,.78)),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85") center/cover;
-}
-.auth-card{
- width:min(460px,100%);padding:42px;background:rgba(24,27,43,.88);
- border:1px solid rgba(178,190,255,.18);border-radius:18px;
- box-shadow:0 28px 90px #050713a8,0 0 70px rgba(91,112,255,.12);
- backdrop-filter:blur(18px)
-}
-.auth-card h1{font-size:32px;letter-spacing:7px;text-shadow:0 0 28px rgba(126,145,255,.6)}
-.auth-card .sub{font-size:14px;line-height:1.6}
-input{background:#111522;border:1px solid rgba(174,187,255,.13);border-radius:9px;padding:13px 14px;transition:border-color .18s,box-shadow .18s}
-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(113,133,255,.13)}
-.btn{background:linear-gradient(135deg,#8192ff,#5b6fe9);border-radius:9px;padding:11px 17px;box-shadow:0 7px 20px rgba(82,101,225,.19);transition:transform .18s,filter .18s,box-shadow .18s}
-.btn:hover{background:linear-gradient(135deg,#91a0ff,#687bf5);transform:translateY(-1px);box-shadow:0 9px 24px rgba(82,101,225,.28)}
-.btn.secondary{background:#343a50;box-shadow:none}.btn.danger{background:#e65367}
-#guilds{background:rgba(12,14,23,.96);border-right:1px solid var(--line);padding-top:16px}
-.guild{background:#24283b;border:1px solid rgba(255,255,255,.04);box-shadow:0 4px 12px #05071333}
-.guild:hover,.guild.active{border-radius:16px;background:linear-gradient(145deg,#8292ff,#596ce8);box-shadow:0 7px 22px rgba(88,105,235,.35)}
-.guild.add{background:#1c2d31;color:#50d5a0}
-#sidebar{background:rgba(23,26,39,.97);border-right:1px solid var(--line)}
-.side-head,.topbar{height:58px;border-color:var(--line);background:rgba(20,23,36,.48)}
-.side-head{font-size:14px;letter-spacing:.2px}
-#nav{padding:14px 10px}
-.section-label{letter-spacing:1px;font-size:10px;margin-top:19px}
-.nav-btn{padding:10px 11px;border-radius:8px;transition:background .16s,color .16s}
-.nav-btn:hover{background:#ffffff0c}.nav-btn.active{background:linear-gradient(90deg,rgba(113,133,255,.2),rgba(113,133,255,.07));color:#fff}
-.userbar{background:#111522;border-top:1px solid var(--line);height:68px;padding:10px}
-.avatar{background:linear-gradient(145deg,#9a8cff,#526df0);box-shadow:0 4px 14px rgba(91,111,239,.2)}
-#main{background:transparent}
-.topbar{padding:0 22px;font-size:14px}
-.content{padding:28px;scroll-behavior:smooth}
-.content h2{font-size:25px;letter-spacing:-.6px}
-.card{background:linear-gradient(145deg,rgba(37,42,62,.95),rgba(28,32,49,.96));border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 10px 30px rgba(5,7,18,.12)}
-.card h3{letter-spacing:1.1px}
-.rowitem{background:rgba(14,17,29,.55);border:1px solid rgba(174,187,255,.08);border-radius:9px;padding:12px}
-#chatlog{padding:25px 28px;gap:14px}
-.message .avatar{width:42px;height:42px}
-.message-meta strong{font-size:14px}
-.message-text{color:#dce1f2;line-height:1.6}
-.composer{padding:0 26px 24px}
-.compose-box{background:#171b2b;border:1px solid var(--line);border-radius:13px;padding:12px 14px;box-shadow:0 8px 26px #05071324}
-.compose-box input{background:transparent;box-shadow:none;border:0}
-#members{background:rgba(23,26,39,.96);border-left:1px solid var(--line)}
-#toast{background:#171b2b;border:1px solid var(--line);border-radius:10px}
-.welcome-hero{
- min-height:250px;position:relative;overflow:hidden;display:flex;align-items:center;
- margin:0 0 28px;padding:34px 38px;border:1px solid rgba(174,187,255,.18);
- border-radius:18px;background:linear-gradient(90deg,rgba(13,16,31,.97) 0%,rgba(17,20,39,.88) 48%,rgba(17,20,39,.18) 100%),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85") center 48%/cover;
- box-shadow:0 18px 45px rgba(5,7,18,.24)
-}
+.welcome-hero{min-height:220px;position:relative;overflow:hidden;display:flex;align-items:center;margin:0 0 24px;padding:30px 34px;border:1px solid rgba(174,187,255,.18);border-radius:18px;background:linear-gradient(90deg,rgba(13,16,31,.97) 0%,rgba(17,20,39,.88) 50%,rgba(17,20,39,.2) 100%),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85") center 48%/cover}
 .hero-copy{position:relative;z-index:1;max-width:500px}
-.eyebrow{display:block;color:#aebaff;font-size:10px;font-weight:800;letter-spacing:2px;margin-bottom:12px}
-.welcome-hero h2{font-size:clamp(28px,3vw,40px);line-height:1.08;letter-spacing:-1.4px;margin:0 0 12px;color:#fff}
+.eyebrow{display:block;color:#aebaff;font-size:10px;font-weight:800;letter-spacing:2px;margin-bottom:10px}
+.welcome-hero h2{font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-1.2px;margin:0 0 10px;color:#fff}
 .welcome-hero h2 em{font-style:normal;color:#9eafff}
-.welcome-hero p{max-width:410px;color:#c0c7df;font-size:13px;line-height:1.7;margin-bottom:18px}
-.hero-art{position:absolute;right:2%;top:0;width:45%;height:100%;background:radial-gradient(ellipse at 55% 55%,rgba(117,131,255,.22),transparent 60%);pointer-events:none}
-.dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}
-.dashboard-heading h2{margin:0 0 4px}.dashboard-heading p{margin:0}
-.online-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(66,214,154,.2);border-radius:30px;color:#8de6c2;background:rgba(66,214,154,.07);font-size:11px;white-space:nowrap}
+.welcome-hero p{max-width:410px;color:#c0c7df;font-size:13px;line-height:1.65;margin-bottom:16px}
+.dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:16px}
+.online-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(66,214,154,.2);border-radius:30px;color:#8de6c2;background:rgba(66,214,154,.07);font-size:11px;white-space:nowrap}
 .online-pill i{width:7px;height:7px;background:#42d69a;border-radius:50%;box-shadow:0 0 10px #42d69a}
-.community-card{padding:0 0 20px;overflow:hidden}
-.community-card .eyebrow,.community-card h3,.community-card p,.community-card .btn{margin-left:19px;margin-right:19px}
-.community-card h3{font-size:17px;color:#fff;text-transform:none;letter-spacing:-.3px;border:0;padding:0;margin-bottom:8px}
-.community-image{height:126px;margin-bottom:18px;background:linear-gradient(0deg,rgba(22,25,40,.45),transparent),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85") center/cover}
-.mini-promo{display:flex;align-items:center;gap:12px;padding:15px 17px;border:1px solid var(--line);border-radius:13px;background:rgba(28,32,49,.72)}
-.mini-promo-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:rgba(113,133,255,.16);color:#b4c0ff;font-size:19px}
-.mini-promo strong{font-size:12px;color:#eef0ff}.mini-promo p{margin:3px 0 0}
-#view-discovery .content{background-image:linear-gradient(180deg,rgba(113,133,255,.035),transparent 230px)}
-@media(max-width:760px){
- .welcome-hero{padding:26px;min-height:230px;background-position:58% center}
- .hero-art{width:25%}.content{padding:18px}
-}
-@media(max-width:540px){
- .welcome-hero{padding:22px 19px;min-height:260px}
- .welcome-hero p{max-width:280px}
- .auth-card{padding:28px 23px}
- .dashboard-heading{align-items:flex-start;flex-direction:column}
-}
+
+@media(max-width:760px){#members{display:none!important}.grid{grid-template-columns:1fr}#sidebar{width:205px}#guilds{width:58px}.guild{width:42px;height:42px}.content{padding:16px}}
+@media(max-width:540px){#sidebar{width:165px;min-width:150px}.side-head{padding:0 9px}#guilds{width:52px}.content{padding:12px}.auth-card{padding:26px 20px}}
 </style>
 </head>
 <body>
@@ -179,11 +209,13 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(113,133,255,.13)}
   <p class="muted" style="text-align:center;margin:18px 0 0"><span id="auth-switch-copy">Need an account?</span> <span class="link" id="auth-switch">Register</span></p>
  </div>
 </div>
+
 <div id="guilds">
  <button class="guild active" id="home-guild" title="Home">W</button><div class="guild-sep"></div>
  <div id="server-rail" style="display:flex;flex-direction:column;align-items:center;gap:9px"></div>
  <button class="guild add" id="discover-guild" title="Discover servers">+</button>
 </div>
+
 <div id="sidebar">
  <div class="side-head">
   <span class="side-head-title" id="side-title">Direct Messages</span>
@@ -193,44 +225,114 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(113,133,255,.13)}
   </div>
  </div>
  <div id="nav"></div>
- <div class="userbar"><div class="avatar" id="my-avatar">?</div><div class="user-info"><div class="user-name" id="my-name">Loading</div><div class="user-status">Online</div></div><button class="icon-btn" id="settings-btn" title="Settings">⚙</button><button class="icon-btn" id="logout-btn" title="Log out">⇥</button></div>
+ <div class="userbar">
+  <div class="avatar" id="my-avatar">?</div>
+  <div class="user-info"><div class="user-name" id="my-name">Loading</div><div class="user-status">Online</div></div>
+  <button class="icon-btn" id="settings-btn" title="Edit Bio & Settings">⚙</button>
+  <button class="icon-btn" id="logout-btn" title="Log out">⇥</button>
+ </div>
 </div>
+
 <div id="main">
  <section class="view active" id="view-home">
-  <div class="topbar">Friends</div>
+  <div class="topbar">
+   <div class="topbar-left">Friends</div>
+   <div class="topbar-actions">
+    <button class="btn small secondary" id="open-report-home" type="button">🚩 Report Player</button>
+   </div>
+  </div>
   <div class="content">
    <section class="welcome-hero">
     <div class="hero-copy">
      <span class="eyebrow">YOUR COMMUNITY, CONNECTED</span>
      <h2>Make space for<br><em>good conversations.</em></h2>
-     <p>Catch up with friends, find your people, and build a community that feels like yours.</p>
+     <p>Catch up with friends, hop on video calls, customize your bio, share emojis, GIFs, and embeds, and report rule-breakers directly.</p>
      <button class="btn" id="hero-create-server">＋ Create a Server</button>
     </div>
-    <div class="hero-art" role="img" aria-label="Abstract blue and purple digital landscape"></div>
    </section>
-   <div class="dashboard-heading"><div><h2>Friends Dashboard</h2><p class="muted">Your conversations, all in one place.</p></div><span class="online-pill"><i></i> You're online</span></div>
+   <div class="dashboard-heading">
+    <div><h2>Friends Dashboard</h2><p class="muted">Manage friend requests, friends, and direct messages.</p></div>
+    <span class="online-pill"><i></i> Connected</span>
+   </div>
    <div class="grid">
-   <div>
-    <div class="card"><h3>Add Friend</h3><p class="muted">Send a friend request using someone's exact WORMHOLE username.</p><div class="inline-form"><input id="friend-search" placeholder="Enter username"><button class="btn" id="send-request">Send Request</button></div></div>
-    <div class="card"><h3>Pending Requests</h3><div id="requests" class="empty">No pending requests.</div></div>
-    <div class="card"><h3>All Friends</h3><div id="friends" class="empty">No friends yet.</div></div>
-   </div>
-   <div>
-    <div class="card community-card">
-     <div class="community-image" role="img" aria-label="Abstract neon blue and violet lights"></div>
-     <span class="eyebrow">A PLACE TO BELONG</span>
-     <h3>Find your corner of the internet.</h3>
-     <p class="muted">Start a server for your group, your game, or whatever brings people together.</p>
-     <button class="btn" id="create-server-home" style="width:100%">Create a Server</button>
+    <div>
+     <div class="card">
+      <h3>Add Friend</h3>
+      <p class="muted">Send a friend request using someone's exact WORMHOLE username.</p>
+      <div class="inline-form"><input id="friend-search" placeholder="Enter username"><button class="btn" id="send-request">Send Request</button></div>
+     </div>
+     <div class="card"><h3>Pending Requests</h3><div id="requests" class="empty">No pending requests.</div></div>
+     <div class="card"><h3>All Friends</h3><div id="friends" class="empty">No friends yet.</div></div>
     </div>
-    <div class="mini-promo"><div class="mini-promo-icon">✦</div><div><strong>Made for your people</strong><p class="muted">Private chats and shared spaces.</p></div></div>
+    <div>
+     <div class="card">
+      <span class="eyebrow">PROFILE &amp; SAFETY</span>
+      <h3>Edit Bio &amp; Report</h3>
+      <div class="profile-preview-row">
+       <div class="avatar" id="home-profile-avatar">?</div>
+       <div>
+        <strong id="home-profile-name" style="color:#fff;display:block">User</strong>
+        <span class="muted">Active WORMHOLE Profile</span>
+       </div>
+      </div>
+      <div id="home-profile-bio" class="profile-bio-box muted">No bio set yet.</div>
+      <div class="inline-form" style="margin-top:14px">
+       <button class="btn small" id="home-edit-profile" type="button">Edit Bio</button>
+       <button class="btn small danger" id="home-report-btn" type="button">🚩 Report Player</button>
+      </div>
+     </div>
+    </div>
    </div>
-  </div></div>
+  </div>
  </section>
+
  <section class="view" id="view-chat">
-  <div class="topbar"><span style="color:var(--muted)">#</span><span id="chat-title">general</span></div>
+  <div class="topbar">
+   <div class="topbar-left"><span style="color:var(--muted)">#</span><span id="chat-title">general</span></div>
+   <div class="topbar-actions">
+    <button class="btn small success" id="start-video-btn" type="button">📹 Video Call</button>
+    <button class="btn small secondary" id="open-report-chat" type="button">🚩 Report</button>
+    <button class="btn small secondary" id="open-roles-btn" style="display:none">🛡 Roles</button>
+   </div>
+  </div>
+
+  <div id="active-call-banner">
+   <span id="call-banner-text">Active video call in progress</span>
+   <button class="btn small success" id="banner-join-call-btn" type="button">Join Video Call</button>
+  </div>
+
+  <div id="video-stage">
+   <div class="video-grid" id="video-grid"></div>
+   <div class="call-controls">
+    <button class="btn small secondary" id="toggle-mic-btn" type="button">🎤 Mute</button>
+    <button class="btn small secondary" id="toggle-cam-btn" type="button">📷 Camera Off</button>
+    <button class="btn small secondary" id="share-screen-btn" type="button">🖥 Share Screen</button>
+    <button class="btn small danger" id="leave-call-btn" type="button">📞 Hang Up</button>
+   </div>
+  </div>
+
   <div id="chatlog"></div>
   <div class="composer">
+   <div id="emoji-picker" class="picker-popover">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+     <strong style="font-size:13px;color:#fff">Emojis</strong>
+     <button class="icon-btn" id="close-emoji-btn" type="button">✕</button>
+    </div>
+    <div class="emoji-grid" id="emoji-grid"></div>
+   </div>
+
+   <div id="gif-picker" class="picker-popover">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+     <strong style="font-size:13px;color:#fff">Send a GIF</strong>
+     <button class="icon-btn" id="close-gif-btn" type="button">✕</button>
+    </div>
+    <div class="inline-form" style="margin-top:8px">
+     <input id="custom-gif-url" placeholder="Paste any .gif or image URL...">
+     <button class="btn small" id="send-custom-gif" type="button">Send</button>
+    </div>
+    <div class="gif-grid" id="gif-presets"></div>
+   </div>
+
    <div id="attachment-preview" class="attachment-preview">
     <img id="preview-thumb" alt="Attachment preview" hidden>
     <div class="attachment-preview-info">
@@ -239,27 +341,94 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(113,133,255,.13)}
     </div>
     <button class="btn small secondary" id="clear-attachment" type="button">Remove</button>
    </div>
+
    <div class="compose-box">
     <input id="file-input" type="file" hidden>
     <button class="icon-btn" id="attach-btn" type="button" title="Attach file or image">📎</button>
+    <button class="icon-btn" id="emoji-btn" type="button" title="Insert emoji">😀</button>
+    <button class="icon-btn" id="gif-btn" type="button" title="Send GIF">GIF</button>
     <input id="message-input" placeholder="Message..." maxlength="2000">
     <button class="btn" id="send-message">Send</button>
    </div>
   </div>
  </section>
+
  <section class="view" id="view-discovery">
-  <div class="topbar">Discover Servers</div><div class="content"><h2>Find your community</h2><p class="muted">Browse servers created by the WORMHOLE community.</p><div id="discovery-list"></div></div>
+  <div class="topbar"><div class="topbar-left">Discover Servers</div></div>
+  <div class="content"><h2>Find your community</h2><p class="muted">Browse servers created on WORMHOLE.</p><div id="discovery-list"></div></div>
  </section>
+
  <section class="view" id="view-settings">
-  <div class="topbar">User Settings</div><div class="content"><h2>My Account</h2><div class="card" style="max-width:560px">
-   <label class="field-label">Username</label><input id="settings-username" maxlength="24">
-   <button class="btn" id="save-username" style="margin-top:12px">Save Username</button>
-   <label class="field-label" style="margin-top:22px">New Password</label><input id="settings-password" type="password" placeholder="At least 6 characters">
-   <button class="btn secondary" id="save-password" style="margin-top:12px">Update Password</button>
-  </div></div>
+  <div class="topbar"><div class="topbar-left">Edit Bio &amp; Settings</div></div>
+  <div class="content">
+   <h2>Edit Bio</h2>
+   <div class="card" style="max-width:560px">
+    <div class="profile-preview-row">
+     <div class="avatar" id="settings-avatar-preview">?</div>
+     <div>
+      <div style="color:#fff;font-weight:700" id="settings-display-name">User</div>
+      <div class="muted">Customize your bio shown on your profile and server member list</div>
+     </div>
+    </div>
+    <label class="field-label" for="settings-bio">Bio</label>
+    <textarea id="settings-bio" maxlength="240" placeholder="Tell people a bit about yourself..."></textarea>
+    <button class="btn" id="save-profile" style="margin-top:12px">Save Bio</button>
+   </div>
+
+   <h2>Account &amp; Security</h2>
+   <div class="card" style="max-width:560px">
+    <label class="field-label">Username</label><input id="settings-username" maxlength="24">
+    <button class="btn" id="save-username" style="margin-top:12px">Save Username</button>
+    <label class="field-label" style="margin-top:22px">New Password</label><input id="settings-password" type="password" placeholder="At least 6 characters">
+    <button class="btn secondary" id="save-password" style="margin-top:12px">Update Password</button>
+   </div>
+  </div>
  </section>
 </div>
+
 <aside id="members"><div class="section-label" id="member-count">MEMBERS — 0</div><div id="member-list"></div></aside>
+
+<!-- Roles Modal -->
+<div id="modal-backdrop" class="modal-backdrop">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h3 style="margin:0;border:0;padding:0;font-size:15px;color:#fff;text-transform:none">Server Roles</h3>
+   <button class="icon-btn" id="close-modal-btn" type="button">✕</button>
+  </div>
+  <div class="inline-form">
+   <input id="new-role-name" placeholder="Role name (e.g. Moderator, VIP)" maxlength="24">
+   <input id="new-role-color" type="color" value="#7185ff" style="width:52px;padding:4px;height:38px">
+   <button class="btn small" id="create-role-btn" type="button">Add Role</button>
+  </div>
+  <div style="margin-top:10px">
+   <label class="check-row"><input type="checkbox" id="perm-manage-channels"> Manage Channels</label>
+   <label class="check-row"><input type="checkbox" id="perm-delete-messages"> Delete Any Message</label>
+   <label class="check-row"><input type="checkbox" id="perm-manage-roles"> Manage Roles</label>
+  </div>
+  <div id="role-list-box" style="margin-top:14px"></div>
+ </div>
+</div>
+
+<!-- Report Player Modal -->
+<div id="report-backdrop" class="modal-backdrop">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h3 style="margin:0;border:0;padding:0;font-size:15px;color:#fff;text-transform:none">🚩 Report Player</h3>
+   <button class="icon-btn" id="close-report-btn" type="button">✕</button>
+  </div>
+  <p class="muted" style="margin-bottom:10px">Reports are emailed to <strong>xdevastation25@gmail.com</strong>.</p>
+  <label class="field-label" for="report-username">Reporting Username</label>
+  <input id="report-username" maxlength="32" placeholder="Username of player to report">
+  <label class="field-label" for="report-reason">Reason</label>
+  <textarea id="report-reason" maxlength="1000" placeholder="Describe what happened..."></textarea>
+  <div id="report-error" class="error"></div>
+  <div class="inline-form" style="margin-top:12px;justify-content:space-between">
+   <button class="btn small secondary" id="copy-report-btn" type="button">Copy Report</button>
+   <a class="btn small danger" id="mailto-report-link" href="#">Send Report Email</a>
+  </div>
+ </div>
+</div>
+
 <div id="popup-stack" aria-live="polite"></div>
 <div id="toast"></div>
 
@@ -279,13 +448,34 @@ const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 const storage = getStorage(app);
 
+const REPORT_EMAIL = "xdevastation25@gmail.com";
+const RTC_CONFIG = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] };
 const $ = id => document.getElementById(id);
 const SESSION_KEY = "wormhole_session_v1";
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
+const GIF_PRESETS = [
+ { name: "Space Warp", url: "https://media.giphy.com/media/3o7abB06u9bNzA8lu8/giphy.gif" },
+ { name: "Neon Wave", url: "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" },
+ { name: "High Five", url: "https://media.giphy.com/media/111ebonMs90YLu/giphy.gif" },
+ { name: "Party Vibes", url: "https://media.giphy.com/media/g9582DNuQppxC/giphy.gif" }
+];
+const EMOJIS = [
+ "😀","😂","🤣","😍","🥰","😎","🤩","🥳","😭","😡","🤔","🫡","👍","👎","👏","🙌",
+ "🔥","❤️","💔","💯","✨","🎉","🚀","🎮","👾","💀","🤡","👀","🫶","🤝","✅","❌"
+];
 
 let me = null, mode = "login", activeRef = null, activeKind = null, activeServer = null, pendingFile = null, previewUrl = null;
-let stopMessages = null, stopFriends = null, stopRequests = null, stopServers = null, stopMembers = null;
-let knownFriends = {}, knownServers = {}, seenRequestUids = new Set(), seenMsgIds = new Set(), initialFriendSync = true;
+let stopMessages = null, stopFriends = null, stopRequests = null, stopServers = null, stopMembers = null, stopUsers = null;
+let knownFriends = {}, knownServers = {}, knownUsers = {}, seenRequestUids = new Set(), initialFriendSync = true;
+const channelWatchers = new Map();
+const callRoomWatchers = new Map();
+
+// Video Call State
+let activeCallRoom = null, activeCallLabel = "", localStream = null, screenStream = null;
+let micMuted = false, camOff = false, isSharingScreen = false;
+let stopCallParticipants = null, stopCallSignals = null;
+const peerConnections = new Map();
+const seenSignalKeys = new Set();
 
 function toast(msg) {
  $("toast").textContent = msg;
@@ -293,17 +483,14 @@ function toast(msg) {
  clearTimeout(toast._t);
  toast._t = setTimeout(() => { $("toast").style.display = "none"; }, 3200);
 }
-function fbError(err, fallback = "Firebase operation failed.") {
+function fbError(err, fallback = "Wormhole operation failed.") {
  console.error("[WORMHOLE Firebase Error]", err);
  const code = err?.code || "";
  if (code === "PERMISSION_DENIED" || code === "storage/unauthorized") {
-  return "Permission denied by Firebase Rules. Check your Realtime Database and Storage rules.";
+  return "Permission denied by Wormhole Rules. Check your Realtime Database and Storage rules.";
  }
  if (code === "storage/bucket-not-found" || code === "storage/no-default-bucket") {
-  return "Firebase Storage bucket not found. Enable Storage in Firebase Console for iris-d3c32.";
- }
- if (code === "storage/quota-exceeded") {
-  return "Firebase Storage quota exceeded. Check billing/quota in Firebase Console.";
+  return "Wormhole Storage bucket not found. Enable Storage in Wormhole Console for Support.";
  }
  return err?.message || fallback;
 }
@@ -311,7 +498,7 @@ function showPopup({ kind = "msg", badge = "💬", title = "", meta = "", text =
  if (!me) return;
  const stack = $("popup-stack");
  const el = document.createElement("div");
- el.className = "notif-popup" + (kind === "friend" ? " friend-req" : "");
+ el.className = "notif-popup" + (kind === "friend" ? " friend-req" : (kind === "call" ? " call-req" : ""));
 
  const b = document.createElement("div");
  b.className = "notif-badge";
@@ -349,10 +536,25 @@ function showPopup({ kind = "msg", badge = "💬", title = "", meta = "", text =
 
  stack.prepend(el);
  while (stack.children.length > 4) stack.lastElementChild.remove();
- setTimeout(() => { if (el.isConnected) el.remove(); }, 5500);
+ setTimeout(() => { if (el.isConnected) el.remove(); }, 6000);
 }
 
 function initials(name) { return (name || "?").slice(0, 2).toUpperCase(); }
+function renderAvatarEl(el, username) {
+ el.textContent = initials(username);
+}
+function refreshUserUI() {
+ if (!me) return;
+ const bio = knownUsers[me.uid]?.bio ?? me.bio ?? "";
+ $("my-name").textContent = me.username;
+ renderAvatarEl($("my-avatar"), me.username);
+ $("home-profile-name").textContent = me.username;
+ renderAvatarEl($("home-profile-avatar"), me.username);
+ $("home-profile-bio").textContent = bio || "No bio set yet.";
+ $("settings-display-name").textContent = me.username;
+ renderAvatarEl($("settings-avatar-preview"), me.username);
+}
+
 function formatBytes(bytes) {
  if (!bytes && bytes !== 0) return "";
  if (bytes < 1024) return bytes + " B";
@@ -360,7 +562,11 @@ function formatBytes(bytes) {
  return (bytes / (1024 * 1024)).toFixed(1) + " MB";
 }
 function isImageFile(type = "", name = "") {
- return type.startsWith("image/") || /\.(png|jpe?g|gif|webp|avif|bmp|svg)$/i.test(name);
+ return type.startsWith("image/") || /\.(png|jpe?g|gif|webp|avif|bmp|svg)(\?.*)?$/i.test(name);
+}
+function extractUrls(text = "") {
+ const matches = text.match(/https?:\/\/[^\s<>"']+/gi) || [];
+ return [...new Set(matches.slice(0, 2))];
 }
 async function hashPassword(password, salt) {
  const data = new TextEncoder().encode(salt + ":" + password);
@@ -371,6 +577,9 @@ function randomId(prefix = "u") {
  const bytes = new Uint8Array(12);
  crypto.getRandomValues(bytes);
  return prefix + "_" + [...bytes].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function chatPathToCallRoom(path) {
+ return encodeURIComponent(path.replace(/\//g, "__"));
 }
 
 async function dbGet(path) {
@@ -396,25 +605,457 @@ function dbListen(path, cb) {
  );
 }
 
-function updateDeleteServerBtn() {
- const btn = $("delete-server-btn");
- if (!activeServer || activeServer.ownerId !== me?.uid) {
-  btn.style.display = "none";
+function getServerData(serverId) {
+ return knownServers[serverId] || null;
+}
+function getMemberRoleIds(serverId, uid) {
+ const s = getServerData(serverId);
+ const raw = s?.members?.[uid]?.roles;
+ if (!raw) return [];
+ if (Array.isArray(raw)) return raw;
+ return Object.keys(raw).filter(k => raw[k]);
+}
+function hasServerPerm(serverId, uid, perm) {
+ const s = getServerData(serverId);
+ if (!s) return false;
+ if (s.ownerId === uid) return true;
+ const roles = s.roles || {};
+ return getMemberRoleIds(serverId, uid).some(rid => Boolean(roles[rid]?.perms?.[perm]));
+}
+
+function updateServerControls() {
+ const canDeleteSrv = Boolean(activeServer && getServerData(activeServer.id)?.ownerId === me?.uid);
+ $("delete-server-btn").style.display = canDeleteSrv ? "inline-flex" : "none";
+
+ const canManageRoles = Boolean(activeKind === "server" && activeServer && hasServerPerm(activeServer.id, me?.uid, "manageRoles"));
+ $("open-roles-btn").style.display = canManageRoles ? "inline-flex" : "none";
+}
+
+function clearWatchers() {
+ channelWatchers.forEach(w => w.stop && w.stop());
+ channelWatchers.clear();
+ callRoomWatchers.forEach(w => w.stop && w.stop());
+ callRoomWatchers.clear();
+}
+
+function syncMessageWatchers() {
+ if (!me) return;
+ const desired = new Map();
+
+ Object.entries(knownFriends).forEach(([uid, friend]) => {
+  if (!friend || !friend.username) return;
+  const convId = [me.uid, uid].sort().join("_");
+  const path = `conversations/${convId}/messages`;
+  desired.set(path, {
+   kind: "dm",
+   path,
+   title: friend.username,
+   server: null,
+   meta: `Direct Message · ${friend.username}`
+  });
+ });
+
+ Object.entries(knownServers).forEach(([srvId, s]) => {
+  if (!s || !s.name) return;
+  const isMember = s.ownerId === me.uid || Boolean(s.members && s.members[me.uid]);
+  if (!isMember || !s.channels) return;
+  Object.entries(s.channels).forEach(([chId, ch]) => {
+   if (!ch || !ch.name) return;
+   const path = `servers/${srvId}/messages/${chId}`;
+   desired.set(path, {
+    kind: "server",
+    path,
+    title: ch.name,
+    server: { id: srvId, name: s.name, ownerId: s.ownerId },
+    meta: `${s.name} · #${ch.name}`
+   });
+  });
+ });
+
+ for (const [path, w] of channelWatchers.entries()) {
+  if (!desired.has(path)) {
+   w.stop();
+   channelWatchers.delete(path);
+  }
+ }
+ for (const [path, w] of callRoomWatchers.entries()) {
+  if (!desired.has(path)) {
+   w.stop();
+   callRoomWatchers.delete(path);
+  }
+ }
+
+ desired.forEach((cfg, path) => {
+  if (channelWatchers.has(path)) {
+   channelWatchers.get(path).cfg = cfg;
+  } else {
+   const state = { cfg, seenIds: new Set(), initialized: false, stop: null };
+   state.stop = onValue(
+    dbRef(db, path),
+    snap => {
+     const val = snap.val() || {};
+     const ids = Object.keys(val);
+     if (!state.initialized) {
+      ids.forEach(id => state.seenIds.add(id));
+      state.initialized = true;
+      return;
+     }
+     ids.forEach(id => {
+      if (state.seenIds.has(id)) return;
+      state.seenIds.add(id);
+      const m = val[id];
+      if (!m || !m.uid || m.uid === me.uid) return;
+      const currentlyViewing = $("view-chat").classList.contains("active") && activeRef === path && !document.hidden;
+      if (!currentlyViewing) {
+       const preview = m.text || (m.gif ? "Sent a GIF" : (m.attachment ? `Sent a file: ${m.attachment.name || "attachment"}` : "New message"));
+       showPopup({
+        kind: "msg",
+        badge: initials(m.username),
+        title: m.username || "New Message",
+        meta: state.cfg.meta,
+        text: preview,
+        onClick: () => {
+         if (state.cfg.kind === "server" && state.cfg.server) {
+          enterServer(state.cfg.server.id, state.cfg.server, path);
+         } else {
+          openChat("dm", state.cfg.path, state.cfg.title, null);
+         }
+        }
+       });
+      }
+     });
+    },
+    () => {}
+   );
+   channelWatchers.set(path, state);
+  }
+
+  if (!callRoomWatchers.has(path)) {
+   const roomId = chatPathToCallRoom(path);
+   const cState = { cfg, seenCallers: new Set(), initialized: false, stop: null };
+   cState.stop = onValue(
+    dbRef(db, `calls/${roomId}/participants`),
+    snap => {
+     const parts = snap.val() || {};
+     const uids = Object.keys(parts);
+     if (!cState.initialized) {
+      uids.forEach(u => cState.seenCallers.add(u));
+      cState.initialized = true;
+      return;
+     }
+     uids.forEach(u => {
+      if (cState.seenCallers.has(u)) return;
+      cState.seenCallers.add(u);
+      if (u === me.uid || activeCallRoom === roomId) return;
+      const callerName = parts[u]?.username || "Someone";
+      showPopup({
+       kind: "call",
+       badge: "📹",
+       title: "Incoming Video Call",
+       meta: state.cfg.meta,
+       text: `${callerName} started a video call. Click to join!`,
+       onClick: () => {
+        if (state.cfg.kind === "server" && state.cfg.server) {
+         enterServer(state.cfg.server.id, state.cfg.server, path);
+        } else {
+         openChat("dm", state.cfg.path, state.cfg.title, null);
+        }
+        setTimeout(() => startOrJoinVideoCall(), 150);
+       }
+      });
+     });
+    },
+    () => {}
+   );
+   callRoomWatchers.set(path, cState);
+  }
+ });
+}
+
+// WebRTC Video Call Engine
+function renderVideoTile(uid, label, stream, muted = false) {
+ const grid = $("video-grid");
+ let card = document.getElementById("vtile-" + uid);
+ if (!card) {
+  card = document.createElement("div");
+  card.className = "video-tile";
+  card.id = "vtile-" + uid;
+  const vid = document.createElement("video");
+  vid.autoplay = true;
+  vid.playsInline = true;
+  vid.muted = muted;
+  const tag = document.createElement("div");
+  tag.className = "video-label";
+  card.append(vid, tag);
+  grid.append(card);
+ }
+ const vid = card.querySelector("video");
+ if (vid.srcObject !== stream) vid.srcObject = stream;
+ card.querySelector(".video-label").textContent = label;
+}
+function removeVideoTile(uid) {
+ document.getElementById("vtile-" + uid)?.remove();
+}
+function getActiveVideoTrack() {
+ if (isSharingScreen && screenStream) {
+  return screenStream.getVideoTracks()[0] || null;
+ }
+ return localStream?.getVideoTracks()[0] || null;
+}
+
+async function createPeerConnection(peerUid, peerUsername, isInitiator, roomId) {
+ if (peerConnections.has(peerUid)) return peerConnections.get(peerUid);
+ const pc = new RTCPeerConnection(RTC_CONFIG);
+ peerConnections.set(peerUid, pc);
+
+ if (localStream) {
+  localStream.getAudioTracks().forEach(track => pc.addTrack(track, localStream));
+  const vTrack = getActiveVideoTrack();
+  if (vTrack) pc.addTrack(vTrack, localStream);
+ }
+
+ const remoteStream = new MediaStream();
+ pc.ontrack = ev => {
+  ev.streams[0]?.getTracks().forEach(t => remoteStream.addTrack(t));
+  if (ev.track && !remoteStream.getTracks().includes(ev.track)) remoteStream.addTrack(ev.track);
+  renderVideoTile(peerUid, peerUsername || "Peer", remoteStream, false);
+ };
+
+ pc.onicecandidate = async ev => {
+  if (!ev.candidate || !me || !activeCallRoom) return;
+  await dbPush(`calls/${roomId}/signals/${peerUid}`, {
+   from: me.uid,
+   fromName: me.username,
+   type: "candidate",
+   candidate: ev.candidate.toJSON(),
+   createdAt: Date.now()
+  }).catch(() => {});
+ };
+
+ pc.onconnectionstatechange = () => {
+  if (pc.connectionState === "failed" || pc.connectionState === "closed" || pc.connectionState === "disconnected") {
+   removeVideoTile(peerUid);
+  }
+ };
+
+ if (isInitiator) {
+  const offer = await pc.createOffer();
+  await pc.setLocalDescription(offer);
+  await dbPush(`calls/${roomId}/signals/${peerUid}`, {
+   from: me.uid,
+   fromName: me.username,
+   type: "offer",
+   sdp: pc.localDescription.toJSON(),
+   createdAt: Date.now()
+  });
+ }
+ return pc;
+}
+
+async function handleSignalPacket(sig, roomId) {
+ if (!sig || !sig.from || sig.from === me.uid) return;
+ const pc = await createPeerConnection(sig.from, sig.fromName, false, roomId);
+ if (sig.type === "offer" && sig.sdp) {
+  await pc.setRemoteDescription(new RTCSessionDescription(sig.sdp));
+  const answer = await pc.createAnswer();
+  await pc.setLocalDescription(answer);
+  await dbPush(`calls/${roomId}/signals/${sig.from}`, {
+   from: me.uid,
+   fromName: me.username,
+   type: "answer",
+   sdp: pc.localDescription.toJSON(),
+   createdAt: Date.now()
+  });
+ } else if (sig.type === "answer" && sig.sdp) {
+  if (pc.signalingState === "have-local-offer") {
+   await pc.setRemoteDescription(new RTCSessionDescription(sig.sdp));
+  }
+ } else if (sig.type === "candidate" && sig.candidate) {
+  try { await pc.addIceCandidate(new RTCIceCandidate(sig.candidate)); } catch (_) {}
+ }
+}
+
+async function startOrJoinVideoCall() {
+ if (!activeRef || !me) { toast("Open a DM or channel first."); return; }
+ const roomId = chatPathToCallRoom(activeRef);
+ if (activeCallRoom === roomId) {
+  $("video-stage").classList.add("open");
   return;
  }
- btn.style.display = "inline-flex";
+ if (activeCallRoom) await leaveVideoCall();
+
+ if (!navigator.mediaDevices?.getUserMedia) {
+  toast("Camera/microphone access requires HTTPS or localhost.");
+  return;
+ }
+
+ try {
+  localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+ } catch (_) {
+  try {
+   localStream = await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
+   camOff = true;
+   toast("Joined with microphone only (no camera found).");
+  } catch (err) {
+   toast("Could not access camera/microphone: " + (err?.message || "Permission denied"));
+   return;
+  }
+ }
+
+ activeCallRoom = roomId;
+ activeCallLabel = $("chat-title").textContent || "Call";
+ micMuted = false;
+ camOff = !localStream.getVideoTracks().length;
+ isSharingScreen = false;
+ $("toggle-mic-btn").textContent = "🎤 Mute";
+ $("toggle-cam-btn").textContent = camOff ? "📷 Camera Off" : "📷 Camera On";
+ $("share-screen-btn").textContent = "🖥 Share Screen";
+ $("video-grid").innerHTML = "";
+ $("video-stage").classList.add("open");
+ $("active-call-banner").classList.remove("show");
+
+ renderVideoTile(me.uid, `${me.username} (You)`, localStream, true);
+
+ await dbSet(`calls/${roomId}/participants/${me.uid}`, {
+  username: me.username,
+  joinedAt: Date.now()
+ });
+
+ if (stopCallParticipants) stopCallParticipants();
+ stopCallParticipants = dbListen(`calls/${roomId}/participants`, async parts => {
+  const activeUids = new Set(Object.keys(parts || {}));
+  for (const [peerUid, pc] of peerConnections.entries()) {
+   if (!activeUids.has(peerUid)) {
+    pc.close();
+    peerConnections.delete(peerUid);
+    removeVideoTile(peerUid);
+   }
+  }
+  for (const [peerUid, pData] of Object.entries(parts || {})) {
+   if (peerUid === me.uid) continue;
+   const shouldInitiate = me.uid < peerUid;
+   if (shouldInitiate && !peerConnections.has(peerUid)) {
+    await createPeerConnection(peerUid, pData?.username || "Peer", true, roomId);
+   }
+  }
+ });
+
+ seenSignalKeys.clear();
+ if (stopCallSignals) stopCallSignals();
+ stopCallSignals = dbListen(`calls/${roomId}/signals/${me.uid}`, async sigs => {
+  for (const [key, sig] of Object.entries(sigs || {})) {
+   if (seenSignalKeys.has(key)) continue;
+   seenSignalKeys.add(key);
+   await handleSignalPacket(sig, roomId);
+  }
+ });
+}
+
+async function leaveVideoCall() {
+ const roomId = activeCallRoom;
+ activeCallRoom = null;
+ activeCallLabel = "";
+ isSharingScreen = false;
+ $("video-stage").classList.remove("open");
+ $("video-grid").innerHTML = "";
+ if (stopCallParticipants) { stopCallParticipants(); stopCallParticipants = null; }
+ if (stopCallSignals) { stopCallSignals(); stopCallSignals = null; }
+ peerConnections.forEach(pc => pc.close());
+ peerConnections.clear();
+ if (screenStream) {
+  screenStream.getTracks().forEach(t => t.stop());
+  screenStream = null;
+ }
+ if (localStream) {
+  localStream.getTracks().forEach(t => t.stop());
+  localStream = null;
+ }
+ if (roomId && me) {
+  await remove(dbRef(db, `calls/${roomId}/participants/${me.uid}`)).catch(() => {});
+  await remove(dbRef(db, `calls/${roomId}/signals/${me.uid}`)).catch(() => {});
+ }
+}
+
+$("start-video-btn").onclick = startOrJoinVideoCall;
+$("banner-join-call-btn").onclick = startOrJoinVideoCall;
+$("leave-call-btn").onclick = leaveVideoCall;
+$("toggle-mic-btn").onclick = () => {
+ if (!localStream) return;
+ micMuted = !micMuted;
+ localStream.getAudioTracks().forEach(t => { t.enabled = !micMuted; });
+ $("toggle-mic-btn").textContent = micMuted ? "🔇 Unmute" : "🎤 Mute";
+};
+$("toggle-cam-btn").onclick = () => {
+ if (!localStream) return;
+ camOff = !camOff;
+ localStream.getVideoTracks().forEach(t => { t.enabled = !camOff; });
+ $("toggle-cam-btn").textContent = camOff ? "📷 Camera On" : "📷 Camera Off";
+};
+$("share-screen-btn").onclick = async () => {
+ if (!isSharingScreen) {
+  if (!navigator.mediaDevices?.getDisplayMedia) { toast("Screen sharing not supported here."); return; }
+  try {
+   screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+   const screenTrack = screenStream.getVideoTracks()[0];
+   peerConnections.forEach(pc => {
+    const sender = pc.getSenders().find(s => s.track && s.track.kind === "video");
+    if (sender && screenTrack) sender.replaceTrack(screenTrack);
+   });
+   renderVideoTile(me.uid, `${me.username} (Screen)`, screenStream, true);
+   isSharingScreen = true;
+   $("share-screen-btn").textContent = "🛑 Stop Share";
+   screenTrack.onended = () => {
+    if (isSharingScreen) $("share-screen-btn").click();
+   };
+  } catch (e) {
+   toast("Screen share canceled or blocked.");
+  }
+ } else {
+  if (screenStream) {
+   screenStream.getTracks().forEach(t => t.stop());
+   screenStream = null;
+  }
+  const camTrack = localStream?.getVideoTracks()[0] || null;
+  peerConnections.forEach(pc => {
+   const sender = pc.getSenders().find(s => s.track && s.track.kind === "video");
+   if (sender && camTrack) sender.replaceTrack(camTrack);
+  });
+  if (localStream) renderVideoTile(me.uid, `${me.username} (You)`, localStream, true);
+  isSharingScreen = false;
+  $("share-screen-btn").textContent = "🖥 Share Screen";
+ }
+};
+
+async function refreshCallBannerForCurrentChat() {
+ const banner = $("active-call-banner");
+ if (!activeRef || activeCallRoom === chatPathToCallRoom(activeRef)) {
+  banner.classList.remove("show");
+  return;
+ }
+ const parts = await dbGet(`calls/${chatPathToCallRoom(activeRef)}/participants`);
+ const names = Object.values(parts || {}).map(p => p?.username).filter(Boolean);
+ if (names.length) {
+  $("call-banner-text").textContent = `📹 ${names.join(", ")} in a video call`;
+  banner.classList.add("show");
+ } else {
+  banner.classList.remove("show");
+ }
 }
 
 function showView(name) {
  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
  $("view-" + name).classList.add("active");
+ $("gif-picker").classList.remove("open");
+ $("emoji-picker").classList.remove("open");
  if (name !== "chat") {
   $("members").classList.remove("show");
+  $("active-call-banner").classList.remove("show");
   activeRef = null; activeKind = null; activeServer = null;
-  updateDeleteServerBtn();
+  updateServerControls();
   if (stopMessages) { stopMessages(); stopMessages = null; }
  }
 }
+
 function authMode(next) {
  mode = next;
  $("password").autocomplete = next === "login" ? "current-password" : "new-password";
@@ -449,7 +1090,7 @@ async function submitAuth() {
     $("auth-error").textContent = "That username is already taken.";
     return;
    }
-   const profile = { uid, username, usernameLower: lower, salt, passwordHash, createdAt: Date.now() };
+   const profile = { uid, username, usernameLower: lower, salt, passwordHash, bio: "", createdAt: Date.now() };
    await dbSet("users/" + uid, profile);
    startSession(profile);
    toast("Account saved to Wormhole!");
@@ -486,24 +1127,32 @@ function startSession(profile) {
  me = profile;
  initialFriendSync = true;
  seenRequestUids.clear();
- seenMsgIds.clear();
+ clearWatchers();
  localStorage.setItem(SESSION_KEY, profile.uid);
  $("auth").style.display = "none";
  $("password").value = "";
- $("my-name").textContent = me.username;
- $("my-avatar").textContent = initials(me.username);
  $("settings-username").value = me.username;
+ $("settings-bio").value = me.bio || "";
+ refreshUserUI();
+ if (stopUsers) stopUsers();
+ stopUsers = dbListen("users", data => {
+  knownUsers = data || {};
+  refreshUserUI();
+  if (activeKind === "server" && activeServer) loadMembers(activeServer.id);
+ });
  subscribeHome();
  subscribeServers();
  renderHomeNav();
 }
-$("logout-btn").onclick = () => {
+$("logout-btn").onclick = async () => {
+ await leaveVideoCall();
  me = null;
  localStorage.removeItem(SESSION_KEY);
- [stopMessages, stopFriends, stopRequests, stopServers, stopMembers].forEach(fn => fn && fn());
- stopMessages = stopFriends = stopRequests = stopServers = stopMembers = null;
+ [stopMessages, stopFriends, stopRequests, stopServers, stopMembers, stopUsers].forEach(fn => fn && fn());
+ stopMessages = stopFriends = stopRequests = stopServers = stopMembers = stopUsers = null;
+ clearWatchers();
  activeServer = null;
- updateDeleteServerBtn();
+ updateServerControls();
  $("popup-stack").innerHTML = "";
  $("auth").style.display = "grid";
 };
@@ -526,6 +1175,7 @@ function subscribeHome() {
   knownFriends = data || {};
   renderFriends();
   if (activeKind === "home") renderHomeNav();
+  syncMessageWatchers();
  });
  stopRequests = dbListen("friendRequests/" + me.uid, data => {
   const reqs = data || {};
@@ -541,9 +1191,7 @@ function subscribeHome() {
       title: "New Friend Request",
       meta: "Friends Dashboard",
       text: `${req.username} wants to be friends.`,
-      onClick: () => {
-       $("home-guild").click();
-      }
+      onClick: () => $("home-guild").click()
      });
     }
    }
@@ -552,8 +1200,9 @@ function subscribeHome() {
  });
 }
 function renderHomeNav() {
- $("side-title").textContent = "Direct Messages"; $("side-action").onclick = createServer;
- updateDeleteServerBtn();
+ $("side-title").textContent = "Direct Messages";
+ $("side-action").onclick = createServer;
+ updateServerControls();
  $("nav").innerHTML = '<div class="section-label">Messages</div><button class="nav-btn active" id="home-nav">⌂ Friends</button><div class="section-label">Direct Messages</div><div id="dm-nav"></div>';
  $("home-nav").onclick = () => { activeKind = "home"; showView("home"); $("home-nav").classList.add("active"); renderHomeNav(); };
  const box = $("dm-nav");
@@ -570,9 +1219,24 @@ function renderFriends() {
  entries.forEach(([uid, f]) => {
   const row = document.createElement("div"); row.className = "rowitem";
   const left = document.createElement("span"); left.textContent = "🟢 " + f.username;
-  const b = document.createElement("button"); b.className = "btn small"; b.textContent = "Message"; b.onclick = () => openDM(uid, f.username);
-  row.append(left, b); box.append(row);
+  const actions = document.createElement("div"); actions.style.display = "flex"; actions.style.gap = "6px";
+  const msgBtn = document.createElement("button"); msgBtn.className = "btn small"; msgBtn.textContent = "Message"; msgBtn.onclick = () => openDM(uid, f.username);
+  const remBtn = document.createElement("button"); remBtn.className = "btn small danger"; remBtn.textContent = "Remove"; remBtn.onclick = () => removeFriend(uid, f.username);
+  actions.append(msgBtn, remBtn);
+  row.append(left, actions); box.append(row);
  });
+}
+async function removeFriend(friendUid, friendName) {
+ if (!confirm(`Remove ${friendName} from your friends list?`)) return;
+ try {
+  await dbUpdate({
+   [`friends/${me.uid}/${friendUid}`]: null,
+   [`friends/${friendUid}/${me.uid}`]: null
+  });
+  toast(`Removed ${friendName}.`);
+ } catch (e) {
+  toast(fbError(e, "Could not remove friend."));
+ }
 }
 function renderRequests(data) {
  const box = $("requests"); box.innerHTML = "";
@@ -617,17 +1281,19 @@ async function openDM(uid, username) {
    [`conversations/${id}/members/${me.uid}`]: true,
    [`conversations/${id}/members/${uid}`]: true
   });
-  openChat("dm", `conversations/${id}/messages`, username, null, { dmUid: uid, dmUsername: username });
+  openChat("dm", `conversations/${id}/messages`, username, null);
  } catch (e) { toast(fbError(e)); }
 }
-function openChat(kind, path, title, server, dmMeta = null) {
+function openChat(kind, path, title, server) {
  activeKind = kind; activeRef = path; activeServer = server || null;
- updateDeleteServerBtn();
+ updateServerControls();
  $("chat-title").textContent = title;
  $("message-input").placeholder = "Message " + title;
  showView("chat");
  activeKind = kind; activeRef = path; activeServer = server || null;
- updateDeleteServerBtn();
+ updateServerControls();
+ if (activeCallRoom !== chatPathToCallRoom(path)) $("video-stage").classList.remove("open");
+ refreshCallBannerForCurrentChat();
  if (stopMessages) stopMessages();
  $("chatlog").innerHTML = '<div class="empty">Loading messages…</div>';
  stopMessages = dbListen(path, data => renderMessages(data || {}));
@@ -635,6 +1301,82 @@ function openChat(kind, path, title, server, dmMeta = null) {
  else $("members").classList.remove("show");
 }
 
+// Emoji Picker & Reactions
+function initEmojiPicker() {
+ const grid = $("emoji-grid");
+ grid.innerHTML = "";
+ EMOJIS.forEach(em => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "emoji-btn";
+  btn.textContent = em;
+  btn.title = "Insert " + em;
+  btn.onclick = () => {
+   const input = $("message-input");
+   const start = input.selectionStart ?? input.value.length;
+   const end = input.selectionEnd ?? input.value.length;
+   input.value = input.value.slice(0, start) + em + input.value.slice(end);
+   input.focus();
+   const nextPos = start + em.length;
+   input.setSelectionRange(nextPos, nextPos);
+  };
+  grid.append(btn);
+ });
+}
+initEmojiPicker();
+$("emoji-btn").onclick = () => {
+ $("gif-picker").classList.remove("open");
+ $("emoji-picker").classList.toggle("open");
+};
+$("close-emoji-btn").onclick = () => $("emoji-picker").classList.remove("open");
+
+async function toggleReaction(msgId, emoji) {
+ if (!activeRef || !msgId || !me) return;
+ const path = `${activeRef}/${msgId}/reactions/${emoji}/${me.uid}`;
+ try {
+  const existing = await dbGet(path);
+  await dbSet(path, existing ? null : true);
+ } catch (e) {
+  toast(fbError(e, "Could not update reaction."));
+ }
+}
+
+// GIF Picker
+function initGifPresets() {
+ const grid = $("gif-presets");
+ grid.innerHTML = "";
+ GIF_PRESETS.forEach(g => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "gif-tile";
+  btn.title = g.name;
+  const img = document.createElement("img");
+  img.src = g.url;
+  img.alt = g.name;
+  btn.append(img);
+  btn.onclick = () => sendGif(g.url);
+  grid.append(btn);
+ });
+}
+initGifPresets();
+$("gif-btn").onclick = () => {
+ $("emoji-picker").classList.remove("open");
+ $("gif-picker").classList.toggle("open");
+};
+$("close-gif-btn").onclick = () => $("gif-picker").classList.remove("open");
+async function sendGif(url) {
+ const clean = (url || "").trim();
+ if (!/^https?:\/\//i.test(clean)) { toast("Enter a valid http(s) GIF/image URL."); return; }
+ if (!activeRef || !activeKind) { toast("Open a DM or channel first."); return; }
+ try {
+  await dbPush(activeRef, { uid: me.uid, username: me.username, text: "", gif: clean, attachment: null, createdAt: Date.now() });
+  $("custom-gif-url").value = "";
+  $("gif-picker").classList.remove("open");
+ } catch (e) { toast(fbError(e, "Failed to send GIF.")); }
+}
+$("send-custom-gif").onclick = () => sendGif($("custom-gif-url").value);
+
+// Attachments
 function clearAttachment() {
  pendingFile = null;
  $("file-input").value = "";
@@ -686,43 +1428,90 @@ async function deleteMessage(msgId) {
  }
 }
 
+function renderLinkEmbed(urlStr) {
+ let parsed;
+ try { parsed = new URL(urlStr); } catch (_) { return null; }
+ const box = document.createElement("div");
+ box.className = "link-embed";
+ const site = document.createElement("div");
+ site.className = "embed-site";
+ site.textContent = parsed.hostname.replace(/^www\./, "");
+ const title = document.createElement("a");
+ title.className = "embed-title";
+ title.href = parsed.href;
+ title.target = "_blank";
+ title.rel = "noopener noreferrer";
+ title.textContent = parsed.pathname && parsed.pathname !== "/" ? `${parsed.hostname}${parsed.pathname}` : parsed.href;
+ const subUrl = document.createElement("div");
+ subUrl.className = "embed-url";
+ subUrl.textContent = parsed.href;
+ box.append(site, title, subUrl);
+ if (isImageFile("", parsed.pathname)) {
+  const img = document.createElement("img");
+  img.className = "embed-thumb";
+  img.src = parsed.href;
+  img.alt = "Embedded preview";
+  img.loading = "lazy";
+  img.onclick = () => window.open(parsed.href, "_blank", "noopener,noreferrer");
+  box.append(img);
+ }
+ return box;
+}
+
 function renderMessages(data) {
  const box = $("chatlog"); box.innerHTML = "";
  const entries = Object.entries(data).filter(([, m]) => m).sort((a, b) => (a[1].createdAt || 0) - (b[1].createdAt || 0));
  if (!entries.length) { box.innerHTML = '<div class="empty">No messages yet. Start the conversation!</div>'; return; }
 
- entries.forEach(([id, m]) => {
-  const isNew = !seenMsgIds.has(id);
-  seenMsgIds.add(id);
-  const viewingThisChat = $("view-chat").classList.contains("active") && activeRef && data === data;
-  if (isNew && m.uid && m.uid !== me.uid && (m.createdAt || 0) > Date.now() - 25000) {
-   const notLookingAtChat = !$("view-chat").classList.contains("active") || document.hidden;
-   if (notLookingAtChat) {
-    const label = activeKind === "server" && activeServer ? `${activeServer.name} #${$("chat-title").textContent}` : `DM from ${m.username || "User"}`;
-    const preview = m.text || (m.attachment ? `Sent an attachment: ${m.attachment.name || "file"}` : "New message");
-    showPopup({
-     kind: "msg",
-     badge: initials(m.username),
-     title: m.username || "New Message",
-     meta: label,
-     text: preview,
-     onClick: () => {
-      showView("chat");
-      if (activeKind === "server" && activeServer) $("members").classList.add("show");
-     }
-    });
-   }
-  }
+ const srvRoles = activeKind === "server" && activeServer ? (getServerData(activeServer.id)?.roles || {}) : {};
 
+ entries.forEach(([id, m]) => {
   const row = document.createElement("div"); row.className = "message";
-  const av = document.createElement("div"); av.className = "avatar"; av.textContent = initials(m.username);
+  const av = document.createElement("div"); av.className = "avatar";
+  renderAvatarEl(av, m.username);
   const body = document.createElement("div"); body.className = "message-body";
   const meta = document.createElement("div"); meta.className = "message-meta";
   const name = document.createElement("strong"); name.textContent = m.username || "Unknown";
   const time = document.createElement("span"); time.className = "time"; time.textContent = m.createdAt ? new Date(m.createdAt).toLocaleString() : "";
-  meta.append(name, time);
+  meta.append(name);
 
-  const canDelete = m.uid === me.uid || (activeServer && activeServer.ownerId === me.uid);
+  if (activeKind === "server" && activeServer && m.uid) {
+   getMemberRoleIds(activeServer.id, m.uid).forEach(rid => {
+    const r = srvRoles[rid];
+    if (!r) return;
+    const tag = document.createElement("span");
+    tag.className = "role-tag";
+    tag.textContent = r.name;
+    if (r.color) tag.style.borderColor = r.color;
+    meta.append(tag);
+   });
+  }
+
+  meta.append(time);
+
+  const actions = document.createElement("div");
+  actions.className = "msg-actions";
+  ["😀", "👍", "❤️"].forEach(em => {
+   const rBtn = document.createElement("button");
+   rBtn.type = "button";
+   rBtn.className = "msg-mini-btn";
+   rBtn.textContent = em;
+   rBtn.title = `React with ${em}`;
+   rBtn.onclick = () => toggleReaction(id, em);
+   actions.append(rBtn);
+  });
+
+  if (m.username && m.uid !== me.uid) {
+   const repBtn = document.createElement("button");
+   repBtn.type = "button";
+   repBtn.className = "msg-mini-btn";
+   repBtn.textContent = "🚩";
+   repBtn.title = `Report ${m.username}`;
+   repBtn.onclick = () => openReportModal(m.username);
+   actions.append(repBtn);
+  }
+
+  const canDelete = m.uid === me.uid || (activeKind === "server" && activeServer && hasServerPerm(activeServer.id, me.uid, "deleteMessages"));
   if (canDelete) {
    const del = document.createElement("button");
    del.className = "msg-del-btn";
@@ -730,14 +1519,28 @@ function renderMessages(data) {
    del.title = "Delete message";
    del.textContent = "🗑 Delete";
    del.onclick = () => deleteMessage(id);
-   meta.append(del);
+   actions.append(del);
   }
+  meta.append(actions);
 
   body.append(meta);
 
   if (m.text) {
    const text = document.createElement("div"); text.className = "message-text"; text.textContent = m.text;
    body.append(text);
+   extractUrls(m.text).forEach(u => {
+    const emb = renderLinkEmbed(u);
+    if (emb) body.append(emb);
+   });
+  }
+  if (m.gif) {
+   const gif = document.createElement("img");
+   gif.className = "gif-img";
+   gif.src = m.gif;
+   gif.alt = "GIF";
+   gif.loading = "lazy";
+   gif.onclick = () => window.open(m.gif, "_blank", "noopener,noreferrer");
+   body.append(gif);
   }
   if (m.attachment && m.attachment.url) {
    const att = m.attachment;
@@ -761,6 +1564,23 @@ function renderMessages(data) {
     body.append(link);
    }
   }
+
+  if (m.reactions) {
+   const rBar = document.createElement("div");
+   rBar.className = "reactions-bar";
+   Object.entries(m.reactions).forEach(([em, usersObj]) => {
+    const uids = Object.keys(usersObj || {}).filter(k => usersObj[k]);
+    if (!uids.length) return;
+    const pill = document.createElement("button");
+    pill.type = "button";
+    pill.className = "reaction-pill" + (uids.includes(me.uid) ? " mine" : "");
+    pill.textContent = `${em} ${uids.length}`;
+    pill.onclick = () => toggleReaction(id, em);
+    rBar.append(pill);
+   });
+   if (rBar.children.length) body.append(rBar);
+  }
+
   row.append(av, body); box.append(row);
  });
  box.scrollTop = box.scrollHeight;
@@ -773,8 +1593,7 @@ async function sendMessage() {
  try {
   let attachment = null;
   if (pendingFile) attachment = await uploadAttachment(pendingFile);
-  const msgId = await dbPush(activeRef, { uid: me.uid, username: me.username, text: text || "", attachment, createdAt: Date.now() });
-  if (msgId) seenMsgIds.add(msgId);
+  await dbPush(activeRef, { uid: me.uid, username: me.username, text: text || "", attachment, createdAt: Date.now() });
   $("message-input").value = "";
   clearAttachment();
  } catch (e) {
@@ -786,17 +1605,27 @@ async function sendMessage() {
 $("send-message").onclick = sendMessage;
 $("message-input").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
 
+// Servers, Channels & Roles
 function subscribeServers() {
  if (stopServers) stopServers();
  stopServers = dbListen("servers", data => {
   knownServers = data || {};
   if (activeServer && !knownServers[activeServer.id]) {
    activeServer = null;
-   updateDeleteServerBtn();
+   updateServerControls();
    $("home-guild").click();
    toast("That server was deleted.");
+  } else if (activeServer && knownServers[activeServer.id]) {
+   activeServer.ownerId = knownServers[activeServer.id].ownerId;
+   activeServer.name = knownServers[activeServer.id].name;
+   updateServerControls();
+   if (activeKind === "server") {
+    loadMembers(activeServer.id);
+    if ($("modal-backdrop").classList.contains("open")) renderRolesModal();
+   }
   }
   renderServerRail();
+  syncMessageWatchers();
   if ($("view-discovery").classList.contains("active")) renderDiscovery();
  });
 }
@@ -818,14 +1647,22 @@ async function createServer() {
  const name = prompt("Choose a server name:"); if (!name || !name.trim()) return;
  const serverId = randomId("srv");
  const channelId = randomId("ch");
+ const adminRoleId = randomId("role");
  try {
   await dbUpdate({
    [`servers/${serverId}`]: {
     name: name.trim().slice(0, 40),
     ownerId: me.uid,
     createdAt: Date.now(),
+    roles: {
+     [adminRoleId]: {
+      name: "Admin",
+      color: "#7185ff",
+      perms: { manageChannels: true, deleteMessages: true, manageRoles: true }
+     }
+    },
     channels: { [channelId]: { name: "general" } },
-    members: { [me.uid]: { username: me.username, joinedAt: Date.now() } }
+    members: { [me.uid]: { username: me.username, joinedAt: Date.now(), roles: { [adminRoleId]: true } } }
    }
   });
   toast("Server created.");
@@ -833,12 +1670,12 @@ async function createServer() {
 }
 async function deleteServer(serverId, serverName) {
  if (!serverId) return;
- if (!confirm(`Delete server "${serverName || "this server"}"? This removes all its channels and messages.`)) return;
+ if (!confirm(`Delete server "${serverName || "this server"}"? This removes all its channels, roles, and messages.`)) return;
  try {
   await remove(dbRef(db, `servers/${serverId}`));
   if (activeServer && activeServer.id === serverId) {
    activeServer = null;
-   updateDeleteServerBtn();
+   updateServerControls();
    $("home-guild").click();
   }
   toast("Server deleted.");
@@ -849,33 +1686,46 @@ async function deleteServer(serverId, serverName) {
 $("delete-server-btn").onclick = () => {
  if (activeServer) deleteServer(activeServer.id, activeServer.name);
 };
-$("side-action").onclick = createServer; $("create-server-home").onclick = createServer; $("hero-create-server").onclick = createServer;
+$("side-action").onclick = createServer; $("hero-create-server").onclick = createServer;
 
-async function enterServer(id, server) {
+async function enterServer(id, server, targetPath = null) {
  try {
-  await dbSet(`servers/${id}/members/${me.uid}`, { username: me.username, joinedAt: Date.now() });
+  const existingMember = await dbGet(`servers/${id}/members/${me.uid}`);
+  await dbSet(`servers/${id}/members/${me.uid}`, {
+   username: me.username,
+   joinedAt: existingMember?.joinedAt || Date.now(),
+   roles: existingMember?.roles || {}
+  });
   const channels = (await dbGet(`servers/${id}/channels`)) || {};
   activeServer = { id, name: server.name, ownerId: server.ownerId };
-  updateDeleteServerBtn();
-  $("side-title").textContent = server.name; $("side-action").onclick = () => createChannel(id);
-  $("nav").innerHTML = '<div class="section-label">Text Channels <span id="add-channel" class="link">＋</span></div><div id="channel-nav"></div>';
-  $("add-channel").onclick = () => createChannel(id);
+  updateServerControls();
+  $("side-title").textContent = server.name;
+  $("side-action").onclick = () => createChannel(id);
+  const canAddCh = hasServerPerm(id, me.uid, "manageChannels");
+  $("nav").innerHTML = `<div class="section-label">Text Channels ${canAddCh ? '<span id="add-channel" class="link">＋</span>' : ""}</div><div id="channel-nav"></div>`;
+  if (canAddCh) $("add-channel").onclick = () => createChannel(id);
   const list = $("channel-nav"); const ids = Object.keys(channels);
+  let targetBtn = null;
   ids.forEach(cid => {
+   const chPath = `servers/${id}/messages/${cid}`;
    const b = document.createElement("button"); b.className = "nav-btn"; b.textContent = "# " + channels[cid].name;
    b.onclick = () => {
     document.querySelectorAll(".nav-btn").forEach(x => x.classList.remove("active"));
     b.classList.add("active");
-    openChat("server", `servers/${id}/messages/${cid}`, channels[cid].name, { id, name: server.name, ownerId: server.ownerId });
+    openChat("server", chPath, channels[cid].name, { id, name: server.name, ownerId: server.ownerId });
    };
+   if (targetPath && chPath === targetPath) targetBtn = b;
    list.append(b);
   });
   document.querySelectorAll(".guild").forEach(x => x.classList.remove("active"));
   [...$("server-rail").children].find(x => x.dataset.serverId === id)?.classList.add("active");
-  if (ids.length) { list.firstChild.click(); } else { showView("home"); $("chatlog").innerHTML = ""; }
+  if (targetBtn) { targetBtn.click(); }
+  else if (ids.length) { list.firstChild.click(); }
+  else { showView("home"); $("chatlog").innerHTML = ""; }
  } catch (e) { toast(fbError(e)); }
 }
 async function createChannel(serverId) {
+ if (!hasServerPerm(serverId, me.uid, "manageChannels")) { toast("You need Manage Channels permission."); return; }
  const name = prompt("Channel name (letters, numbers, hyphens):"); if (!name) return;
  const clean = name.toLowerCase().trim().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, 32);
  if (!clean) { toast("Enter a valid channel name."); return; }
@@ -886,22 +1736,231 @@ async function createChannel(serverId) {
   await enterServer(serverId, s);
  } catch (e) { toast(fbError(e)); }
 }
+
 function loadMembers(serverId) {
  if (stopMembers) stopMembers();
  $("members").classList.add("show");
  stopMembers = dbListen(`servers/${serverId}/members`, data => {
-  const members = Object.values(data || {}).filter(m => m && m.username);
-  $("member-count").textContent = `MEMBERS — ${members.length}`; $("member-list").innerHTML = "";
-  members.forEach(m => {
+  const s = getServerData(serverId);
+  const roles = s?.roles || {};
+  const canManageRoles = hasServerPerm(serverId, me.uid, "manageRoles");
+  const entries = Object.entries(data || {}).filter(([, m]) => m && m.username);
+  $("member-count").textContent = `MEMBERS — ${entries.length}`;
+  $("member-list").innerHTML = "";
+  entries.forEach(([uid, m]) => {
+   const uProfile = knownUsers[uid] || {};
    const row = document.createElement("div"); row.className = "member";
-   const a = document.createElement("div"); a.className = "avatar"; a.style.width = "25px"; a.style.height = "25px"; a.textContent = initials(m.username);
-   const n = document.createElement("span"); n.textContent = m.username;
-   row.append(a, n); $("member-list").append(row);
+   const top = document.createElement("div"); top.className = "member-top";
+   const identity = document.createElement("div"); identity.className = "member-identity";
+   const a = document.createElement("div"); a.className = "avatar"; a.style.width = "26px"; a.style.height = "26px";
+   renderAvatarEl(a, m.username);
+   const n = document.createElement("span"); n.className = "member-name"; n.textContent = m.username + (s?.ownerId === uid ? " 👑" : "");
+   identity.append(a, n);
+   top.append(identity);
+
+   if (uid !== me.uid) {
+    const rep = document.createElement("button");
+    rep.type = "button";
+    rep.className = "msg-mini-btn";
+    rep.textContent = "🚩";
+    rep.title = `Report ${m.username}`;
+    rep.onclick = () => openReportModal(m.username);
+    top.append(rep);
+   }
+   row.append(top);
+
+   if (uProfile.bio) {
+    const bioEl = document.createElement("div");
+    bioEl.className = "member-bio";
+    bioEl.textContent = uProfile.bio;
+    row.append(bioEl);
+   }
+
+   const mRoles = getMemberRoleIds(serverId, uid);
+   const chips = document.createElement("div"); chips.className = "member-roles";
+   Object.entries(roles).forEach(([rid, r]) => {
+    if (!r) return;
+    const active = mRoles.includes(rid);
+    if (!active && !canManageRoles) return;
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "role-chip";
+    chip.textContent = (active ? "✓ " : "+ ") + r.name;
+    chip.style.background = active ? (r.color || "#7185ff") + "33" : "transparent";
+    chip.style.borderColor = r.color || "#7185ff";
+    chip.style.color = active ? "#fff" : "#9ba4bd";
+    if (canManageRoles) {
+     chip.title = active ? `Remove ${r.name}` : `Assign ${r.name}`;
+     chip.onclick = () => toggleMemberRole(serverId, uid, rid, !active);
+    }
+    chips.append(chip);
+   });
+   if (chips.children.length) row.append(chips);
+   $("member-list").append(row);
   });
  });
 }
+async function toggleMemberRole(serverId, targetUid, roleId, assign) {
+ try {
+  await dbSet(`servers/${serverId}/members/${targetUid}/roles/${roleId}`, assign ? true : null);
+ } catch (e) { toast(fbError(e, "Could not update member role.")); }
+}
+
+// Roles Modal
+$("open-roles-btn").onclick = () => {
+ if (!activeServer) return;
+ $("modal-backdrop").classList.add("open");
+ renderRolesModal();
+};
+$("close-modal-btn").onclick = () => $("modal-backdrop").classList.remove("open");
+$("modal-backdrop").onclick = e => { if (e.target === $("modal-backdrop")) $("modal-backdrop").classList.remove("open"); };
+
+$("create-role-btn").onclick = async () => {
+ if (!activeServer || !hasServerPerm(activeServer.id, me.uid, "manageRoles")) return;
+ const name = $("new-role-name").value.trim();
+ if (!name) { toast("Enter a role name."); return; }
+ const roleId = randomId("role");
+ const roleObj = {
+  name: name.slice(0, 24),
+  color: $("new-role-color").value || "#7185ff",
+  perms: {
+   manageChannels: $("perm-manage-channels").checked,
+   deleteMessages: $("perm-delete-messages").checked,
+   manageRoles: $("perm-manage-roles").checked
+  }
+ };
+ try {
+  await dbSet(`servers/${activeServer.id}/roles/${roleId}`, roleObj);
+  $("new-role-name").value = "";
+  $("perm-manage-channels").checked = false;
+  $("perm-delete-messages").checked = false;
+  $("perm-manage-roles").checked = false;
+  toast("Role created.");
+  renderRolesModal();
+ } catch (e) { toast(fbError(e, "Could not create role.")); }
+};
+
+function renderRolesModal() {
+ const box = $("role-list-box");
+ box.innerHTML = "";
+ const roles = activeServer ? (getServerData(activeServer.id)?.roles || {}) : {};
+ const entries = Object.entries(roles);
+ if (!entries.length) { box.innerHTML = '<div class="empty">No roles created yet.</div>'; return; }
+ entries.forEach(([rid, r]) => {
+  const row = document.createElement("div"); row.className = "rowitem";
+  const left = document.createElement("div");
+  const title = document.createElement("strong");
+  title.textContent = r.name;
+  title.style.color = r.color || "#fff";
+  const perms = [];
+  if (r.perms?.manageChannels) perms.push("Channels");
+  if (r.perms?.deleteMessages) perms.push("Delete Msgs");
+  if (r.perms?.manageRoles) perms.push("Roles");
+  const sub = document.createElement("div"); sub.className = "muted";
+  sub.textContent = perms.length ? "Perms: " + perms.join(", ") : "Standard role";
+  left.append(title, sub);
+
+  const del = document.createElement("button");
+  del.type = "button";
+  del.className = "btn small danger";
+  del.textContent = "Delete";
+  del.onclick = async () => {
+   try {
+    await remove(dbRef(db, `servers/${activeServer.id}/roles/${rid}`));
+    renderRolesModal();
+   } catch (e) { toast(fbError(e)); }
+  };
+  row.append(left, del);
+  box.append(row);
+ });
+}
+
+// Edit Bio & Settings
+$("save-profile").onclick = async () => {
+ if (!me) return;
+ const bio = $("settings-bio").value.trim().slice(0, 240);
+ $("save-profile").disabled = true;
+ try {
+  await dbUpdate({
+   [`users/${me.uid}/bio`]: bio,
+   [`users/${me.uid}/avatarUrl`]: null
+  });
+  me.bio = bio;
+  delete me.avatarUrl;
+  refreshUserUI();
+  toast("Bio saved!");
+ } catch (e) {
+  toast(fbError(e, "Could not save bio."));
+ } finally {
+  $("save-profile").disabled = false;
+ }
+};
+
+// Report Player Modal & Email to xdevastation25@gmail.com
+function formatReportText() {
+ const targetUser = $("report-username").value.trim() || "[Unknown]";
+ const reason = $("report-reason").value.trim() || "[No reason provided]";
+ const reporter = me?.username || "Anonymous";
+ return `Reporting Username: ${targetUser}\nReason: ${reason}\nReported By: ${reporter}\nTime: ${new Date().toISOString()}`;
+}
+function updateMailtoHref() {
+ const targetUser = $("report-username").value.trim();
+ const subject = encodeURIComponent(`WORMHOLE Player Report: ${targetUser || "Player"}`);
+ const body = encodeURIComponent(formatReportText());
+ $("mailto-report-link").href = `mailto:${REPORT_EMAIL}?subject=${subject}&body=${body}`;
+}
+function openReportModal(prefillUsername = "") {
+ $("report-username").value = prefillUsername;
+ $("report-reason").value = "";
+ $("report-error").textContent = "";
+ updateMailtoHref();
+ $("report-backdrop").classList.add("open");
+ $("report-username").focus();
+}
+$("close-report-btn").onclick = () => $("report-backdrop").classList.remove("open");
+$("report-backdrop").onclick = e => { if (e.target === $("report-backdrop")) $("report-backdrop").classList.remove("open"); };
+$("report-username").addEventListener("input", updateMailtoHref);
+$("report-reason").addEventListener("input", updateMailtoHref);
+
+$("open-report-home").onclick = () => openReportModal("");
+$("home-report-btn").onclick = () => openReportModal("");
+$("open-report-chat").onclick = () => openReportModal("");
+$("home-edit-profile").onclick = () => { showView("settings"); $("side-title").textContent = "Edit Bio"; updateServerControls(); };
+
+$("copy-report-btn").onclick = async () => {
+ const text = formatReportText();
+ try {
+  await navigator.clipboard.writeText(text);
+  toast("Report copied to clipboard.");
+ } catch (_) {
+  toast("Could not copy automatically—select and copy the report text.");
+ }
+};
+
+$("mailto-report-link").addEventListener("click", async e => {
+ const targetUser = $("report-username").value.trim();
+ const reason = $("report-reason").value.trim();
+ if (!targetUser || !reason) {
+  e.preventDefault();
+  $("report-error").textContent = "Please enter both Reporting Username and Reason.";
+  return;
+ }
+ $("report-error").textContent = "";
+ updateMailtoHref();
+ if (me) {
+  dbPush("reports", {
+   reportedUsername: targetUser,
+   reason,
+   reportedBy: me.username,
+   reportedByUid: me.uid,
+   targetEmail: REPORT_EMAIL,
+   createdAt: Date.now()
+  }).catch(() => {});
+ }
+});
+
 $("home-guild").onclick = () => { document.querySelectorAll(".guild").forEach(x => x.classList.remove("active")); $("home-guild").classList.add("active"); activeKind = "home"; renderHomeNav(); showView("home"); };
-$("discover-guild").onclick = () => { showView("discovery"); $("side-title").textContent = "Discover"; $("side-action").onclick = createServer; updateDeleteServerBtn(); renderDiscovery(); };
+$("discover-guild").onclick = () => { showView("discovery"); $("side-title").textContent = "Discover"; $("side-action").onclick = createServer; updateServerControls(); renderDiscovery(); };
 function renderDiscovery() {
  const box = $("discovery-list"); box.innerHTML = "";
  const entries = Object.entries(knownServers).filter(([, s]) => s && s.name);
@@ -920,7 +1979,7 @@ function renderDiscovery() {
   card.append(title, desc, actions); box.append(card);
  });
 }
-$("settings-btn").onclick = () => { showView("settings"); $("side-title").textContent = "Settings"; updateDeleteServerBtn(); };
+$("settings-btn").onclick = () => { showView("settings"); $("side-title").textContent = "Edit Bio"; updateServerControls(); refreshUserUI(); };
 $("save-username").onclick = async () => {
  const next = $("settings-username").value.trim(), lower = next.toLowerCase();
  if (!/^[a-zA-Z0-9_]{3,24}$/.test(next)) { toast("Username must be 3–24 letters, numbers, or underscores."); return; }
@@ -935,7 +1994,7 @@ $("save-username").onclick = async () => {
    [`users/${me.uid}/usernameLower`]: lower
   });
   me.username = next; me.usernameLower = lower;
-  $("my-name").textContent = next; $("my-avatar").textContent = initials(next);
+  refreshUserUI();
   toast("Username updated.");
  } catch (e) { toast(fbError(e)); }
 };
