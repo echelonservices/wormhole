@@ -16,14 +16,16 @@ h1,h2,h3,p{margin-top:0}h1{color:white;text-align:center;letter-spacing:3px;marg
 input{width:100%;background:var(--guild);border:1px solid #18191c;color:var(--text);padding:11px;border-radius:4px;outline:none}
 input:focus{border-color:var(--blue)}
 .btn{border:0;background:var(--blue);color:white;border-radius:4px;padding:10px 16px;font-weight:600}
-.btn:hover{background:var(--blue2)}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.secondary{background:#4e5058}.btn.danger{background:var(--red)}.btn.small{padding:6px 10px;font-size:12px}
+.btn:hover{background:var(--blue2)}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.secondary{background:#4e5058}.btn.danger{background:var(--red)}.btn.danger:hover{filter:brightness(1.08)}.btn.small{padding:6px 10px;font-size:12px}
 .link{color:#00a8fc;cursor:pointer}.error{color:#ff777b;min-height:20px;font-size:13px;margin:8px 0}
 #guilds{width:72px;flex:none;background:var(--guild);display:flex;align-items:center;flex-direction:column;gap:9px;padding:12px 0;overflow:auto}
 .guild{width:48px;height:48px;border-radius:50%;border:0;background:var(--main);color:var(--text);font-weight:700;transition:.15s;position:relative}
 .guild:hover,.guild.active{border-radius:16px;background:var(--blue);color:white}.guild.add{color:var(--green);font-size:25px}
 .guild-sep{width:32px;height:2px;background:#35363c;margin:3px}
 #sidebar{width:245px;flex:none;background:var(--side);display:flex;flex-direction:column;min-width:190px}
-.side-head{height:49px;border-bottom:1px solid #202126;display:flex;align-items:center;justify-content:space-between;padding:0 15px;color:white;font-weight:700}
+.side-head{height:49px;border-bottom:1px solid #202126;display:flex;align-items:center;justify-content:space-between;padding:0 15px;color:white;font-weight:700;gap:8px}
+.side-head-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.side-head-actions{display:flex;align-items:center;gap:2px}
 #nav{padding:10px 8px;overflow:auto;flex:1}
 .section-label{color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;margin:16px 7px 6px;display:flex;justify-content:space-between;align-items:center}
 .nav-btn{width:100%;border:0;background:transparent;color:var(--muted);text-align:left;padding:8px;border-radius:4px;margin:1px 0;display:flex;align-items:center;gap:8px}
@@ -36,7 +38,11 @@ input:focus{border-color:var(--blue)}
 .view{height:100%;display:none;flex-direction:column;min-width:0}.view.active{display:flex}
 .topbar{height:49px;flex:none;border-bottom:1px solid #202126;display:flex;align-items:center;padding:0 18px;gap:9px;color:white;font-weight:700}
 #chatlog{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:15px}
-.message{display:flex;gap:12px}.message .avatar{width:40px;height:40px}.message-body{min-width:0;overflow-wrap:anywhere}.message-meta{display:flex;align-items:baseline;gap:9px;margin-bottom:4px}.message-meta strong{color:#fff;font-size:14px}.time{color:var(--muted);font-size:11px}.message-text{line-height:1.45;white-space:pre-wrap}
+.message{display:flex;gap:12px;position:relative;padding:4px 6px;border-radius:8px}.message:hover{background:rgba(255,255,255,.03)}
+.message .avatar{width:40px;height:40px}.message-body{min-width:0;flex:1;overflow-wrap:anywhere}.message-meta{display:flex;align-items:baseline;gap:9px;margin-bottom:4px}.message-meta strong{color:#fff;font-size:14px}.time{color:var(--muted);font-size:11px}.message-text{line-height:1.45;white-space:pre-wrap}
+.msg-del-btn{opacity:0;border:0;background:rgba(230,83,103,.16);color:#ff8a99;border-radius:5px;padding:3px 7px;font-size:11px;margin-left:auto;transition:opacity .15s,background .15s}
+.message:hover .msg-del-btn,.msg-del-btn:focus{opacity:1}
+.msg-del-btn:hover{background:rgba(230,83,103,.32);color:#fff}
 .composer{padding:0 20px 22px}
 .compose-box{background:var(--input);border-radius:8px;padding:11px 14px;display:flex;align-items:center;gap:10px}.compose-box input:not([type="file"]){background:transparent;border:0;padding:0;flex:1}
 .attachment-preview{display:none;align-items:center;gap:10px;background:rgba(16,19,32,.75);border:1px solid rgba(174,187,255,.14);border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:12px}
@@ -53,7 +59,23 @@ input:focus{border-color:var(--blue)}
 .rowitem .muted{margin-top:3px}.empty{color:var(--muted);font-size:13px;padding:8px 0}
 #members{width:220px;flex:none;background:var(--side);padding:17px 10px;overflow:auto;display:none}
 #members.show{display:block}.member{display:flex;align-items:center;gap:8px;padding:7px;border-radius:4px;color:var(--muted);font-size:13px}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:white;padding:10px 16px;border-radius:6px;display:none;z-index:20;box-shadow:0 4px 20px #0008}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:white;padding:10px 16px;border-radius:6px;display:none;z-index:30;box-shadow:0 4px 20px #0008}
+
+/* Pop-up notification UI */
+#popup-stack{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;flex-direction:column;gap:10px;width:min(350px,calc(100vw - 32px));pointer-events:none}
+.notif-popup{pointer-events:auto;background:linear-gradient(145deg,rgba(32,37,58,.97),rgba(20,24,40,.98));border:1px solid rgba(174,187,255,.22);border-left:4px solid var(--blue);border-radius:12px;padding:13px 14px;box-shadow:0 16px 40px rgba(0,0,0,.48);backdrop-filter:blur(14px);display:flex;gap:11px;align-items:flex-start;cursor:pointer;animation:popIn .18s ease-out}
+.notif-popup.friend-req{border-left-color:var(--green)}
+.notif-popup:hover{border-color:rgba(145,160,255,.45)}
+.notif-badge{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(113,133,255,.18);color:#c2ccff;font-weight:700;flex:none;font-size:14px}
+.notif-popup.friend-req .notif-badge{background:rgba(66,214,154,.16);color:#75e8b9}
+.notif-body{flex:1;min-width:0}
+.notif-title{font-size:13px;font-weight:700;color:#fff;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notif-sub{font-size:11px;color:#aeb7d4;margin-bottom:4px}
+.notif-text{font-size:12px;color:#dce1f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notif-close{border:0;background:transparent;color:var(--muted);padding:2px 6px;border-radius:6px;font-size:15px;line-height:1}
+.notif-close:hover{background:rgba(255,255,255,.08);color:#fff}
+@keyframes popIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
 @media(max-width:760px){#members{display:none!important}.grid{grid-template-columns:1fr}#sidebar{width:205px}#guilds{width:58px}.guild{width:42px;height:42px}.content{padding:16px}}
 @media(max-width:540px){#sidebar{width:165px;min-width:150px}.side-head{padding:0 9px}#guilds{width:52px}.content{padding:12px}.auth-card{padding:24px}}
 
@@ -101,8 +123,7 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(113,133,255,.13)}
 .card{background:linear-gradient(145deg,rgba(37,42,62,.95),rgba(28,32,49,.96));border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 10px 30px rgba(5,7,18,.12)}
 .card h3{letter-spacing:1.1px}
 .rowitem{background:rgba(14,17,29,.55);border:1px solid rgba(174,187,255,.08);border-radius:9px;padding:12px}
-#chatlog{padding:25px 28px;gap:18px}
-.message{padding:5px 0}
+#chatlog{padding:25px 28px;gap:14px}
 .message .avatar{width:42px;height:42px}
 .message-meta strong{font-size:14px}
 .message-text{color:#dce1f2;line-height:1.6}
@@ -164,7 +185,13 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(113,133,255,.13)}
  <button class="guild add" id="discover-guild" title="Discover servers">+</button>
 </div>
 <div id="sidebar">
- <div class="side-head"><span id="side-title">Direct Messages</span><button class="icon-btn" id="side-action" title="Create server">＋</button></div>
+ <div class="side-head">
+  <span class="side-head-title" id="side-title">Direct Messages</span>
+  <div class="side-head-actions">
+   <button class="icon-btn" id="side-action" title="Create server">＋</button>
+   <button class="icon-btn" id="delete-server-btn" title="Delete current server" style="display:none;color:#ff8a99">🗑</button>
+  </div>
+ </div>
  <div id="nav"></div>
  <div class="userbar"><div class="avatar" id="my-avatar">?</div><div class="user-info"><div class="user-name" id="my-name">Loading</div><div class="user-status">Online</div></div><button class="icon-btn" id="settings-btn" title="Settings">⚙</button><button class="icon-btn" id="logout-btn" title="Log out">⇥</button></div>
 </div>
@@ -233,10 +260,12 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(113,133,255,.13)}
  </section>
 </div>
 <aside id="members"><div class="section-label" id="member-count">MEMBERS — 0</div><div id="member-list"></div></aside>
+<div id="popup-stack" aria-live="polite"></div>
 <div id="toast"></div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getDatabase, ref as dbRef, get, set, push, onValue, update, runTransaction } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+import { getDatabase, ref as dbRef, get, set, push, onValue, update, remove, runTransaction } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
 
 const firebaseConfig = {
@@ -256,7 +285,7 @@ const MAX_FILE_BYTES = 10 * 1024 * 1024;
 
 let me = null, mode = "login", activeRef = null, activeKind = null, activeServer = null, pendingFile = null, previewUrl = null;
 let stopMessages = null, stopFriends = null, stopRequests = null, stopServers = null, stopMembers = null;
-let knownFriends = {}, knownServers = {};
+let knownFriends = {}, knownServers = {}, seenRequestUids = new Set(), seenMsgIds = new Set(), initialFriendSync = true;
 
 function toast(msg) {
  $("toast").textContent = msg;
@@ -268,10 +297,61 @@ function fbError(err, fallback = "Firebase operation failed.") {
  console.error("[WORMHOLE Firebase Error]", err);
  const code = err?.code || "";
  if (code === "PERMISSION_DENIED" || code === "storage/unauthorized") {
-  return "Permission denied by Firebase Rules. Update your Realtime Database and Storage rules.";
+  return "Permission denied by Firebase Rules. Check your Realtime Database and Storage rules.";
+ }
+ if (code === "storage/bucket-not-found" || code === "storage/no-default-bucket") {
+  return "Firebase Storage bucket not found. Enable Storage in Firebase Console for iris-d3c32.";
+ }
+ if (code === "storage/quota-exceeded") {
+  return "Firebase Storage quota exceeded. Check billing/quota in Firebase Console.";
  }
  return err?.message || fallback;
 }
+function showPopup({ kind = "msg", badge = "💬", title = "", meta = "", text = "", onClick = null }) {
+ if (!me) return;
+ const stack = $("popup-stack");
+ const el = document.createElement("div");
+ el.className = "notif-popup" + (kind === "friend" ? " friend-req" : "");
+
+ const b = document.createElement("div");
+ b.className = "notif-badge";
+ b.textContent = badge;
+
+ const body = document.createElement("div");
+ body.className = "notif-body";
+
+ const t = document.createElement("div");
+ t.className = "notif-title";
+ t.textContent = title;
+
+ const s = document.createElement("div");
+ s.className = "notif-sub";
+ s.textContent = meta;
+
+ const txt = document.createElement("div");
+ txt.className = "notif-text";
+ txt.textContent = text;
+
+ body.append(t, s, txt);
+
+ const close = document.createElement("button");
+ close.className = "notif-close";
+ close.type = "button";
+ close.title = "Dismiss";
+ close.textContent = "×";
+ close.onclick = ev => { ev.stopPropagation(); el.remove(); };
+
+ el.append(b, body, close);
+ el.onclick = () => {
+  if (typeof onClick === "function") onClick();
+  el.remove();
+ };
+
+ stack.prepend(el);
+ while (stack.children.length > 4) stack.lastElementChild.remove();
+ setTimeout(() => { if (el.isConnected) el.remove(); }, 5500);
+}
+
 function initials(name) { return (name || "?").slice(0, 2).toUpperCase(); }
 function formatBytes(bytes) {
  if (!bytes && bytes !== 0) return "";
@@ -316,12 +396,22 @@ function dbListen(path, cb) {
  );
 }
 
+function updateDeleteServerBtn() {
+ const btn = $("delete-server-btn");
+ if (!activeServer || activeServer.ownerId !== me?.uid) {
+  btn.style.display = "none";
+  return;
+ }
+ btn.style.display = "inline-flex";
+}
+
 function showView(name) {
  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
  $("view-" + name).classList.add("active");
  if (name !== "chat") {
   $("members").classList.remove("show");
   activeRef = null; activeKind = null; activeServer = null;
+  updateDeleteServerBtn();
   if (stopMessages) { stopMessages(); stopMessages = null; }
  }
 }
@@ -394,6 +484,9 @@ $("auth-submit").onclick = submitAuth;
 
 function startSession(profile) {
  me = profile;
+ initialFriendSync = true;
+ seenRequestUids.clear();
+ seenMsgIds.clear();
  localStorage.setItem(SESSION_KEY, profile.uid);
  $("auth").style.display = "none";
  $("password").value = "";
@@ -409,6 +502,9 @@ $("logout-btn").onclick = () => {
  localStorage.removeItem(SESSION_KEY);
  [stopMessages, stopFriends, stopRequests, stopServers, stopMembers].forEach(fn => fn && fn());
  stopMessages = stopFriends = stopRequests = stopServers = stopMembers = null;
+ activeServer = null;
+ updateDeleteServerBtn();
+ $("popup-stack").innerHTML = "";
  $("auth").style.display = "grid";
 };
 
@@ -426,11 +522,38 @@ $("logout-btn").onclick = () => {
 
 function subscribeHome() {
  if (stopFriends) stopFriends(); if (stopRequests) stopRequests();
- stopFriends = dbListen("friends/" + me.uid, data => { knownFriends = data || {}; renderFriends(); if (activeKind === "home") renderHomeNav(); });
- stopRequests = dbListen("friendRequests/" + me.uid, data => renderRequests(data || {}));
+ stopFriends = dbListen("friends/" + me.uid, data => {
+  knownFriends = data || {};
+  renderFriends();
+  if (activeKind === "home") renderHomeNav();
+ });
+ stopRequests = dbListen("friendRequests/" + me.uid, data => {
+  const reqs = data || {};
+  renderRequests(reqs);
+  Object.entries(reqs).forEach(([uid, req]) => {
+   if (!req || !req.username) return;
+   if (!seenRequestUids.has(uid)) {
+    seenRequestUids.add(uid);
+    if (!initialFriendSync) {
+     showPopup({
+      kind: "friend",
+      badge: "👋",
+      title: "New Friend Request",
+      meta: "Friends Dashboard",
+      text: `${req.username} wants to be friends.`,
+      onClick: () => {
+       $("home-guild").click();
+      }
+     });
+    }
+   }
+  });
+  initialFriendSync = false;
+ });
 }
 function renderHomeNav() {
  $("side-title").textContent = "Direct Messages"; $("side-action").onclick = createServer;
+ updateDeleteServerBtn();
  $("nav").innerHTML = '<div class="section-label">Messages</div><button class="nav-btn active" id="home-nav">⌂ Friends</button><div class="section-label">Direct Messages</div><div id="dm-nav"></div>';
  $("home-nav").onclick = () => { activeKind = "home"; showView("home"); $("home-nav").classList.add("active"); renderHomeNav(); };
  const box = $("dm-nav");
@@ -462,7 +585,7 @@ function renderRequests(data) {
   const actions = document.createElement("span");
   const yes = document.createElement("button"); yes.className = "btn small"; yes.textContent = "Accept"; yes.onclick = () => acceptRequest(uid, req.username);
   const no = document.createElement("button"); no.className = "btn small secondary"; no.style.marginLeft = "5px"; no.textContent = "Decline";
-  no.onclick = () => dbSet(`friendRequests/${me.uid}/${uid}`, null).catch(e => toast(fbError(e)));
+  no.onclick = () => remove(dbRef(db, `friendRequests/${me.uid}/${uid}`)).catch(e => toast(fbError(e)));
   actions.append(yes, no); row.append(label, actions); box.append(row);
  });
 }
@@ -494,15 +617,17 @@ async function openDM(uid, username) {
    [`conversations/${id}/members/${me.uid}`]: true,
    [`conversations/${id}/members/${uid}`]: true
   });
-  openChat("dm", `conversations/${id}/messages`, username, null);
+  openChat("dm", `conversations/${id}/messages`, username, null, { dmUid: uid, dmUsername: username });
  } catch (e) { toast(fbError(e)); }
 }
-function openChat(kind, path, title, server) {
+function openChat(kind, path, title, server, dmMeta = null) {
  activeKind = kind; activeRef = path; activeServer = server || null;
+ updateDeleteServerBtn();
  $("chat-title").textContent = title;
  $("message-input").placeholder = "Message " + title;
  showView("chat");
  activeKind = kind; activeRef = path; activeServer = server || null;
+ updateDeleteServerBtn();
  if (stopMessages) stopMessages();
  $("chatlog").innerHTML = '<div class="empty">Loading messages…</div>';
  stopMessages = dbListen(path, data => renderMessages(data || {}));
@@ -551,18 +676,64 @@ async function uploadAttachment(file) {
  return { name: file.name, size: file.size, type: file.type || "application/octet-stream", url };
 }
 
+async function deleteMessage(msgId) {
+ if (!activeRef || !msgId) return;
+ try {
+  await remove(dbRef(db, `${activeRef}/${msgId}`));
+  toast("Message deleted.");
+ } catch (e) {
+  toast(fbError(e, "Could not delete message."));
+ }
+}
+
 function renderMessages(data) {
  const box = $("chatlog"); box.innerHTML = "";
- const messages = Object.entries(data).filter(([, m]) => m).sort((a, b) => (a[1].createdAt || 0) - (b[1].createdAt || 0));
- if (!messages.length) { box.innerHTML = '<div class="empty">No messages yet. Start the conversation!</div>'; return; }
- messages.forEach(([, m]) => {
+ const entries = Object.entries(data).filter(([, m]) => m).sort((a, b) => (a[1].createdAt || 0) - (b[1].createdAt || 0));
+ if (!entries.length) { box.innerHTML = '<div class="empty">No messages yet. Start the conversation!</div>'; return; }
+
+ entries.forEach(([id, m]) => {
+  const isNew = !seenMsgIds.has(id);
+  seenMsgIds.add(id);
+  const viewingThisChat = $("view-chat").classList.contains("active") && activeRef && data === data;
+  if (isNew && m.uid && m.uid !== me.uid && (m.createdAt || 0) > Date.now() - 25000) {
+   const notLookingAtChat = !$("view-chat").classList.contains("active") || document.hidden;
+   if (notLookingAtChat) {
+    const label = activeKind === "server" && activeServer ? `${activeServer.name} #${$("chat-title").textContent}` : `DM from ${m.username || "User"}`;
+    const preview = m.text || (m.attachment ? `Sent an attachment: ${m.attachment.name || "file"}` : "New message");
+    showPopup({
+     kind: "msg",
+     badge: initials(m.username),
+     title: m.username || "New Message",
+     meta: label,
+     text: preview,
+     onClick: () => {
+      showView("chat");
+      if (activeKind === "server" && activeServer) $("members").classList.add("show");
+     }
+    });
+   }
+  }
+
   const row = document.createElement("div"); row.className = "message";
   const av = document.createElement("div"); av.className = "avatar"; av.textContent = initials(m.username);
   const body = document.createElement("div"); body.className = "message-body";
   const meta = document.createElement("div"); meta.className = "message-meta";
   const name = document.createElement("strong"); name.textContent = m.username || "Unknown";
   const time = document.createElement("span"); time.className = "time"; time.textContent = m.createdAt ? new Date(m.createdAt).toLocaleString() : "";
-  meta.append(name, time); body.append(meta);
+  meta.append(name, time);
+
+  const canDelete = m.uid === me.uid || (activeServer && activeServer.ownerId === me.uid);
+  if (canDelete) {
+   const del = document.createElement("button");
+   del.className = "msg-del-btn";
+   del.type = "button";
+   del.title = "Delete message";
+   del.textContent = "🗑 Delete";
+   del.onclick = () => deleteMessage(id);
+   meta.append(del);
+  }
+
+  body.append(meta);
 
   if (m.text) {
    const text = document.createElement("div"); text.className = "message-text"; text.textContent = m.text;
@@ -602,7 +773,8 @@ async function sendMessage() {
  try {
   let attachment = null;
   if (pendingFile) attachment = await uploadAttachment(pendingFile);
-  await dbPush(activeRef, { uid: me.uid, username: me.username, text: text || "", attachment, createdAt: Date.now() });
+  const msgId = await dbPush(activeRef, { uid: me.uid, username: me.username, text: text || "", attachment, createdAt: Date.now() });
+  if (msgId) seenMsgIds.add(msgId);
   $("message-input").value = "";
   clearAttachment();
  } catch (e) {
@@ -616,7 +788,17 @@ $("message-input").addEventListener("keydown", e => { if (e.key === "Enter" && !
 
 function subscribeServers() {
  if (stopServers) stopServers();
- stopServers = dbListen("servers", data => { knownServers = data || {}; renderServerRail(); if ($("view-discovery").classList.contains("active")) renderDiscovery(); });
+ stopServers = dbListen("servers", data => {
+  knownServers = data || {};
+  if (activeServer && !knownServers[activeServer.id]) {
+   activeServer = null;
+   updateDeleteServerBtn();
+   $("home-guild").click();
+   toast("That server was deleted.");
+  }
+  renderServerRail();
+  if ($("view-discovery").classList.contains("active")) renderDiscovery();
+ });
 }
 function renderServerRail() {
  const rail = $("server-rail"); rail.innerHTML = "";
@@ -649,12 +831,32 @@ async function createServer() {
   toast("Server created.");
  } catch (e) { toast(fbError(e)); }
 }
+async function deleteServer(serverId, serverName) {
+ if (!serverId) return;
+ if (!confirm(`Delete server "${serverName || "this server"}"? This removes all its channels and messages.`)) return;
+ try {
+  await remove(dbRef(db, `servers/${serverId}`));
+  if (activeServer && activeServer.id === serverId) {
+   activeServer = null;
+   updateDeleteServerBtn();
+   $("home-guild").click();
+  }
+  toast("Server deleted.");
+ } catch (e) {
+  toast(fbError(e, "Could not delete server."));
+ }
+}
+$("delete-server-btn").onclick = () => {
+ if (activeServer) deleteServer(activeServer.id, activeServer.name);
+};
 $("side-action").onclick = createServer; $("create-server-home").onclick = createServer; $("hero-create-server").onclick = createServer;
 
 async function enterServer(id, server) {
  try {
   await dbSet(`servers/${id}/members/${me.uid}`, { username: me.username, joinedAt: Date.now() });
   const channels = (await dbGet(`servers/${id}/channels`)) || {};
+  activeServer = { id, name: server.name, ownerId: server.ownerId };
+  updateDeleteServerBtn();
   $("side-title").textContent = server.name; $("side-action").onclick = () => createChannel(id);
   $("nav").innerHTML = '<div class="section-label">Text Channels <span id="add-channel" class="link">＋</span></div><div id="channel-nav"></div>';
   $("add-channel").onclick = () => createChannel(id);
@@ -664,7 +866,7 @@ async function enterServer(id, server) {
    b.onclick = () => {
     document.querySelectorAll(".nav-btn").forEach(x => x.classList.remove("active"));
     b.classList.add("active");
-    openChat("server", `servers/${id}/messages/${cid}`, channels[cid].name, { id, name: server.name });
+    openChat("server", `servers/${id}/messages/${cid}`, channels[cid].name, { id, name: server.name, ownerId: server.ownerId });
    };
    list.append(b);
   });
@@ -699,7 +901,7 @@ function loadMembers(serverId) {
  });
 }
 $("home-guild").onclick = () => { document.querySelectorAll(".guild").forEach(x => x.classList.remove("active")); $("home-guild").classList.add("active"); activeKind = "home"; renderHomeNav(); showView("home"); };
-$("discover-guild").onclick = () => { showView("discovery"); $("side-title").textContent = "Discover"; $("side-action").onclick = createServer; renderDiscovery(); };
+$("discover-guild").onclick = () => { showView("discovery"); $("side-title").textContent = "Discover"; $("side-action").onclick = createServer; updateDeleteServerBtn(); renderDiscovery(); };
 function renderDiscovery() {
  const box = $("discovery-list"); box.innerHTML = "";
  const entries = Object.entries(knownServers).filter(([, s]) => s && s.name);
@@ -708,11 +910,17 @@ function renderDiscovery() {
   const card = document.createElement("div"); card.className = "card";
   const title = document.createElement("h3"); title.textContent = s.name;
   const desc = document.createElement("p"); desc.className = "muted"; desc.textContent = "Community server";
+  const actions = document.createElement("div"); actions.style.display = "flex"; actions.style.gap = "8px";
   const join = document.createElement("button"); join.className = "btn"; join.textContent = "Join Server"; join.onclick = () => enterServer(id, s);
-  card.append(title, desc, join); box.append(card);
+  actions.append(join);
+  if (s.ownerId === me.uid) {
+   const del = document.createElement("button"); del.className = "btn danger"; del.textContent = "Delete Server"; del.onclick = () => deleteServer(id, s.name);
+   actions.append(del);
+  }
+  card.append(title, desc, actions); box.append(card);
  });
 }
-$("settings-btn").onclick = () => { showView("settings"); $("side-title").textContent = "Settings"; };
+$("settings-btn").onclick = () => { showView("settings"); $("side-title").textContent = "Settings"; updateDeleteServerBtn(); };
 $("save-username").onclick = async () => {
  const next = $("settings-username").value.trim(), lower = next.toLowerCase();
  if (!/^[a-zA-Z0-9_]{3,24}$/.test(next)) { toast("Username must be 3–24 letters, numbers, or underscores."); return; }
