@@ -312,7 +312,7 @@ function dbListen(path, cb) {
  return onValue(
   dbRef(db, path),
   snap => cb(snap.val() || {}),
-  err => toast(fbError(err, "Failed to sync live updates from Firebase."))
+  err => toast(fbError(err, "Failed to sync live updates from Wormhole."))
  );
 }
 
@@ -362,7 +362,7 @@ async function submitAuth() {
    const profile = { uid, username, usernameLower: lower, salt, passwordHash, createdAt: Date.now() };
    await dbSet("users/" + uid, profile);
    startSession(profile);
-   toast("Account saved to Firebase!");
+   toast("Account saved to Wormhole!");
   } else {
    const uid = await dbGet("usernames/" + lower);
    if (!uid) {
